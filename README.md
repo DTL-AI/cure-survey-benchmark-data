@@ -1,8 +1,8 @@
-# CURE Survey Comparison Dataset — National Benchmark 2015–2018 + Yan et al. 2026 (HBCU)
+# CURE Survey Comparison Dataset — National Benchmark 2015–2018 + Yan et al. 2026 (civil engineering)
 
 Assembled 2026-12-16. Machine-readable comparison dataset for Course-Based Undergraduate Research
 Experience (CURE) survey analysis: the national CURE benchmark (Lopatto & Jaworski, Grinnell College)
-and the closest engineering/HBCU comparator (Yan et al. 2026, Tennessee State University).
+and the closest civil-engineering comparator (Yan et al. 2026, Tennessee State University).
 
 "CURE" here = **Course-Based Undergraduate Research Experience** — not the ML benchmarks that share the
 acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
@@ -19,7 +19,7 @@ acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
    Source: Yan, J., Yang, L., Xiong, K., Liu, S., & Li, L. (2026). "Exploring the Impact of
    Course-Based Research Experiences on Student Engagement in STEM at HBCUs." *Journal of Civil
    Engineering Education* (ASCE) 152(4): 04026015. DOI 10.1061/JCEECD.EIENG-2407.
-   Tennessee State University (HBCU), five civil/architectural engineering courses (ENGR 1021, CVEN 3140
+   Tennessee State University, five civil/architectural engineering courses (ENGR 1021, CVEN 3140
    fall 2023; CVEN 3100, CVEN 3130, ARCE 4150 spring 2024); pre-course N=159, post-course N=81;
    independent-samples t-tests on UNMATCHED cohorts. Raw data: available from the corresponding author
    (Jing Yan, jyan@tnstate.edu) upon reasonable request. The publisher's PDF is © ASCE and is NOT
@@ -34,7 +34,7 @@ Both CSVs share one long/tidy schema — `source, section, item, item_key, measu
 one row per measurement, so measure names are data instead of positional codes. Side-by-side comparison is
 then a filter/join: match on `section` + `item_key`, pivot on `measure`, split on `source`.
 
-- `source`: `benchmark` (national, all disciplines) | `yan_2026_tsu` (civil/architectural engineering, HBCU).
+- `source`: `benchmark` (national, all disciplines) | `yan_2026_tsu` (civil/architectural engineering).
 - `section`: instrument block — shared: `attitudes` (22), `course_elements` (25), `learning_gains` (21),
   `overall` (4), `stem_intent` (5), `reasons` (10); source-only: benchmark `demographics_*`,
   `declared_major_*`, `postgrad_plans_*`; Yan `degree_aspirations`.
@@ -67,7 +67,7 @@ then a filter/join: match on `section` + `item_key`, pivot on `measure`, split o
 ## Caveats for use
 
 - Benchmark population is biology/chemistry-dominated intro courses; a required civil-engineering course
-  differs — use Yan et al. (2026) as the closest CE/HBCU comparator and the benchmark as general-STEM context.
+  differs — use Yan et al. (2026) as the closest civil-engineering comparator and the benchmark as general-STEM context.
 - Yan's pre/post tests are unmatched cohort comparisons; a design with unique-sentence linking yields true
   matched pairs (a methodological advantage over the comparator).
 - Benchmark `learning_gains` measures are `cure_*` vs `sure_*` cohorts, not two time points.
