@@ -40,7 +40,7 @@ acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
    n is blank), unmatched. Provides a pre-2015
    national comparator against the 2015-2018 benchmark.
 5. `morgan_fall2026_ce.csv` (94 rows) - institutional administration, Morgan State University CEGR 106
-   (civil engineering service-learning CURE), Fall 2026; N = 38 pre / 32 post, unmatched cohorts with 15
+   (civil engineering CURE), Fall 2026; N = 38 pre / 32 post, unmatched cohorts with 15
    linkable matched pairs; course elements administered post-only. Collected by the course instructor
    under IRB exemption #26/05-0149; aggregates published, individual-level responses withheld (the
    pre/post linking key is a natural-language quasi-identifier at this class size, and consent promised
