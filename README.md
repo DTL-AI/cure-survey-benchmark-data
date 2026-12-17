@@ -1,4 +1,4 @@
-# CURE Survey Comparison Dataset — National Benchmark 2015–2018 + Yan et al. 2026 (civil engineering)
+# CURE Survey Dataset
 
 Assembled 2026-12-16. Machine-readable comparison dataset for Course-Based Undergraduate Research
 Experience (CURE) survey analysis: the national CURE benchmark (Lopatto & Jaworski, Grinnell College)
@@ -73,6 +73,15 @@ then a filter/join: match on `section` + `item_key`, pivot on `measure`, split o
 - Benchmark `learning_gains` measures are `cure_*` vs `sure_*` cohorts, not two time points.
 - Report within-course comparisons descriptively or with matched tests, mirroring how the source paper
   treats its post-only tables.
+
+## Contributing
+
+The dataset is designed to grow: any CURE-survey administration that uses the standard
+instrument can be contributed as an additional `source`. To contribute, add rows in the
+shared schema (`source, section, item, item_key, measure, value, n, note`), map your
+wording variants onto the existing `item_key`s (or propose new keys for new sections),
+and open a pull request or issue. Keep `measure` names consistent with the column
+dictionary above so administrations remain comparable by filter/join.
 
 ## Reuse
 
