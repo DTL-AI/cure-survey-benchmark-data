@@ -1,0 +1,68 @@
+name: New administration
+description: Propose contributing one CURE-survey administration (aggregate tables) to the dataset
+title: "[administration] "
+labels: [contribution]
+body:
+  - type: input
+    id: institution
+    attributes:
+      label: Institution type (neutral descriptor)
+      placeholder: "public / private / community college / HBCU / HSI ..."
+    validations:
+      required: true
+  - type: input
+    id: discipline
+    attributes:
+      label: Discipline and course level
+      placeholder: "e.g. civil engineering, introductory"
+    validations:
+      required: true
+  - type: input
+    id: term
+    attributes:
+      label: Term(s) of the administration
+      placeholder: "e.g. Fall 2026"
+    validations:
+      required: true
+  - type: input
+    id: instrument
+    attributes:
+      label: Instrument version
+      description: Which CURE instrument blocks were administered (standard blocks only for the shared schema)
+      placeholder: "e.g. CURE standard blocks 2026"
+    validations:
+      required: true
+  - type: textarea
+    id: ethics
+    attributes:
+      label: IRB / exemption basis for public release of aggregates
+      description: Required. Aggregates only; no individual-level data. State exemption or approval reference.
+    validations:
+      required: true
+  - type: input
+    id: ns
+    attributes:
+      label: Respondent counts (pre / post)
+      placeholder: "e.g. 38 / 32"
+    validations:
+      required: true
+  - type: checkboxes
+    id: gate
+    attributes:
+      label: Ethics gate
+      options:
+        - label: Release of aggregates is covered by IRB exemption or approval
+          required: true
+        - label: No individual-level responses will be contributed
+          required: true
+        - label: Small cells (n < 5) suppressed or generalized
+          required: true
+        - label: No participant identifiers or verbatim free text included
+          required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Contribution plan
+      description: Will you open a PR with data/<source>.csv + metadata + mapping? Institution-specific instrument blocks stay in your own repo/DOI.
+    validations:
+      required: false
