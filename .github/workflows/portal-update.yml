@@ -1,0 +1,32 @@
+name: portal-update
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "*.csv"
+      - "dictionary/**"
+      - "tools/build_portal.py"
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Regenerate portal from data
+        run: python tools/build_portal.py
+      - name: Commit regenerated portal if it changed
+        run: |
+          git config user.name "portal-bot"
+          git config user.email "portal-bot@users.noreply.github.com"
+          if git diff --quiet docs/index.html; then
+            echo "portal unchanged"
+          else
+            git add docs/index.html
+            git commit -m "portal: regenerate from data [skip ci]"
+            git push
+          fi
