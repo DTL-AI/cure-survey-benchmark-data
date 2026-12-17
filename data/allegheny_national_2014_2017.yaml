@@ -1,0 +1,13 @@
+source: "allegheny_national_2014_2017"
+institution_type: "national aggregate (All Students column, includes Allegheny cohort)"
+discipline: "biology (FSBio 201 course-based undergraduate research experience)"
+course_level: "first-year/sophomore seminar, introductory biology for majors"
+term: "Spring 2014 - Spring 2017"
+instrument_version: "standard Lopatto CURE survey; post-course means only (course elements on gain scale, learning gains, attitudes); pre-course means not published in supplement"
+irb_status: "institutional consent per published article (CC BY); aggregates only"
+n_pre: 41659
+n_post: 41659
+license: "CC-BY-4.0"
+contact: "yjiang@morgan.edu (curator)"
+provenance: "Thu, Y. M., French, L. B., Hersh, B. M., Nelson, M. K., & Whitenack, L. B. (2021). ICB 61(3):944-956, doi 10.1093/icb/icab128; Supplement 2 (File009)"
+scale_note: "post-course means only; the supplement's STDEV columns are not ingested (values consistent with standard errors, not item SDs)"
