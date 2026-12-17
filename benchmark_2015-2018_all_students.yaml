@@ -1,0 +1,15 @@
+source: benchmark                          # registered in dictionary/sources.json
+institution_type: "multi-institution (14 US institutions, public and private)"
+discipline: multi
+course_level: undergraduate
+term: "Jan 2015 - May 2018 administration window"
+instrument_version: "CURE survey (Lopatto & Jaworski), national benchmark statistics"
+irb_status: "third-party published benchmark; redistributed as published aggregate statistics"
+n_pre: 24250                               # pre-survey respondents
+n_post: 17168                              # post-survey respondents; 18,062 matched pre/post
+license: CC-BY-4.0
+contact: "https://dtl-ai.github.io/cure-survey-benchmark-data/"
+note: >-
+  National CURE Benchmark statistics, Grinnell College SURE surveys
+  (Lopatto & Jaworski 2018). Per-item n varies by question and is blank in the
+  CSV where the source tables report it only at cohort level.

@@ -1,0 +1,16 @@
+source: yan_2026_tsu                       # registered in dictionary/sources.json
+institution_type: "public HBCU"
+discipline: "civil and architectural engineering"
+course_level: undergraduate
+term: "Fall 2023 and Spring 2024 (five courses)"
+instrument_version: "CURE survey (Lopatto & Jaworski), as administered by Yan et al. 2026"
+irb_status: "not reported in source; redistributed as published aggregate statistics"
+n_pre: 159                                 # pre-survey respondents
+n_post: 81                                 # post-survey respondents (unmatched tests)
+license: CC-BY-4.0
+contact: "https://doi.org/10.1061/JCEECD.EIENG-2407"
+note: >-
+  Yan, J., Yang, L., Xiong, K., Liu, S., and Li, L. 2026. J. Civ. Eng. Educ.
+  152(4): 04026015. Tennessee State University. Courses: ENGR 1021, CVEN 3140
+  (fall 2023); CVEN 3100, CVEN 3130, ARCE 4150 (spring 2024). Per-item n is
+  blank in the CSV where the source tables report n only at cohort level.

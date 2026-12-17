@@ -5,12 +5,15 @@ Usage: python tools/validate_administration.py data/<source>.csv [data/<source>.
 
 Checks (all must pass; exit code 0 = valid):
   1. Column set is exactly: source, section, item, item_key, measure, value, n, note
-  2. source matches ^[a-z][a-z0-9_]*$ and equals the CSV filename stem
+  2. source matches ^[a-z][a-z0-9_]*$ and equals the CSV filename stem OR a source
+     registered in dictionary/sources.json (seed files predate the registry rule)
   3. section is a canonical section in dictionary/items.json
   4. item_key is listed for that section in dictionary/items.json
   5. measure is an allowed measure for that section
-  6. value: numeric; *_mean measures must lie in [1, 5]; count measures >= 0
-  7. n: positive integer on every row
+  6. value: numeric (percent measures may carry a trailing %); *_mean measures
+     must lie in [1, 5]; count measures >= 0
+  7. n: blank (reported by the source only at cohort level — reported as a note)
+     or a positive integer; malformed values fail
   8. no e-mail addresses or @-handles in any text column (de-identification gate)
   9. metadata YAML exists beside the CSV and carries the required keys
 Institution-specific instrument blocks are NOT part of the shared schema; they belong in
@@ -20,6 +23,17 @@ import csv, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DICT = os.path.join(HERE, "..", "dictionary", "items.json")
+SOURCES = os.path.join(HERE, "..", "dictionary", "sources.json")
+
+
+def load_registry():
+    """Source slugs registered in dictionary/sources.json (seed files use registry
+    names that differ from their filename stems)."""
+    try:
+        with open(SOURCES, encoding="utf-8") as fh:
+            return {s["source"] for s in json.load(fh)}
+    except (OSError, KeyError, ValueError):
+        return set()
 
 COLS = ["source", "section", "item", "item_key", "measure", "value", "n", "note"]
 SOURCE_RE = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -55,6 +69,7 @@ def main(argv):
         return 2
     csv_path = argv[1]
     msgs = []
+    registry = load_registry()
     with open(DICT, encoding="utf-8") as fh:
         dictionary = json.load(fh)
     sections = dictionary["sections"]
@@ -70,12 +85,14 @@ def main(argv):
     if not rows:
         fail(msgs, "no data rows")
     seen_source = set()
+    blank_n = 0
     for i, r in enumerate(rows, start=2):
         src = (r.get("source") or "").strip()
         if not SOURCE_RE.match(src):
             fail(msgs, f"line {i}: bad source '{src}'")
-        if src != stem:
-            fail(msgs, f"line {i}: source '{src}' != filename stem '{stem}'")
+        if src != stem and src not in registry:
+            fail(msgs, f"line {i}: source '{src}' is neither the filename stem "
+                       f"'{stem}' nor registered in dictionary/sources.json")
         seen_source.add(src)
         sec = (r.get("section") or "").strip()
         if sec not in sections:
@@ -89,6 +106,9 @@ def main(argv):
         if allowed and meas not in allowed:
             fail(msgs, f"line {i}: measure '{meas}' not allowed for section '{sec}' ({sorted(allowed)})")
         val = (r.get("value") or "").strip()
+        pct = val.endswith("%") and "percent" in meas
+        if pct:
+            val = val[:-1]
         try:
             v = float(val)
         except ValueError:
@@ -100,7 +120,9 @@ def main(argv):
             if meas in ("count", "percent") and v < 0:
                 fail(msgs, f"line {i}: count/percent value {v} negative")
         n = (r.get("n") or "").strip()
-        if not re.fullmatch(r"\d+", n) or int(n) <= 0:
+        if n == "":
+            blank_n += 1
+        elif not re.fullmatch(r"\d+", n) or int(n) <= 0:
             fail(msgs, f"line {i}: n '{n}' not a positive integer")
         for col in ("item", "note"):
             txt = r.get(col) or ""
@@ -119,8 +141,8 @@ def main(argv):
         for k in required:
             if k not in meta:
                 fail(msgs, f"metadata missing required key '{k}'")
-        if meta.get("source") != stem:
-            fail(msgs, "metadata source != CSV stem")
+        if meta.get("source") not in tuple([stem]) + tuple(registry):
+            fail(msgs, "metadata source must equal the CSV stem or a registered source")
         if meta.get("license") != "CC-BY-4.0":
             fail(msgs, "metadata license must be CC-BY-4.0")
     if msgs:
@@ -129,6 +151,9 @@ def main(argv):
             print("  -", m)
         return 1
     print(f"OK: {csv_path} valid ({len(rows)} rows, source='{next(iter(seen_source))}')")
+    if blank_n:
+        print(f"NOTE: {blank_n} row(s) with blank n (source reports n only at cohort level; "
+              f"see dictionary/sources.json)")
     return 0
 
 

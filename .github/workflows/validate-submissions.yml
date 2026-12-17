@@ -4,6 +4,15 @@ on:
     paths:
       - "data/**"
       - "dictionary/**"
+      - "*.csv"
+      - "tools/**"
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "dictionary/**"
+      - "*.csv"
+      - "tools/**"
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -13,10 +22,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyyaml
-      - name: Validate every administration CSV
+      - name: Validate every administration CSV (repo root + data/)
         run: |
           status=0
-          for f in data/*.csv; do
+          found=0
+          for f in $(find . -maxdepth 2 -name '*.csv' -not -path './.git/*' -not -path './docs/*' | sort); do
+            found=1
             python tools/validate_administration.py "$f" || status=1
           done
+          if [ "$found" = "0" ]; then echo "no administration CSVs found"; exit 1; fi
           exit $status
