@@ -45,6 +45,12 @@ acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
    rows only (N = 675). Attitudes and overall-evaluation blocks are excluded because the source
    instrument collected some of those items on 7-point scales; course elements, learning gains and
    reasons share the standard scales and are directly comparable.
+6. `allegheny_fsbio201.csv` (68 rows) - institutional post-course means, Allegheny College FSBio 201
+   (Thu et al. 2021, Integrative and Comparative Biology 61(3):944-956, CC BY), Supplement 2;
+   N = 210, Spring 2014-Spring 2017; course elements (gain scale), learning gains, attitudes about science.
+7. `allegheny_national_2014_2017.csv` (68 rows) - the same supplement's 'All Students' national column
+   (N = 41,659, includes the Allegheny cohort), a second national window (Spring 2014-Spring 2017)
+   alongside the 2015-2018 benchmark.
 
 Both CSVs share one long/tidy schema — `source, section, item, item_key, measure, value, n, note` —
 one row per measurement, so measure names are data instead of positional codes. Side-by-side comparison is

@@ -28,5 +28,17 @@
   "label": "Multi-institution biology CURE pool (MCC)",
   "description": "Biology CURE across 19 institutions &middot; Eddy et al. 2023 (PLOS ONE 18(3):e0282170) / LDbase 10.33009/ldbase.1667941609.e3ab &middot; N = 675 treatment (CURE) rows; attitudes &amp; overall blocks excluded (7-point scales in the source instrument)",
   "n_respondents": 675
+ },
+ {
+  "source": "allegheny_fsbio201",
+  "label": "Institutional CURE report, Allegheny College FSBio 201",
+  "description": "Biology CURE, Allegheny College &middot; Thu et al. 2021 (ICB 61(3):944-956), Supplement 2 &middot; N = 210, post-course means, Spring 2014&ndash;Spring 2017",
+  "n_respondents": 210
+ },
+ {
+  "source": "allegheny_national_2014_2017",
+  "label": "National CURE snapshot, Spring 2014&ndash;Spring 2017",
+  "description": "All disciplines nationally (&lsquo;All Students&rsquo; column incl. the Allegheny cohort) &middot; Thu et al. 2021, Supplement 2 &middot; N = 41,659, post-course means",
+  "n_respondents": 41659
  }
 ]
