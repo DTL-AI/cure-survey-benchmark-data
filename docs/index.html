@@ -61,10 +61,10 @@ expands with each contribution.</p>
 <a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">Browse the data</a></p>
 <!-- AUTO:stats -->
 <div class="stats">
-<div class="stat"><b>1,040</b><span>rows in the shared schema</span></div>
+<div class="stat"><b>1,176</b><span>rows in the shared schema</span></div>
 <div class="stat"><b>87</b><span>instrument items shared across sources</span></div>
 <div class="stat"><b>6</b><span>shared survey sections</span></div>
-<div class="stat"><b>24,056</b><span>student respondents across administrations</span></div>
+<div class="stat"><b>65,925</b><span>student respondents across administrations</span></div>
 </div>
 <!-- /AUTO:stats -->
 
@@ -88,6 +88,12 @@ expands with each contribution.</p>
 <div class="card"><span class="tag">SOURCE: MCC_PROTEIN_CURE</span><h3>Multi-institution biology CURE pool (MCC)</h3>
 <p class="sub">Biology CURE across 19 institutions · Eddy et al. 2023 (PLOS ONE 18(3):e0282170) / LDbase 10.33009/ldbase.1667941609.e3ab · N = 675 treatment (CURE) rows; attitudes & overall blocks excluded (7-point scales in the source instrument) &middot;
 98 rows across 3 sections.</p></div>
+<div class="card"><span class="tag">SOURCE: ALLEGHENY_FSBIO201</span><h3>Institutional CURE report, Allegheny College FSBio 201</h3>
+<p class="sub">Biology CURE, Allegheny College · Thu et al. 2021 (ICB 61(3):944-956), Supplement 2 · N = 210, post-course means, Spring 2014–Spring 2017 &middot;
+68 rows across 3 sections.</p></div>
+<div class="card"><span class="tag">SOURCE: ALLEGHENY_NATIONAL_2014_2017</span><h3>National CURE snapshot, Spring 2014–Spring 2017</h3>
+<p class="sub">All disciplines nationally (‘All Students’ column incl. the Allegheny cohort) · Thu et al. 2021, Supplement 2 · N = 41,659, post-course means &middot;
+68 rows across 3 sections.</p></div>
 </div>
 <!-- /AUTO:sourcecards -->
 
@@ -105,21 +111,21 @@ expands with each contribution.</p>
 <h2>Section inventory</h2>
 <p class="sub">Shared sections align 1:1 across sources; source-only sections appear once.</p>
 <!-- AUTO:inventory -->
-<table><tr><th>section</th><th>benchmark items</th><th>yan_2026_tsu items</th><th>loyola_md_bl322_fall2014 items</th><th>cure_national_2014_15 items</th><th>mcc_protein_cure items</th><th>measures (benchmark &rarr; yan_2026_tsu &rarr; loyola_md_bl322_fall2014 &rarr; cure_national_2014_15 &rarr; mcc_protein_cure)</th></tr>
-<tr><td><code>attitudes</code></td><td>22</td><td>22</td><td>22</td><td>22</td><td>&mdash;</td><td class='mono'>post_mean, pre_mean &rarr; d, p, post_mean, post_sd, pre_mean, pre_sd, t &rarr; post_mean, pre_mean &rarr; post_mean, pre_mean</td></tr>
-<tr><td><code>course_elements</code></td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td class='mono'>post_gain_mean, post_gain_sd, pre_experience_mean, pre_experience_sd &rarr; post_mean, post_sd &rarr; post_gain_mean, pre_experience_mean &rarr; post_gain_mean, pre_experience_mean &rarr; post_gain_mean, pre_experience_mean</td></tr>
-<tr><td><code>declared_major_post</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
-<tr><td><code>declared_major_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
-<tr><td><code>degree_aspirations</code></td><td>&mdash;</td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>post_percent, pre_percent</td></tr>
-<tr><td><code>demographics_class_standing_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
-<tr><td><code>demographics_ethnicity_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
-<tr><td><code>demographics_gender_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
-<tr><td><code>learning_gains</code></td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td class='mono'>cure_mean, cure_sd, sure_mean, sure_sd &rarr; post_mean, post_sd &rarr; post_mean &rarr; post_mean &rarr; post_mean</td></tr>
-<tr><td><code>overall</code></td><td>4</td><td>4</td><td>4</td><td>4</td><td>&mdash;</td><td class='mono'>post_mean, post_sd &rarr; post_mean, post_sd &rarr; post_mean &rarr; post_mean</td></tr>
-<tr><td><code>postgrad_plans_post</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
-<tr><td><code>postgrad_plans_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
-<tr><td><code>reasons</code></td><td>10</td><td>10</td><td>10</td><td>&mdash;</td><td>9</td><td class='mono'>count_moderate, count_not_important, count_very_important &rarr; post_mean, post_sd &rarr; count_moderate, count_not_important, count_very_important &rarr; count_moderate, count_not_important, count_very_important</td></tr>
-<tr><td><code>stem_intent</code></td><td>5</td><td>5</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>post_count, post_percent, pre_count, pre_percent &rarr; post_percent, pre_percent</td></tr>
+<table><tr><th>section</th><th>benchmark items</th><th>yan_2026_tsu items</th><th>loyola_md_bl322_fall2014 items</th><th>cure_national_2014_15 items</th><th>mcc_protein_cure items</th><th>allegheny_fsbio201 items</th><th>allegheny_national_2014_2017 items</th><th>measures (benchmark &rarr; yan_2026_tsu &rarr; loyola_md_bl322_fall2014 &rarr; cure_national_2014_15 &rarr; mcc_protein_cure &rarr; allegheny_fsbio201 &rarr; allegheny_national_2014_2017)</th></tr>
+<tr><td><code>attitudes</code></td><td>22</td><td>22</td><td>22</td><td>22</td><td>&mdash;</td><td>22</td><td>22</td><td class='mono'>post_mean, pre_mean &rarr; d, p, post_mean, post_sd, pre_mean, pre_sd, t &rarr; post_mean, pre_mean &rarr; post_mean, pre_mean &rarr; post_mean &rarr; post_mean</td></tr>
+<tr><td><code>course_elements</code></td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td class='mono'>post_gain_mean, post_gain_sd, pre_experience_mean, pre_experience_sd &rarr; post_mean, post_sd &rarr; post_gain_mean, pre_experience_mean &rarr; post_gain_mean, pre_experience_mean &rarr; post_gain_mean, pre_experience_mean &rarr; post_gain_mean &rarr; post_gain_mean</td></tr>
+<tr><td><code>declared_major_post</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>declared_major_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>degree_aspirations</code></td><td>&mdash;</td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>post_percent, pre_percent</td></tr>
+<tr><td><code>demographics_class_standing_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>demographics_ethnicity_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>demographics_gender_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>learning_gains</code></td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td class='mono'>cure_mean, cure_sd, sure_mean, sure_sd &rarr; post_mean, post_sd &rarr; post_mean &rarr; post_mean &rarr; post_mean &rarr; post_mean &rarr; post_mean</td></tr>
+<tr><td><code>overall</code></td><td>4</td><td>4</td><td>4</td><td>4</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>post_mean, post_sd &rarr; post_mean, post_sd &rarr; post_mean &rarr; post_mean</td></tr>
+<tr><td><code>postgrad_plans_post</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>postgrad_plans_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>reasons</code></td><td>10</td><td>10</td><td>10</td><td>&mdash;</td><td>9</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count_moderate, count_not_important, count_very_important &rarr; post_mean, post_sd &rarr; count_moderate, count_not_important, count_very_important &rarr; count_moderate, count_not_important, count_very_important</td></tr>
+<tr><td><code>stem_intent</code></td><td>5</td><td>5</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>post_count, post_percent, pre_count, pre_percent &rarr; post_percent, pre_percent</td></tr>
 </table>
 <p class="sub" style="margin-top:14px">Source-only sections:</p>
 <table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>
