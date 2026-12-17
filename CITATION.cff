@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  If you use this dataset, please cite it as below. The underlying survey
+  instruments are credited in README.md (Grinnell College SURE CURE surveys;
+  Yan et al. 2026, ASCE J. Civ. Eng. Educ.).
+title: >-
+  CURE Survey Dataset: community-contributed comparison administrations of the
+  standard CURE survey instrument
+type: dataset
+license: CC-BY-4.0
+authors:
+  - family-names: Jiang
+    given-names: Yuhan
+    affiliation: Morgan State University
+repository-code: https://github.com/DTL-AI/cure-survey-benchmark-data
+url: https://dtl-ai.github.io/cure-survey-benchmark-data/
+preferred-citation:
+  type: dataset
+  title: >-
+    CURE Survey Dataset: community-contributed comparison administrations of the
+    standard CURE survey instrument
+  authors:
+    - family-names: Jiang
+      given-names: Yuhan
+      affiliation: Morgan State University
+  doi: 10.5281/zenodo.25313232
+  date-released: 2026-12-16
+  version: v1.0.0
+keywords:
+  - CURE survey
+  - undergraduate research
+  - STEM education
+  - civil engineering education
+  - benchmark data
