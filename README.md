@@ -13,13 +13,13 @@ acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
 
 ## Contents and sources
 
-1. `benchmark_2015-2018_all_students.csv` (380 rows) — national benchmark.
+1. `data/benchmark_2015-2018_all_students.csv` (380 rows) — national benchmark.
    Source: Lopatto, D., & Jaworski, L. (2018). *CURE Benchmarks 2015–2018.* Grinnell College SURE surveys.
    https://sure.sites.grinnell.edu/wp-content/uploads/2020/05/CURE-Benchmark-Statistics-2015-2018.pdf
    N = 18,062 matched pre/post CURE surveys, Jan 1 2015 – May 13 2018. The source site states readers
    are free to use the statistics for comparison with their own data; raw microdata is not public
    (centralized collection ended after AY 2017–18; contact David Lopatto, lopatto@grinnell.edu).
-2. `yan2026_tsu_civil_engineering_tables.csv` (294 rows) — civil-engineering comparator.
+2. `data/yan2026_tsu_civil_engineering_tables.csv` (294 rows) — civil-engineering comparator.
    Source: Yan, J., Yang, L., Xiong, K., Liu, S., & Li, L. (2026). "Exploring the Impact of
    Course-Based Research Experiences on Student Engagement in STEM at HBCUs." *Journal of Civil
    Engineering Education* (ASCE) 152(4): 04026015. DOI 10.1061/JCEECD.EIENG-2407.
