@@ -12,6 +12,7 @@ authors:
   - family-names: Jiang
     given-names: Yuhan
     affiliation: Morgan State University
+    orcid: https://orcid.org/0000-0001-9661-1022
 repository-code: https://github.com/DTL-AI/cure-survey-benchmark-data
 url: https://dtl-ai.github.io/cure-survey-benchmark-data/
 preferred-citation:
@@ -23,7 +24,7 @@ preferred-citation:
     - family-names: Jiang
       given-names: Yuhan
       affiliation: Morgan State University
-  doi: 10.5281/zenodo.25313232
+  doi: 10.5281/zenodo.25313231
   date-released: 2026-12-16
   version: v1.0.0
 keywords:
