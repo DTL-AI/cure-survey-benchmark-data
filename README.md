@@ -1,0 +1,80 @@
+# CURE Survey Comparison Dataset — National Benchmark 2015–2018 + Yan et al. 2026 (HBCU)
+
+Assembled 2026-12-16. Machine-readable comparison dataset for Course-Based Undergraduate Research
+Experience (CURE) survey analysis: the national CURE benchmark (Lopatto & Jaworski, Grinnell College)
+and the closest engineering/HBCU comparator (Yan et al. 2026, Tennessee State University).
+
+"CURE" here = **Course-Based Undergraduate Research Experience** — not the ML benchmarks that share the
+acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
+
+## Contents and sources
+
+1. `benchmark_2015-2018_all_students.csv` (380 rows) — national benchmark.
+   Source: Lopatto, D., & Jaworski, L. (2018). *CURE Benchmarks 2015–2018.* Grinnell College SURE surveys.
+   https://sure.sites.grinnell.edu/wp-content/uploads/2020/05/CURE-Benchmark-Statistics-2015-2018.pdf
+   N = 18,062 matched pre/post CURE surveys, Jan 1 2015 – May 13 2018. The source site states readers
+   are free to use the statistics for comparison with their own data; raw microdata is not public
+   (centralized collection ended after AY 2017–18; contact David Lopatto, lopatto@grinnell.edu).
+2. `yan2026_tsu_civil_engineering_tables.csv` (294 rows) — civil-engineering comparator.
+   Source: Yan, J., Yang, L., Xiong, K., Liu, S., & Li, L. (2026). "Exploring the Impact of
+   Course-Based Research Experiences on Student Engagement in STEM at HBCUs." *Journal of Civil
+   Engineering Education* (ASCE) 152(4): 04026015. DOI 10.1061/JCEECD.EIENG-2407.
+   Tennessee State University (HBCU), five civil/architectural engineering courses (ENGR 1021, CVEN 3140
+   fall 2023; CVEN 3100, CVEN 3130, ARCE 4150 spring 2024); pre-course N=159, post-course N=81;
+   independent-samples t-tests on UNMATCHED cohorts. Raw data: available from the corresponding author
+   (Jing Yan, jyan@tnstate.edu) upon reasonable request. The publisher's PDF is © ASCE and is NOT
+   redistributed here — cite via DOI.
+3. Survey instruments (pre-course, post-course, annotated, instructor form) are public under
+   CC BY-NC-SA 4.0 (© 2005–18 Grinnell College) at https://sure.sites.grinnell.edu/cure-survey/ and are
+   not bundled here; fetch from the source if needed.
+
+## Column dictionary (shared schema)
+
+Both CSVs share one long/tidy schema — `source, section, item, item_key, measure, value, n, note` —
+one row per measurement, so measure names are data instead of positional codes. Side-by-side comparison is
+then a filter/join: match on `section` + `item_key`, pivot on `measure`, split on `source`.
+
+- `source`: `benchmark` (national, all disciplines) | `yan_2026_tsu` (civil/architectural engineering, HBCU).
+- `section`: instrument block — shared: `attitudes` (22), `course_elements` (25), `learning_gains` (21),
+  `overall` (4), `stem_intent` (5), `reasons` (10); source-only: benchmark `demographics_*`,
+  `declared_major_*`, `postgrad_plans_*`; Yan `degree_aspirations`.
+- `item`: the source's own wording for that item — wording differences stay visible per row.
+- `item_key`: canonical key for the six shared instrument blocks (wording variants across the two
+  administrations map here); empty for source-only blocks.
+- `measure` (benchmark): `pre_mean`/`post_mean` (attitudes; SDs not published by source);
+  `pre_experience_mean/_sd`, `post_gain_mean/_sd` (course_elements — pre is experience, post is gain);
+  `cure_mean/_sd`, `sure_mean/_sd` (learning_gains — CURE-vs-SURE cohorts, NOT two time points);
+  `post_mean`/`post_sd` (overall); `count_not_important`/`count_moderate`/`count_very_important` + `n`
+  (reasons, 1–3 scale); `pre_count`/`post_count`, `pre_percent`/`post_percent` (stem_intent);
+  `count`/`percent` (demographics-type blocks).
+- `measure` (Yan): `post_mean`/`post_sd` (T1–T4, post-course only in the source);
+  `pre_percent`/`post_percent` (T5/T6); `pre_mean`/`pre_sd`/`post_mean`/`post_sd`/`t`/`p`/`d`
+  (attitudes, unmatched-cohort tests, n pre=159 / post=81). Paper Tables 8–9 are valence-grouped views
+  of the attitudes block and are not re-listed.
+- `n`: per-row N where the source publishes it; `note`: per-row caveats.
+
+## Verification
+
+- Compiled 2026-12-16 and cross-verified cell-by-cell between two independent extractions of the source
+  PDFs (linear text layer and pdfminer layout-coordinate rebuild): all overlapping blocks agree on every
+  numeric cell — Yan 92/92; benchmark attitudes 22/22, course elements 25/25, learning gains 21/21,
+  overall 4/4, reasons 10/10, post-grad plans 8/8, STEM intent 5/5. Only column-order and label-wording
+  differences exist between the two extractions.
+- The cross-check caught two transcription errors, fixed in this release: (1) learning-gains item
+  "Understanding how scientists work on real problems" CURE SD is 1.00 (not 1.01); (2) declared-major
+  counts are post-course under n=17,778 while pre n=17,813 (83.5% Yes pre vs 87.4% post).
+
+## Caveats for use
+
+- Benchmark population is biology/chemistry-dominated intro courses; a required civil-engineering course
+  differs — use Yan et al. (2026) as the closest CE/HBCU comparator and the benchmark as general-STEM context.
+- Yan's pre/post tests are unmatched cohort comparisons; a design with unique-sentence linking yields true
+  matched pairs (a methodological advantage over the comparator).
+- Benchmark `learning_gains` measures are `cure_*` vs `sure_*` cohorts, not two time points.
+- Report within-course comparisons descriptively or with matched tests, mirroring how the source paper
+  treats its post-only tables.
+
+## Reuse
+
+Derived aggregate numbers carry no copyright of their own; this pack is released under
+CC-BY 4.0 (see LICENSE); attribution to the sources above is requested. The Grinnell survey instruments remain CC BY-NC-SA 4.0. The ASCE paper is not redistributed.
