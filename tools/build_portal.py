@@ -13,7 +13,7 @@ are refilled from the data on every run, and .github/workflows/portal-update.yml
 every push that touches data or the registry. Charts inside the template are static by design;
 extend them in the template when a new administration needs a new panel.
 """
-import csv, json, os, collections, re
+import csv, html, json, os, collections, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -64,8 +64,12 @@ def fill(template, by_src, src_order, reg):
             continue
         rs = by_src[s]
         secs = len({r["section"] for r in rs})
+        # registry text is plain UTF-8; unescape defensively if a submission
+        # stored HTML entities (they would otherwise render literally)
+        label = html.unescape(e["label"])
+        desc = html.unescape(e["description"])
         cards.append(f'<div class="card"><span class="tag">SOURCE: {s.upper()}</span>'
-                     f'<h3>{e["label"]}</h3>\n<p class="sub">{e["description"]} &middot;\n'
+                     f'<h3>{label}</h3>\n<p class="sub">{desc} &middot;\n'
                      f'{len(rs)} rows across {secs} sections.</p></div>')
     cards.append("</div>")
     template = swap(template, "sourcecards", "\n".join(cards))
