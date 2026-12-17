@@ -13,7 +13,7 @@ are refilled from the data on every run, and .github/workflows/portal-update.yml
 every push that touches data or the registry. Charts inside the template are static by design;
 extend them in the template when a new administration needs a new panel.
 """
-import csv, html, json, os, collections, re
+import csv, html, json, os, collections, re, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -23,6 +23,23 @@ COLS = ["source", "section", "item", "item_key", "measure", "value", "n", "note"
 def load_registry():
     with open(os.path.join(ROOT, "dictionary", "sources.json"), encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def load_yamls():
+    """simple key: value metadata YAMLs (no third-party parser): data/<source>.yaml"""
+    out = {}
+    d = os.path.join(ROOT, "data")
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not f.endswith(".yaml"):
+            continue
+        meta = {}
+        for line in open(os.path.join(d, f), encoding="utf-8"):
+            line = line.split("#", 1)[0].strip()
+            m = re.match(r"^([a-z_]+):\s*(.*)$", line)
+            if m:
+                meta[m.group(1)] = m.group(2).strip().strip('"')
+        out[meta.get("source", f[:-5])] = meta
+    return out
 
 
 def load_all():
@@ -38,7 +55,110 @@ def load_all():
     return rows
 
 
-def fill(template, by_src, src_order, reg):
+def hbar_svg(rows, series, maxv=5, width=800, label_w=320, top=26, bar_h=5, gap=3):
+    """Flat horizontal grouped-bar chart; rows = [(label, [v per series])].
+    Labels carry a <title> tooltip with the full item wording; value columns sit right of the plot."""
+    s = len(series)
+    val_area = 44 * s
+    plot_x0, plot_x1 = label_w, width - val_area
+    scale = (plot_x1 - plot_x0) / float(maxv)
+    rh = s * bar_h + (s - 1) * gap + 8
+    height = top + rh * len(rows) + 8
+    out = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="'
+           + html.escape(" vs ".join(n for n, _ in series)) + '">']
+    for k in range(int(maxv) + 1):
+        x = plot_x0 + k * scale
+        out.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{height-8}" class="grid"/>')
+        out.append(f'<text x="{x:.1f}" y="{height-8}" class="v" text-anchor="middle">{k}</text>')
+    for k, (name, _op) in enumerate(series):
+        out.append(f'<text x="{plot_x1 + 16 + k*44}" y="14" class="h">{html.escape(name)}</text>')
+    for i, (label, vals) in enumerate(rows):
+        y = top + i * rh
+        disp = label if len(label) <= 52 else label[:49] + "…"
+        out.append(f'<text x="{label_w-8}" y="{y+rh/2+3}" text-anchor="end" class="l">'
+                   f'<title>{html.escape(label)}</title>{html.escape(disp)}</text>')
+        for k, (_name, op) in enumerate(series):
+            v = vals[k] if k < len(vals) else 0
+            w = max(0.0, v * scale)
+            out.append(f'<rect x="{plot_x0}" y="{y+4+k*(bar_h+gap):.1f}" width="{w:.1f}" '
+                       f'height="{bar_h}" fill="var(--acc)" opacity="{op}" rx="2">'
+                       f'<title>{html.escape(series[k][0])}: {v}</title></rect>')
+            out.append(f'<text x="{plot_x1+16+k*44}" y="{y+rh/2+3}" class="v">{v:.2f}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def item_labels(by_src):
+    """(section, item_key) -> first published item wording (benchmark order preferred)"""
+    out = {}
+    for src in ("benchmark", "yan_2026_tsu"):
+        for r in by_src.get(src, []):
+            out.setdefault((r["section"], r["item_key"]), r["item"])
+    return out
+
+
+def mean_of(by_src, src, section, measure):
+    out = collections.OrderedDict()
+    for r in by_src.get(src, []):
+        if r["section"] == section and r["measure"] == measure and r["value"]:
+            out.setdefault(r["item_key"], []).append(float(r["value"]))
+    return collections.OrderedDict((k, sum(v) / len(v)) for k, v in out.items())
+
+
+def chart_panels(by_src, reg):
+    panels = []
+    lab = {e["source"]: html.unescape(e["label"]) for e in reg}
+    il = item_labels(by_src)
+    # P1 attitudes pre/post, benchmark vs Yan
+    a_b, a_y = mean_of(by_src, "benchmark", "attitudes", "pre_mean"), mean_of(by_src, "yan_2026_tsu", "attitudes", "pre_mean")
+    a_bp, a_yp = mean_of(by_src, "benchmark", "attitudes", "post_mean"), mean_of(by_src, "yan_2026_tsu", "attitudes", "post_mean")
+    keys = list(a_b) or list(a_bp)
+    rows = [(il.get(("attitudes", k), k), [v if v is not None else 0 for v in
+            (a_b.get(k), a_bp.get(k), a_y.get(k, 0), a_yp.get(k, 0))]) for k in keys]
+    panels.append(("Attitudes: pre &rarr; post mean (0&ndash;5)",
+                   hbar_svg(rows, [("B-pre", .5), ("B-post", .95), ("Y-pre", .5), ("Y-post", .95)])))
+    # P2 stem intent percent pre/post per source
+    srows = []
+    for src in by_src:
+        pre, post = mean_of(by_src, src, "stem_intent", "pre_percent"), mean_of(by_src, src, "stem_intent", "post_percent")
+        if pre or post:
+            srows.append((lab.get(src, src), [sum(pre.values()) / len(pre) if pre else 0,
+                                              sum(post.values()) / len(post) if post else 0]))
+    if srows:
+        panels.append(("STEM intent: pre &rarr; post percent, by source", hbar_svg(srows, [("pre", .5), ("post", .95)], maxv=100)))
+    # P3 learning gains CURE vs SURE cohort means (benchmark)
+    cg, sg = mean_of(by_src, "benchmark", "learning_gains", "cure_mean"), mean_of(by_src, "benchmark", "learning_gains", "sure_mean")
+    gkeys = list(cg) or list(sg)
+    if gkeys:
+        rows = [(il.get(("learning_gains", k), k), [cg.get(k, 0), sg.get(k, 0)]) for k in gkeys]
+        panels.append(("Learning gains: CURE vs SURE cohort means (benchmark)", hbar_svg(rows, [("CURE", .95), ("SURE", .5)])))
+    # P4 overall post means, benchmark vs Yan
+    ob, oy = mean_of(by_src, "benchmark", "overall", "post_mean"), mean_of(by_src, "yan_2026_tsu", "overall", "post_mean")
+    okeys = list(ob) or list(oy)
+    if okeys:
+        rows = [(il.get(("overall", k), k), [ob.get(k, 0), oy.get(k, 0)]) for k in okeys]
+        panels.append(("Overall post-course means, benchmark vs Yan", hbar_svg(rows, [("benchmark", .95), ("yan", .5)])))
+    return panels
+
+
+def source_table(by_src, reg, yamls):
+    rows = ['<table><tr><th>source</th><th>administration</th><th>type / discipline</th><th>term</th>'
+            '<th>N</th><th>rows</th><th>sections</th></tr>']
+    for e in reg:
+        s = e["source"]
+        if s not in by_src:
+            continue
+        meta = yamls.get(s, {})
+        rows.append(f"<tr><td><code>{s}</code></td><td>{html.unescape(e['label'])}</td>"
+                    f"<td>{html.escape(meta.get('institution_type', ''))} &middot; {html.escape(meta.get('discipline', ''))}</td>"
+                    f"<td>{html.escape(meta.get('term', ''))}</td>"
+                    f"<td>{meta.get('n_pre', '')}&nbsp;/&nbsp;{meta.get('n_post', '')}</td>"
+                    f"<td>{len(by_src[s])}</td><td>{len({r['section'] for r in by_src[s]})}</td></tr>")
+    rows.append("</table>")
+    return "".join(rows)
+
+
+def fill(template, by_src, src_order, reg, yamls):
     # --- stats ---
     present = collections.defaultdict(set)
     for s in src_order:
@@ -97,6 +217,18 @@ def fill(template, by_src, src_order, reg):
                        f"<td>{len({r['item_key'] for r in rs})}</td><td>{len(rs)}</td></tr>")
     inv.append("</table>")
     template = swap(template, "inventory", "\n".join(inv))
+    # --- source comparison table ---
+    template = swap(template, "sourcetable", source_table(by_src, reg, yamls))
+    # --- chart panels (computed, so new administrations appear automatically) ---
+    cards = []
+    for title, svg in chart_panels(by_src, reg):
+        cards.append(f'<div class="card"><h3>{title}</h3>{svg}</div>')
+    template = swap(template, "charts", "\n".join(cards))
+    # --- footer build stamp ---
+    stamp = (f"Portal regenerated {datetime.date.today().isoformat()} from "
+             f"{sum(len(v) for v in by_src.values()):,} rows across {len(by_src)} sources "
+             f"by tools/build_portal.py (static SVG charts, no external libraries).")
+    template = swap(template, "updated", f"<p>{stamp}</p>")
     return template
 
 
@@ -111,6 +243,7 @@ def swap(template, name, body):
 
 def main():
     reg = load_registry()
+    yamls = load_yamls()
     rows = load_all()
     by_src = collections.defaultdict(list)
     for r in rows:
@@ -119,7 +252,7 @@ def main():
                 [s for s in sorted(by_src) if s not in [e["source"] for e in reg]]
     with open(os.path.join(ROOT, "templates", "portal_template.html"), encoding="utf-8") as fh:
         template = fh.read()
-    out = fill(template, by_src, src_order, reg)
+    out = fill(template, by_src, src_order, reg, yamls)
     dst = os.path.join(ROOT, "docs", "index.html")
     with open(dst, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(out)
