@@ -1,0 +1,13 @@
+source: "mcc_protein_cure"
+institution_type: "multi-institution pool (19 institutions, Malate dehydrogenase CUREs Community)"
+discipline: "biology (protein-centric CURE)"
+course_level: "undergraduate introductory biology"
+term: "not stated in public file; deposited 2022-11 (Eddy et al. 2023, PLOS ONE 18(3):e0282170)"
+instrument_version: "standard Lopatto CURE survey; attitudes and overall evaluation blocks collected on mixed/extended (up to 7-point) scales and EXCLUDED from the shared schema; course_elements, learning_gains and reasons share the standard scales"
+irb_status: "depositor-reported consent; public file under ODC-By; we publish aggregates only"
+n_pre: 675
+n_post: 675
+license: "CC-BY-4.0"
+contact: "yjiang@morgan.edu (curator)"
+provenance: "LDbase dataset 10.33009/ldbase.1667941609.e3ab; treatment (Condition==1) rows only; item mapping via the file's own Codebook sheet to canonical item_key"
+scale_note: "attitudes (Science_*) and OverallEvaluation_* use 7-point scales for some items; excluded to keep the shared schema 5-point"

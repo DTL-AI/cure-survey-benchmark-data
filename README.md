@@ -39,6 +39,12 @@ acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
    collection window Jun 1 2014 - Jan 6 2015; N up to 5,057 per item, unmatched. Provides a pre-2015
    national comparator against the 2015-2018 benchmark.
 ## Column dictionary (shared schema)
+5. `mcc_protein_cure.csv` (98 rows) - multi-institution biology CURE pool, Malate dehydrogenase CUREs
+   Community (Eddy et al. 2023, PLOS ONE 18(3):e0282170); source data LDbase DOI
+   10.33009/ldbase.1667941609.e3ab (ODC-By), 1,136 students across 19 institutions; treatment (CURE)
+   rows only (N = 675). Attitudes and overall-evaluation blocks are excluded because the source
+   instrument collected some of those items on 7-point scales; course elements, learning gains and
+   reasons share the standard scales and are directly comparable.
 
 Both CSVs share one long/tidy schema — `source, section, item, item_key, measure, value, n, note` —
 one row per measurement, so measure names are data instead of positional codes. Side-by-side comparison is
