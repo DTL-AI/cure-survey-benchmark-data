@@ -1,0 +1,295 @@
+source,section,item,item_key,measure,value,n,note
+yan_2026_tsu,reasons,To fill a requirement for my major,major_req,post_mean,2.79,,
+yan_2026_tsu,reasons,To fill a requirement for my major,major_req,post_sd,0.2,,
+yan_2026_tsu,reasons,I need it for my desired employment after college,employment,post_mean,2.68,,
+yan_2026_tsu,reasons,I need it for my desired employment after college,employment,post_sd,0.3,,
+yan_2026_tsu,reasons,To get hands-on research experience,hands_on_research,post_mean,2.68,,
+yan_2026_tsu,reasons,To get hands-on research experience,hands_on_research,post_sd,0.3,,
+yan_2026_tsu,reasons,I need it for graduate or professional school,grad_prof_school,post_mean,2.66,,
+yan_2026_tsu,reasons,I need it for graduate or professional school,grad_prof_school,post_sd,0.37,,
+yan_2026_tsu,reasons,Interest in the subject matter,interest_subject,post_mean,2.58,,
+yan_2026_tsu,reasons,Interest in the subject matter,interest_subject,post_sd,0.32,,
+yan_2026_tsu,reasons,To learn about science and the research process,science_research_process,post_mean,2.57,,
+yan_2026_tsu,reasons,To learn about science and the research process,science_research_process,post_sd,0.38,,
+yan_2026_tsu,reasons,The course and/or the instructor has a good reputation,reputation,post_mean,2.57,,
+yan_2026_tsu,reasons,The course and/or the instructor has a good reputation,reputation,post_sd,0.4,,
+yan_2026_tsu,reasons,To learn lab techniques,lab_techniques_reason,post_mean,2.54,,
+yan_2026_tsu,reasons,To learn lab techniques,lab_techniques_reason,post_sd,0.42,,
+yan_2026_tsu,reasons,It fits in my schedule,schedule_fit,post_mean,2.53,,
+yan_2026_tsu,reasons,It fits in my schedule,schedule_fit,post_sd,0.42,,
+yan_2026_tsu,reasons,To fill a distribution requirement,distribution_req,post_mean,2.45,,
+yan_2026_tsu,reasons,To fill a distribution requirement,distribution_req,post_sd,0.42,,
+yan_2026_tsu,course_elements,At least one project that is assigned and structured by the instructor,instructor_structured_project,post_mean,3.94,,
+yan_2026_tsu,course_elements,At least one project that is assigned and structured by the instructor,instructor_structured_project,post_sd,0.91,,
+yan_2026_tsu,course_elements,Work individually,work_individually,post_mean,3.86,,
+yan_2026_tsu,course_elements,Work individually,work_individually,post_sd,0.88,,
+yan_2026_tsu,course_elements,Project in which students have some input into the research process,student_input_project,post_mean,3.72,,
+yan_2026_tsu,course_elements,Project in which students have some input into the research process,student_input_project,post_sd,0.86,,
+yan_2026_tsu,course_elements,Become responsible for a part of the project,responsible_for_part,post_mean,3.7,,
+yan_2026_tsu,course_elements,Become responsible for a part of the project,responsible_for_part,post_sd,1.26,,
+yan_2026_tsu,course_elements,Analyze data,analyze_data,post_mean,3.7,,
+yan_2026_tsu,course_elements,Analyze data,analyze_data,post_sd,1.4,,
+yan_2026_tsu,course_elements,Computer modeling,computer_modeling,post_mean,3.69,,
+yan_2026_tsu,course_elements,Computer modeling,computer_modeling,post_sd,1.39,,
+yan_2026_tsu,course_elements,Listen to lectures,listen_lectures,post_mean,3.68,,
+yan_2026_tsu,course_elements,Listen to lectures,listen_lectures,post_sd,1.05,,
+yan_2026_tsu,course_elements,Work as a whole class,work_whole_class,post_mean,3.61,,
+yan_2026_tsu,course_elements,Work as a whole class,work_whole_class,post_sd,1.57,,
+yan_2026_tsu,course_elements,Collect data,collect_data,post_mean,3.57,,
+yan_2026_tsu,course_elements,Collect data,collect_data,post_sd,1.41,,
+yan_2026_tsu,course_elements,Scripted lab or project where students know the expected outcome,scripted_lab_known_outcome,post_mean,3.45,,
+yan_2026_tsu,course_elements,Scripted lab or project where students know the expected outcome,scripted_lab_known_outcome,post_sd,1.16,,
+yan_2026_tsu,course_elements,A project entirely of student design,student_design_project,post_mean,3.45,,
+yan_2026_tsu,course_elements,A project entirely of student design,student_design_project,post_sd,1.0,,
+yan_2026_tsu,course_elements,Work on problem sets,problem_sets,post_mean,3.43,,
+yan_2026_tsu,course_elements,Work on problem sets,problem_sets,post_sd,1.43,,
+yan_2026_tsu,course_elements,Present results orally,present_oral,post_mean,3.42,,
+yan_2026_tsu,course_elements,Present results orally,present_oral,post_sd,1.7,,
+yan_2026_tsu,course_elements,Discuss reading materials in class,discuss_readings,post_mean,3.41,,
+yan_2026_tsu,course_elements,Discuss reading materials in class,discuss_readings,post_sd,1.48,,
+yan_2026_tsu,course_elements,Present results in written papers or reports,present_written,post_mean,3.37,,
+yan_2026_tsu,course_elements,Present results in written papers or reports,present_written,post_sd,1.52,,
+yan_2026_tsu,course_elements,Maintain lab notebook,lab_notebook,post_mean,3.35,,
+yan_2026_tsu,course_elements,Maintain lab notebook,lab_notebook,post_sd,1.91,,
+yan_2026_tsu,course_elements,A lab or project in which no one knows the outcome,lab_no_one_knows,post_mean,3.31,,
+yan_2026_tsu,course_elements,A lab or project in which no one knows the outcome,lab_no_one_knows,post_sd,1.77,,
+yan_2026_tsu,course_elements,Read primary scientific literature,read_primary_lit,post_mean,3.31,,
+yan_2026_tsu,course_elements,Read primary scientific literature,read_primary_lit,post_sd,1.3,,
+yan_2026_tsu,course_elements,Work in small groups,work_small_groups,post_mean,3.3,,
+yan_2026_tsu,course_elements,Work in small groups,work_small_groups,post_sd,1.73,,
+yan_2026_tsu,course_elements,Read a textbook,read_textbook,post_mean,3.29,,
+yan_2026_tsu,course_elements,Read a textbook,read_textbook,post_sd,1.64,,
+yan_2026_tsu,course_elements,Take tests in class,tests_in_class,post_mean,3.29,,
+yan_2026_tsu,course_elements,Take tests in class,tests_in_class,post_sd,1.55,,
+yan_2026_tsu,course_elements,A lab or project in which only the instructor knows the outcome,lab_only_instructor_knows,post_mean,3.24,,
+yan_2026_tsu,course_elements,A lab or project in which only the instructor knows the outcome,lab_only_instructor_knows,post_sd,1.48,,
+yan_2026_tsu,course_elements,Present posters,present_posters,post_mean,3.12,,
+yan_2026_tsu,course_elements,Present posters,present_posters,post_sd,1.86,,
+yan_2026_tsu,course_elements,Write a research proposal,write_proposal,post_mean,3.05,,
+yan_2026_tsu,course_elements,Write a research proposal,write_proposal,post_sd,1.37,,
+yan_2026_tsu,course_elements,Critique the work of other students,critique_peers,post_mean,3.02,,
+yan_2026_tsu,course_elements,Critique the work of other students,critique_peers,post_sd,1.66,,
+yan_2026_tsu,learning_gains,Learning to work independently,work_independently,post_mean,3.76,,
+yan_2026_tsu,learning_gains,Learning to work independently,work_independently,post_sd,0.89,,
+yan_2026_tsu,learning_gains,Understanding how knowledge is constructed,knowledge_constructed,post_mean,3.7,,
+yan_2026_tsu,learning_gains,Understanding how knowledge is constructed,knowledge_constructed,post_sd,1.02,,
+yan_2026_tsu,learning_gains,Learning ethical conduct in your field,ethical_conduct,post_mean,3.66,,
+yan_2026_tsu,learning_gains,Learning ethical conduct in your field,ethical_conduct,post_sd,1.03,,
+yan_2026_tsu,learning_gains,Self-confidence,self_confidence,post_mean,3.65,,
+yan_2026_tsu,learning_gains,Self-confidence,self_confidence,post_sd,1.05,,
+yan_2026_tsu,learning_gains,Becoming part of a learning community,learning_community,post_mean,3.65,,
+yan_2026_tsu,learning_gains,Becoming part of a learning community,learning_community,post_sd,1.06,,
+yan_2026_tsu,learning_gains,Understanding the research process in your field,understand_research_process,post_mean,3.64,,
+yan_2026_tsu,learning_gains,Understanding the research process in your field,understand_research_process,post_sd,1.04,,
+yan_2026_tsu,learning_gains,Tolerance for obstacles faced in the research process,tolerance_obstacles,post_mean,3.64,,
+yan_2026_tsu,learning_gains,Tolerance for obstacles faced in the research process,tolerance_obstacles,post_sd,0.87,,
+yan_2026_tsu,learning_gains,Ability to analyze data and other information,analyze_data_info,post_mean,3.62,,
+yan_2026_tsu,learning_gains,Ability to analyze data and other information,analyze_data_info,post_sd,1.0,,
+yan_2026_tsu,learning_gains,Understanding science,understanding_science,post_mean,3.59,,
+yan_2026_tsu,learning_gains,Understanding science,understanding_science,post_sd,0.86,,
+yan_2026_tsu,learning_gains,Readiness for more demanding research,readiness_demanding,post_mean,3.58,,
+yan_2026_tsu,learning_gains,Readiness for more demanding research,readiness_demanding,post_sd,0.89,,
+yan_2026_tsu,learning_gains,Ability to read and understand primary literature,read_understand_primary_lit,post_mean,3.56,,
+yan_2026_tsu,learning_gains,Ability to read and understand primary literature,read_understand_primary_lit,post_sd,0.9,,
+yan_2026_tsu,learning_gains,Understanding that scientific assertions require supporting evidence,assertions_require_evidence,post_mean,3.51,,
+yan_2026_tsu,learning_gains,Understanding that scientific assertions require supporting evidence,assertions_require_evidence,post_sd,1.2,,
+yan_2026_tsu,learning_gains,Ability to integrate theory and practice,integrate_theory_practice,post_mean,3.5,,
+yan_2026_tsu,learning_gains,Ability to integrate theory and practice,integrate_theory_practice,post_sd,0.96,,
+yan_2026_tsu,learning_gains,Understanding how scientists think,scientists_think,post_mean,3.49,,
+yan_2026_tsu,learning_gains,Understanding how scientists think,scientists_think,post_sd,1.1,,
+yan_2026_tsu,learning_gains,Understanding how scientists work on real problems,scientists_real_problems,post_mean,3.49,,
+yan_2026_tsu,learning_gains,Understanding how scientists work on real problems,scientists_real_problems,post_sd,1.16,,
+yan_2026_tsu,learning_gains,Skill in the interpretation of results,interpret_results,post_mean,3.47,,
+yan_2026_tsu,learning_gains,Skill in the interpretation of results,interpret_results,post_sd,1.09,,
+yan_2026_tsu,learning_gains,Learning laboratory techniques,lab_techniques,post_mean,3.46,,
+yan_2026_tsu,learning_gains,Learning laboratory techniques,lab_techniques,post_sd,0.97,,
+yan_2026_tsu,learning_gains,Skill in how to give an effective oral presentation,oral_presentation_skill,post_mean,3.43,,
+yan_2026_tsu,learning_gains,Skill in how to give an effective oral presentation,oral_presentation_skill,post_sd,1.03,,
+yan_2026_tsu,learning_gains,Clarification of a career path,career_path_clarification,post_mean,3.42,,
+yan_2026_tsu,learning_gains,Clarification of a career path,career_path_clarification,post_sd,1.0,,
+yan_2026_tsu,learning_gains,Skill in science writing,science_writing_skill,post_mean,3.29,,
+yan_2026_tsu,learning_gains,Skill in science writing,science_writing_skill,post_sd,1.19,,
+yan_2026_tsu,learning_gains,Confidence in my potential to be a teacher of science,teacher_potential_confidence,post_mean,3.21,,
+yan_2026_tsu,learning_gains,Confidence in my potential to be a teacher of science,teacher_potential_confidence,post_sd,1.37,,
+yan_2026_tsu,overall,I was able to ask questions in this class and get helpful responses,ask_questions_helpful,post_mean,4.12,,
+yan_2026_tsu,overall,I was able to ask questions in this class and get helpful responses,ask_questions_helpful,post_sd,0.97,,
+yan_2026_tsu,overall,This course was a good way of learning about the subject matter,good_way_subject,post_mean,3.97,,
+yan_2026_tsu,overall,This course was a good way of learning about the subject matter,good_way_subject,post_sd,1.13,,
+yan_2026_tsu,overall,This course had a positive effect on my interest in science,positive_interest,post_mean,3.96,,
+yan_2026_tsu,overall,This course had a positive effect on my interest in science,positive_interest,post_sd,0.97,,
+yan_2026_tsu,overall,This course was a good way of learning about the process of scientific research,good_way_research_process,post_mean,3.82,,
+yan_2026_tsu,overall,This course was a good way of learning about the process of scientific research,good_way_research_process,post_sd,1.16,,
+yan_2026_tsu,stem_intent,Definitely yes,definitely_yes,pre_percent,58.6,,
+yan_2026_tsu,stem_intent,Definitely yes,definitely_yes,post_percent,59.4,,
+yan_2026_tsu,stem_intent,Likely,likely,pre_percent,15.8,,
+yan_2026_tsu,stem_intent,Likely,likely,post_percent,17.3,,
+yan_2026_tsu,stem_intent,Not sure,not_sure,pre_percent,15.8,,
+yan_2026_tsu,stem_intent,Not sure,not_sure,post_percent,13.1,,
+yan_2026_tsu,stem_intent,Unlikely,unlikely,pre_percent,1.5,,
+yan_2026_tsu,stem_intent,Unlikely,unlikely,post_percent,4.4,,
+yan_2026_tsu,stem_intent,Definitely no,definitely_no,pre_percent,8.3,,
+yan_2026_tsu,stem_intent,Definitely no,definitely_no,post_percent,5.8,,
+yan_2026_tsu,degree_aspirations,I now plan to pursue a master's degree in STEM,,pre_percent,30.8,,
+yan_2026_tsu,degree_aspirations,I now plan to pursue a master's degree in STEM,,post_percent,30.9,,
+yan_2026_tsu,degree_aspirations,I now plan to pursue a doctoral degree in STEM,,pre_percent,25.1,,
+yan_2026_tsu,degree_aspirations,I now plan to pursue a doctoral degree in STEM,,post_percent,9.8,,
+yan_2026_tsu,degree_aspirations,Not decided,,pre_percent,16.3,,
+yan_2026_tsu,degree_aspirations,Not decided,,post_percent,31.9,,
+yan_2026_tsu,degree_aspirations,"Other (e.g., master's in humanities or fine arts, medical degree)",,pre_percent,15.9,,
+yan_2026_tsu,degree_aspirations,"Other (e.g., master's in humanities or fine arts, medical degree)",,post_percent,18.8,,
+yan_2026_tsu,degree_aspirations,I now plan not to pursue postgraduate education,,pre_percent,11.9,,
+yan_2026_tsu,degree_aspirations,I now plan not to pursue postgraduate education,,post_percent,8.6,,
+yan_2026_tsu,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,pre_mean,2.43,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,pre_sd,0.96,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,post_mean,2.91,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,post_sd,1.07,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,t,-2.07,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,p,0.04,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,d,0.47,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is not connected to nonscience fields such as history, literature, economics, or art",science_not_connected,pre_mean,2.35,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is not connected to nonscience fields such as history, literature, economics, or art",science_not_connected,pre_sd,0.9,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is not connected to nonscience fields such as history, literature, economics, or art",science_not_connected,post_mean,2.77,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is not connected to nonscience fields such as history, literature, economics, or art",science_not_connected,post_sd,1.31,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is not connected to nonscience fields such as history, literature, economics, or art",science_not_connected,t,-1.47,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is not connected to nonscience fields such as history, literature, economics, or art",science_not_connected,p,0.15,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is not connected to nonscience fields such as history, literature, economics, or art",science_not_connected,d,0.37,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,pre_mean,2.78,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,pre_sd,1.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,post_mean,3.13,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,post_sd,1.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,t,-2.55,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,p,0.01,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,d,0.34,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Students who do not major in science should not have to take science courses,non_major_should_not_take,pre_mean,2.67,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Students who do not major in science should not have to take science courses,non_major_should_not_take,pre_sd,1.12,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Students who do not major in science should not have to take science courses,non_major_should_not_take,post_mean,3.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Students who do not major in science should not have to take science courses,non_major_should_not_take,post_sd,1.19,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Students who do not major in science should not have to take science courses,non_major_should_not_take,t,-2.29,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Students who do not major in science should not have to take science courses,non_major_should_not_take,p,0.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Students who do not major in science should not have to take science courses,non_major_should_not_take,d,0.31,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,pre_mean,3.0,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,pre_sd,1.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,post_mean,3.28,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,post_sd,1.04,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,t,-1.29,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,p,0.2,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,d,0.27,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,pre_mean,3.38,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,pre_sd,0.96,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,post_mean,3.61,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,post_sd,0.9,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,t,-0.14,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,p,0.89,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,d,0.25,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,pre_mean,3.13,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,pre_sd,1.06,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,post_mean,3.35,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,post_sd,0.92,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,t,-1.21,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,p,0.23,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,d,0.22,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Creativity does not play a role in science,creativity_not_role,pre_mean,2.36,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Creativity does not play a role in science,creativity_not_role,pre_sd,1.21,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Creativity does not play a role in science,creativity_not_role,post_mean,2.62,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Creativity does not play a role in science,creativity_not_role,post_sd,1.24,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Creativity does not play a role in science,creativity_not_role,t,-1.02,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Creativity does not play a role in science,creativity_not_role,p,0.31,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Creativity does not play a role in science,creativity_not_role,d,0.21,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,pre_mean,3.25,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,pre_sd,0.98,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,post_mean,3.38,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,post_sd,0.93,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,t,-1.74,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,p,0.09,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,d,0.14,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,pre_mean,3.2,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,pre_sd,0.85,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,post_mean,3.33,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,post_sd,0.98,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,t,0.33,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,p,0.75,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,d,0.14,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is essentially an accumulation of facts, rules and formulas",accumulation_facts,pre_mean,3.65,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is essentially an accumulation of facts, rules and formulas",accumulation_facts,pre_sd,0.82,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is essentially an accumulation of facts, rules and formulas",accumulation_facts,post_mean,3.67,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is essentially an accumulation of facts, rules and formulas",accumulation_facts,post_sd,0.95,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is essentially an accumulation of facts, rules and formulas",accumulation_facts,t,-0.58,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is essentially an accumulation of facts, rules and formulas",accumulation_facts,p,0.57,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Science is essentially an accumulation of facts, rules and formulas",accumulation_facts,d,0.02,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,pre_mean,3.45,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,pre_sd,0.9,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,post_mean,3.45,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,post_sd,0.95,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,t,-0.83,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,p,0.41,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,d,0.0,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,pre_mean,3.22,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,pre_sd,0.89,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,post_mean,3.19,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,post_sd,0.94,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,t,-1.01,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,p,0.31,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,d,-0.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,pre_mean,3.35,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,pre_sd,0.84,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,post_mean,3.3,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,post_sd,1.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,t,-0.16,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,p,0.88,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,d,-0.05,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,You can rely on scientific results to be true and correct,rely_on_results,pre_mean,3.87,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,You can rely on scientific results to be true and correct,rely_on_results,pre_sd,0.75,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,You can rely on scientific results to be true and correct,rely_on_results,post_mean,3.71,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,You can rely on scientific results to be true and correct,rely_on_results,post_sd,0.84,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,You can rely on scientific results to be true and correct,rely_on_results,t,0.65,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,You can rely on scientific results to be true and correct,rely_on_results,p,0.52,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,You can rely on scientific results to be true and correct,rely_on_results,d,-0.2,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Even if I forget the facts, I'll still be able to use the thinking skills I learn in science",forget_facts_thinking_skills,pre_mean,4.07,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Even if I forget the facts, I'll still be able to use the thinking skills I learn in science",forget_facts_thinking_skills,pre_sd,0.9,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Even if I forget the facts, I'll still be able to use the thinking skills I learn in science",forget_facts_thinking_skills,post_mean,3.87,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Even if I forget the facts, I'll still be able to use the thinking skills I learn in science",forget_facts_thinking_skills,post_sd,0.98,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Even if I forget the facts, I'll still be able to use the thinking skills I learn in science",forget_facts_thinking_skills,t,2.18,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Even if I forget the facts, I'll still be able to use the thinking skills I learn in science",forget_facts_thinking_skills,p,0.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"Even if I forget the facts, I'll still be able to use the thinking skills I learn in science",forget_facts_thinking_skills,d,-0.21,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,pre_mean,3.93,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,pre_sd,0.8,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,post_mean,3.71,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,post_sd,0.84,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,t,-0.33,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,p,0.74,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,d,-0.27,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I can do well in science courses,can_do_well,pre_mean,4.17,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I can do well in science courses,can_do_well,pre_sd,0.71,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I can do well in science courses,can_do_well,post_mean,3.91,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I can do well in science courses,can_do_well,post_sd,0.89,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I can do well in science courses,can_do_well,t,0.22,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I can do well in science courses,can_do_well,p,0.83,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I can do well in science courses,can_do_well,d,-0.32,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,pre_mean,4.23,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,pre_sd,0.73,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,post_mean,3.97,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,post_sd,0.84,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,t,2.41,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,p,0.02,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,d,-0.33,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,pre_mean,2.61,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,pre_sd,1.03,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,post_mean,2.97,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,post_sd,1.12,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,t,0.17,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,p,0.87,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,d,-0.34,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,pre_mean,4.2,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,pre_sd,0.68,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,post_mean,3.9,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,post_sd,0.89,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,t,-0.55,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,p,0.59,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,d,-0.38,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,pre_mean,3.96,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,pre_sd,0.67,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,post_mean,3.65,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,post_sd,0.87,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,t,3.3,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,p,0.0,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
+yan_2026_tsu,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,d,-0.4,,"unmatched independent-samples t-test: Yan pre (n=159) vs post (n=81), within TSU"
