@@ -1,0 +1,525 @@
+source,section,item,item_key,measure,value,n,note
+,demographics_gender_pre,Male,,count,,,non-negative number
+,demographics_gender_pre,Male,,percent,,,non-negative number
+,demographics_ethnicity_pre,Alaskan Native,,count,,,non-negative number
+,demographics_ethnicity_pre,Alaskan Native,,percent,,,non-negative number
+,demographics_class_standing_pre,Other,,count,,,non-negative number
+,demographics_class_standing_pre,Other,,percent,,,non-negative number
+,declared_major_pre,Yes,,count,,,non-negative number
+,declared_major_pre,Yes,,percent,,,non-negative number
+,declared_major_post,Yes,,count,,,non-negative number
+,declared_major_post,Yes,,percent,,,non-negative number
+,stem_intent,Definitely yes,definitely_yes,pre_count,,,non-negative number
+,stem_intent,Definitely yes,definitely_yes,pre_percent,,,non-negative number
+,stem_intent,It is likely,likely,pre_count,,,non-negative number
+,stem_intent,It is likely,likely,pre_percent,,,non-negative number
+,stem_intent,I'm not sure,not_sure,pre_count,,,non-negative number
+,stem_intent,I'm not sure,not_sure,pre_percent,,,non-negative number
+,stem_intent,It is unlikely,unlikely,pre_count,,,non-negative number
+,stem_intent,It is unlikely,unlikely,pre_percent,,,non-negative number
+,stem_intent,Definitely no,definitely_no,pre_count,,,non-negative number
+,stem_intent,Definitely no,definitely_no,pre_percent,,,non-negative number
+,stem_intent,Definitely yes,definitely_yes,post_count,,,non-negative number
+,stem_intent,Definitely yes,definitely_yes,post_percent,,,non-negative number
+,stem_intent,It is likely,likely,post_count,,,non-negative number
+,stem_intent,It is likely,likely,post_percent,,,non-negative number
+,stem_intent,I'm not sure,not_sure,post_count,,,non-negative number
+,stem_intent,I'm not sure,not_sure,post_percent,,,non-negative number
+,stem_intent,It is unlikely,unlikely,post_count,,,non-negative number
+,stem_intent,It is unlikely,unlikely,post_percent,,,non-negative number
+,stem_intent,Definitely no,definitely_no,post_count,,,non-negative number
+,stem_intent,Definitely no,definitely_no,post_percent,,,non-negative number
+,postgrad_plans_pre,Grad school for Ph.D. in biology field,,count,,,non-negative number
+,postgrad_plans_pre,Grad school for Ph.D. in biology field,,percent,,,non-negative number
+,postgrad_plans_post,I have not considered post-graduate education,,count,,,non-negative number
+,postgrad_plans_post,I have not considered post-graduate education,,percent,,,non-negative number
+,reasons,To fill a distribution requirement,distribution_req,count_not_important,,,non-negative number
+,reasons,To fill a distribution requirement,distribution_req,count_moderate,,,non-negative number
+,reasons,To fill a distribution requirement,distribution_req,count_very_important,,,non-negative number
+,reasons,To fill a requirement for my major,major_req,count_not_important,,,non-negative number
+,reasons,To fill a requirement for my major,major_req,count_moderate,,,non-negative number
+,reasons,To fill a requirement for my major,major_req,count_very_important,,,non-negative number
+,reasons,I need it for graduate or professional school,grad_prof_school,count_not_important,,,non-negative number
+,reasons,I need it for graduate or professional school,grad_prof_school,count_moderate,,,non-negative number
+,reasons,I need it for graduate or professional school,grad_prof_school,count_very_important,,,non-negative number
+,reasons,I need it for my desired employment after college,employment,count_not_important,,,non-negative number
+,reasons,I need it for my desired employment after college,employment,count_moderate,,,non-negative number
+,reasons,I need it for my desired employment after college,employment,count_very_important,,,non-negative number
+,reasons,Interest in the subject matter,interest_subject,count_not_important,,,non-negative number
+,reasons,Interest in the subject matter,interest_subject,count_moderate,,,non-negative number
+,reasons,Interest in the subject matter,interest_subject,count_very_important,,,non-negative number
+,reasons,To learn lab techniques,lab_techniques_reason,count_not_important,,,non-negative number
+,reasons,To learn lab techniques,lab_techniques_reason,count_moderate,,,non-negative number
+,reasons,To learn lab techniques,lab_techniques_reason,count_very_important,,,non-negative number
+,reasons,To learn about science and the research process,science_research_process,count_not_important,,,non-negative number
+,reasons,To learn about science and the research process,science_research_process,count_moderate,,,non-negative number
+,reasons,To learn about science and the research process,science_research_process,count_very_important,,,non-negative number
+,reasons,To get hands-on research experience,hands_on_research,count_not_important,,,non-negative number
+,reasons,To get hands-on research experience,hands_on_research,count_moderate,,,non-negative number
+,reasons,To get hands-on research experience,hands_on_research,count_very_important,,,non-negative number
+,reasons,It fit in my schedule,schedule_fit,count_not_important,,,non-negative number
+,reasons,It fit in my schedule,schedule_fit,count_moderate,,,non-negative number
+,reasons,It fit in my schedule,schedule_fit,count_very_important,,,non-negative number
+,reasons,The course and/or the instructor has a good reputation,reputation,count_not_important,,,non-negative number
+,reasons,The course and/or the instructor has a good reputation,reputation,count_moderate,,,non-negative number
+,reasons,The course and/or the instructor has a good reputation,reputation,count_very_important,,,non-negative number
+,course_elements,Scripted lab or project where students know outcome,scripted_lab_known_outcome,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Scripted lab or project where students know outcome,scripted_lab_known_outcome,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Scripted lab or project where students know outcome,scripted_lab_known_outcome,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Scripted lab or project where students know outcome,scripted_lab_known_outcome,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where only instructor knows outcome,lab_only_instructor_knows,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where only instructor knows outcome,lab_only_instructor_knows,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where only instructor knows outcome,lab_only_instructor_knows,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where only instructor knows outcome,lab_only_instructor_knows,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where no one knows the outcome,lab_no_one_knows,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where no one knows the outcome,lab_no_one_knows,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where no one knows the outcome,lab_no_one_knows,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where no one knows the outcome,lab_no_one_knows,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,A least one project assigned and structured by instructor,instructor_structured_project,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,A least one project assigned and structured by instructor,instructor_structured_project,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,A least one project assigned and structured by instructor,instructor_structured_project,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,A least one project assigned and structured by instructor,instructor_structured_project,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,A project where students have input into process or topic,student_input_project,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,A project where students have input into process or topic,student_input_project,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,A project where students have input into process or topic,student_input_project,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,A project where students have input into process or topic,student_input_project,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,A project entirely of student design,student_design_project,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,A project entirely of student design,student_design_project,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,A project entirely of student design,student_design_project,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,A project entirely of student design,student_design_project,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Work individually,work_individually,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Work individually,work_individually,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Work individually,work_individually,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Work individually,work_individually,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Work as a whole class,work_whole_class,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Work as a whole class,work_whole_class,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Work as a whole class,work_whole_class,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Work as a whole class,work_whole_class,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Work in small groups,work_small_groups,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Work in small groups,work_small_groups,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Work in small groups,work_small_groups,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Work in small groups,work_small_groups,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Become responsible for a part of the project,responsible_for_part,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Become responsible for a part of the project,responsible_for_part,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Become responsible for a part of the project,responsible_for_part,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Become responsible for a part of the project,responsible_for_part,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Read primary scientific literature,read_primary_lit,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Read primary scientific literature,read_primary_lit,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Read primary scientific literature,read_primary_lit,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Read primary scientific literature,read_primary_lit,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Write a research proposal,write_proposal,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Write a research proposal,write_proposal,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Write a research proposal,write_proposal,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Write a research proposal,write_proposal,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Collect data,collect_data,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Collect data,collect_data,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Collect data,collect_data,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Collect data,collect_data,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Analyze data,analyze_data,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Analyze data,analyze_data,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Analyze data,analyze_data,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Analyze data,analyze_data,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Present results orally,present_oral,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Present results orally,present_oral,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Present results orally,present_oral,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Present results orally,present_oral,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Present results in written papers or reports,present_written,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Present results in written papers or reports,present_written,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Present results in written papers or reports,present_written,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Present results in written papers or reports,present_written,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Present posters,present_posters,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Present posters,present_posters,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Present posters,present_posters,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Present posters,present_posters,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Critique work of other students,critique_peers,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Critique work of other students,critique_peers,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Critique work of other students,critique_peers,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Critique work of other students,critique_peers,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Listen to lectures,listen_lectures,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Listen to lectures,listen_lectures,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Listen to lectures,listen_lectures,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Listen to lectures,listen_lectures,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Read a textbook,read_textbook,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Read a textbook,read_textbook,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Read a textbook,read_textbook,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Read a textbook,read_textbook,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Work on problem sets,problem_sets,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Work on problem sets,problem_sets,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Work on problem sets,problem_sets,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Work on problem sets,problem_sets,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Take tests in class,tests_in_class,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Take tests in class,tests_in_class,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Take tests in class,tests_in_class,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Take tests in class,tests_in_class,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Discuss reading materials in class,discuss_readings,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Discuss reading materials in class,discuss_readings,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Discuss reading materials in class,discuss_readings,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Discuss reading materials in class,discuss_readings,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Maintain lab notebook,lab_notebook,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Maintain lab notebook,lab_notebook,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Maintain lab notebook,lab_notebook,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Maintain lab notebook,lab_notebook,post_gain_sd,,,"numeric, means in [1,5]"
+,course_elements,Computer modeling,computer_modeling,pre_experience_mean,,,"numeric, means in [1,5]"
+,course_elements,Computer modeling,computer_modeling,pre_experience_sd,,,"numeric, means in [1,5]"
+,course_elements,Computer modeling,computer_modeling,post_gain_mean,,,"numeric, means in [1,5]"
+,course_elements,Computer modeling,computer_modeling,post_gain_sd,,,"numeric, means in [1,5]"
+,learning_gains,Clarification of a career path,career_path_clarification,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Clarification of a career path,career_path_clarification,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Clarification of a career path,career_path_clarification,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Clarification of a career path,career_path_clarification,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in interpretation of results,interpret_results,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in interpretation of results,interpret_results,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in interpretation of results,interpret_results,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in interpretation of results,interpret_results,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Tolerance for obstacles faced in the research process,tolerance_obstacles,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Tolerance for obstacles faced in the research process,tolerance_obstacles,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Tolerance for obstacles faced in the research process,tolerance_obstacles,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Tolerance for obstacles faced in the research process,tolerance_obstacles,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Readiness for more demanding research,readiness_demanding,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Readiness for more demanding research,readiness_demanding,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Readiness for more demanding research,readiness_demanding,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Readiness for more demanding research,readiness_demanding,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how knowledge is constructed,knowledge_constructed,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how knowledge is constructed,knowledge_constructed,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how knowledge is constructed,knowledge_constructed,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how knowledge is constructed,knowledge_constructed,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding the research process,understand_research_process,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding the research process,understand_research_process,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding the research process,understand_research_process,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding the research process,understand_research_process,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to integrate theory and practice,integrate_theory_practice,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to integrate theory and practice,integrate_theory_practice,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to integrate theory and practice,integrate_theory_practice,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to integrate theory and practice,integrate_theory_practice,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists work on real problems,scientists_real_problems,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists work on real problems,scientists_real_problems,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists work on real problems,scientists_real_problems,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists work on real problems,scientists_real_problems,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding that scientific assertions require supporting evidence,assertions_require_evidence,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding that scientific assertions require supporting evidence,assertions_require_evidence,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding that scientific assertions require supporting evidence,assertions_require_evidence,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding that scientific assertions require supporting evidence,assertions_require_evidence,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to analyze data and other information,analyze_data_info,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to analyze data and other information,analyze_data_info,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to analyze data and other information,analyze_data_info,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to analyze data and other information,analyze_data_info,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding science,understanding_science,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding science,understanding_science,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding science,understanding_science,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding science,understanding_science,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning ethical conduct,ethical_conduct,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning ethical conduct,ethical_conduct,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning ethical conduct,ethical_conduct,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning ethical conduct,ethical_conduct,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning laboratory techniques,lab_techniques,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning laboratory techniques,lab_techniques,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning laboratory techniques,lab_techniques,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning laboratory techniques,lab_techniques,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to read and understand primary literature,read_understand_primary_lit,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to read and understand primary literature,read_understand_primary_lit,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to read and understand primary literature,read_understand_primary_lit,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to read and understand primary literature,read_understand_primary_lit,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in how to give an effective oral presentation,oral_presentation_skill,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in how to give an effective oral presentation,oral_presentation_skill,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in how to give an effective oral presentation,oral_presentation_skill,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in how to give an effective oral presentation,oral_presentation_skill,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in science writing,science_writing_skill,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in science writing,science_writing_skill,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in science writing,science_writing_skill,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in science writing,science_writing_skill,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Self-confidence,self_confidence,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Self-confidence,self_confidence,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Self-confidence,self_confidence,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Self-confidence,self_confidence,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists think,scientists_think,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists think,scientists_think,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists think,scientists_think,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists think,scientists_think,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning to work independently,work_independently,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning to work independently,work_independently,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning to work independently,work_independently,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning to work independently,work_independently,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Becoming part of a learning community,learning_community,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Becoming part of a learning community,learning_community,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Becoming part of a learning community,learning_community,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Becoming part of a learning community,learning_community,sure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Confidence in my potential as a teacher,teacher_potential_confidence,cure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Confidence in my potential as a teacher,teacher_potential_confidence,cure_sd,,,"numeric, means in [1,5]"
+,learning_gains,Confidence in my potential as a teacher,teacher_potential_confidence,sure_mean,,,"numeric, means in [1,5]"
+,learning_gains,Confidence in my potential as a teacher,teacher_potential_confidence,sure_sd,,,"numeric, means in [1,5]"
+,attitudes,"Even if I forget the facts, I'll still be able to use thinking skills learned in science",forget_facts_thinking_skills,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,"Even if I forget the facts, I'll still be able to use thinking skills learned in science",forget_facts_thinking_skills,post_mean,,,"numeric, means in [1,5]"
+,attitudes,You can rely on scientific results to be true and correct,rely_on_results,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,You can rely on scientific results to be true and correct,rely_on_results,post_mean,,,"numeric, means in [1,5]"
+,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,post_mean,,,"numeric, means in [1,5]"
+,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Students who do not major/concentrate in science should not have to take science courses,non_major_should_not_take,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Students who do not major/concentrate in science should not have to take science courses,non_major_should_not_take,post_mean,,,"numeric, means in [1,5]"
+,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Creativity does not play a role in science,creativity_not_role,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Creativity does not play a role in science,creativity_not_role,post_mean,,,"numeric, means in [1,5]"
+,attitudes,"Science is not connected to non-science fields such as history, literature, economics, or art",science_not_connected,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,"Science is not connected to non-science fields such as history, literature, economics, or art",science_not_connected,post_mean,,,"numeric, means in [1,5]"
+,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,post_mean,,,"numeric, means in [1,5]"
+,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,post_mean,,,"numeric, means in [1,5]"
+,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,post_mean,,,"numeric, means in [1,5]"
+,attitudes,"Science is essentially an accumulation of facts, rules, and formulas",accumulation_facts,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,"Science is essentially an accumulation of facts, rules, and formulas",accumulation_facts,post_mean,,,"numeric, means in [1,5]"
+,attitudes,I can do well in science courses,can_do_well,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,I can do well in science courses,can_do_well,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,post_mean,,,"numeric, means in [1,5]"
+,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,post_mean,,,"numeric, means in [1,5]"
+,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,post_mean,,,"numeric, means in [1,5]"
+,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,pre_mean,,,"numeric, means in [1,5]"
+,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,post_mean,,,"numeric, means in [1,5]"
+,overall,This course was a good way of learning about the subject,good_way_subject,post_mean,,,"numeric, means in [1,5]"
+,overall,This course was a good way of learning about the subject,good_way_subject,post_sd,,,"numeric, means in [1,5]"
+,overall,This course was a good way of learning about the process of scientific research,good_way_research_process,post_mean,,,"numeric, means in [1,5]"
+,overall,This course was a good way of learning about the process of scientific research,good_way_research_process,post_sd,,,"numeric, means in [1,5]"
+,overall,This course had a positive effect on my interest in science,positive_interest,post_mean,,,"numeric, means in [1,5]"
+,overall,This course had a positive effect on my interest in science,positive_interest,post_sd,,,"numeric, means in [1,5]"
+,overall,I was able to ask questions in this class and get helpful responses,ask_questions_helpful,post_mean,,,"numeric, means in [1,5]"
+,overall,I was able to ask questions in this class and get helpful responses,ask_questions_helpful,post_sd,,,"numeric, means in [1,5]"
+,reasons,To fill a requirement for my major,major_req,post_mean,,,"numeric, means in [1,5]"
+,reasons,To fill a requirement for my major,major_req,post_sd,,,"numeric, means in [1,5]"
+,reasons,I need it for my desired employment after college,employment,post_mean,,,"numeric, means in [1,5]"
+,reasons,I need it for my desired employment after college,employment,post_sd,,,"numeric, means in [1,5]"
+,reasons,To get hands-on research experience,hands_on_research,post_mean,,,"numeric, means in [1,5]"
+,reasons,To get hands-on research experience,hands_on_research,post_sd,,,"numeric, means in [1,5]"
+,reasons,I need it for graduate or professional school,grad_prof_school,post_mean,,,"numeric, means in [1,5]"
+,reasons,I need it for graduate or professional school,grad_prof_school,post_sd,,,"numeric, means in [1,5]"
+,reasons,Interest in the subject matter,interest_subject,post_mean,,,"numeric, means in [1,5]"
+,reasons,Interest in the subject matter,interest_subject,post_sd,,,"numeric, means in [1,5]"
+,reasons,To learn about science and the research process,science_research_process,post_mean,,,"numeric, means in [1,5]"
+,reasons,To learn about science and the research process,science_research_process,post_sd,,,"numeric, means in [1,5]"
+,reasons,The course and/or the instructor has a good reputation,reputation,post_mean,,,"numeric, means in [1,5]"
+,reasons,The course and/or the instructor has a good reputation,reputation,post_sd,,,"numeric, means in [1,5]"
+,reasons,To learn lab techniques,lab_techniques_reason,post_mean,,,"numeric, means in [1,5]"
+,reasons,To learn lab techniques,lab_techniques_reason,post_sd,,,"numeric, means in [1,5]"
+,reasons,It fit in my schedule,schedule_fit,post_mean,,,"numeric, means in [1,5]"
+,reasons,It fit in my schedule,schedule_fit,post_sd,,,"numeric, means in [1,5]"
+,reasons,To fill a distribution requirement,distribution_req,post_mean,,,"numeric, means in [1,5]"
+,reasons,To fill a distribution requirement,distribution_req,post_sd,,,"numeric, means in [1,5]"
+,course_elements,A least one project assigned and structured by instructor,instructor_structured_project,post_mean,,,"numeric, means in [1,5]"
+,course_elements,A least one project assigned and structured by instructor,instructor_structured_project,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Work individually,work_individually,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Work individually,work_individually,post_sd,,,"numeric, means in [1,5]"
+,course_elements,A project where students have input into process or topic,student_input_project,post_mean,,,"numeric, means in [1,5]"
+,course_elements,A project where students have input into process or topic,student_input_project,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Become responsible for a part of the project,responsible_for_part,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Become responsible for a part of the project,responsible_for_part,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Analyze data,analyze_data,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Analyze data,analyze_data,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Computer modeling,computer_modeling,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Computer modeling,computer_modeling,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Listen to lectures,listen_lectures,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Listen to lectures,listen_lectures,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Work as a whole class,work_whole_class,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Work as a whole class,work_whole_class,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Collect data,collect_data,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Collect data,collect_data,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Scripted lab or project where students know outcome,scripted_lab_known_outcome,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Scripted lab or project where students know outcome,scripted_lab_known_outcome,post_sd,,,"numeric, means in [1,5]"
+,course_elements,A project entirely of student design,student_design_project,post_mean,,,"numeric, means in [1,5]"
+,course_elements,A project entirely of student design,student_design_project,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Work on problem sets,problem_sets,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Work on problem sets,problem_sets,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Present results orally,present_oral,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Present results orally,present_oral,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Discuss reading materials in class,discuss_readings,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Discuss reading materials in class,discuss_readings,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Present results in written papers or reports,present_written,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Present results in written papers or reports,present_written,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Maintain lab notebook,lab_notebook,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Maintain lab notebook,lab_notebook,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where no one knows the outcome,lab_no_one_knows,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where no one knows the outcome,lab_no_one_knows,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Read primary scientific literature,read_primary_lit,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Read primary scientific literature,read_primary_lit,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Work in small groups,work_small_groups,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Work in small groups,work_small_groups,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Read a textbook,read_textbook,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Read a textbook,read_textbook,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Take tests in class,tests_in_class,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Take tests in class,tests_in_class,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where only instructor knows outcome,lab_only_instructor_knows,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Lab or project where only instructor knows outcome,lab_only_instructor_knows,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Present posters,present_posters,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Present posters,present_posters,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Write a research proposal,write_proposal,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Write a research proposal,write_proposal,post_sd,,,"numeric, means in [1,5]"
+,course_elements,Critique work of other students,critique_peers,post_mean,,,"numeric, means in [1,5]"
+,course_elements,Critique work of other students,critique_peers,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning to work independently,work_independently,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning to work independently,work_independently,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how knowledge is constructed,knowledge_constructed,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how knowledge is constructed,knowledge_constructed,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning ethical conduct,ethical_conduct,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning ethical conduct,ethical_conduct,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Self-confidence,self_confidence,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Self-confidence,self_confidence,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Becoming part of a learning community,learning_community,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Becoming part of a learning community,learning_community,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding the research process,understand_research_process,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding the research process,understand_research_process,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Tolerance for obstacles faced in the research process,tolerance_obstacles,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Tolerance for obstacles faced in the research process,tolerance_obstacles,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to analyze data and other information,analyze_data_info,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to analyze data and other information,analyze_data_info,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding science,understanding_science,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding science,understanding_science,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Readiness for more demanding research,readiness_demanding,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Readiness for more demanding research,readiness_demanding,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to read and understand primary literature,read_understand_primary_lit,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to read and understand primary literature,read_understand_primary_lit,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding that scientific assertions require supporting evidence,assertions_require_evidence,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding that scientific assertions require supporting evidence,assertions_require_evidence,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Ability to integrate theory and practice,integrate_theory_practice,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Ability to integrate theory and practice,integrate_theory_practice,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists think,scientists_think,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists think,scientists_think,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists work on real problems,scientists_real_problems,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Understanding how scientists work on real problems,scientists_real_problems,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in interpretation of results,interpret_results,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in interpretation of results,interpret_results,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Learning laboratory techniques,lab_techniques,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Learning laboratory techniques,lab_techniques,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in how to give an effective oral presentation,oral_presentation_skill,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in how to give an effective oral presentation,oral_presentation_skill,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Clarification of a career path,career_path_clarification,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Clarification of a career path,career_path_clarification,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Skill in science writing,science_writing_skill,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Skill in science writing,science_writing_skill,post_sd,,,"numeric, means in [1,5]"
+,learning_gains,Confidence in my potential as a teacher,teacher_potential_confidence,post_mean,,,"numeric, means in [1,5]"
+,learning_gains,Confidence in my potential as a teacher,teacher_potential_confidence,post_sd,,,"numeric, means in [1,5]"
+,degree_aspirations,I now plan to pursue a master's degree in STEM,,pre_percent,,,non-negative number
+,degree_aspirations,I now plan to pursue a master's degree in STEM,,post_percent,,,non-negative number
+,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,t,,,numeric
+,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,p,,,numeric
+,attitudes,Scientists know what the results of their experiments will be before they start,know_results_before,d,,,numeric
+,attitudes,"Science is not connected to non-science fields such as history, literature, economics, or art",science_not_connected,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,"Science is not connected to non-science fields such as history, literature, economics, or art",science_not_connected,post_sd,,,"numeric, means in [1,5]"
+,attitudes,"Science is not connected to non-science fields such as history, literature, economics, or art",science_not_connected,t,,,numeric
+,attitudes,"Science is not connected to non-science fields such as history, literature, economics, or art",science_not_connected,p,,,numeric
+,attitudes,"Science is not connected to non-science fields such as history, literature, economics, or art",science_not_connected,d,,,numeric
+,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,t,,,numeric
+,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,p,,,numeric
+,attitudes,Only scientific experts are qualified to make judgments on scientific issues,only_experts_qualified,d,,,numeric
+,attitudes,Students who do not major/concentrate in science should not have to take science courses,non_major_should_not_take,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Students who do not major/concentrate in science should not have to take science courses,non_major_should_not_take,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Students who do not major/concentrate in science should not have to take science courses,non_major_should_not_take,t,,,numeric
+,attitudes,Students who do not major/concentrate in science should not have to take science courses,non_major_should_not_take,p,,,numeric
+,attitudes,Students who do not major/concentrate in science should not have to take science courses,non_major_should_not_take,d,,,numeric
+,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,post_sd,,,"numeric, means in [1,5]"
+,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,t,,,numeric
+,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,p,,,numeric
+,attitudes,"Since nothing in science is known for certain, all theories are equally valid",all_theories_equal,d,,,numeric
+,attitudes,Main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,t,,,numeric
+,attitudes,Main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,p,,,numeric
+,attitudes,Main job of the instructor is to structure the work so that we can learn it ourselves,instructor_structures,d,,,numeric
+,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,post_sd,,,"numeric, means in [1,5]"
+,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,t,,,numeric
+,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,p,,,numeric
+,attitudes,"When experts disagree on a science question, it's because they don't know all the facts yet",experts_disagree_facts,d,,,numeric
+,attitudes,Creativity does not play a role in science,creativity_not_role,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Creativity does not play a role in science,creativity_not_role,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Creativity does not play a role in science,creativity_not_role,t,,,numeric
+,attitudes,Creativity does not play a role in science,creativity_not_role,p,,,numeric
+,attitudes,Creativity does not play a role in science,creativity_not_role,d,,,numeric
+,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,post_sd,,,"numeric, means in [1,5]"
+,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,t,,,numeric
+,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,p,,,numeric
+,attitudes,"When scientific results conflict with my personal experience, I follow my experience in making choices",follow_personal_experience,d,,,numeric
+,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,t,,,numeric
+,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,p,,,numeric
+,attitudes,Real scientists don't follow the scientific method in a straight line,straight_line_method,d,,,numeric
+,attitudes,"Science is essentially an accumulation of facts, rules, and formulas",accumulation_facts,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,"Science is essentially an accumulation of facts, rules, and formulas",accumulation_facts,post_sd,,,"numeric, means in [1,5]"
+,attitudes,"Science is essentially an accumulation of facts, rules, and formulas",accumulation_facts,t,,,numeric
+,attitudes,"Science is essentially an accumulation of facts, rules, and formulas",accumulation_facts,p,,,numeric
+,attitudes,"Science is essentially an accumulation of facts, rules, and formulas",accumulation_facts,d,,,numeric
+,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,post_sd,,,"numeric, means in [1,5]"
+,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,t,,,numeric
+,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,p,,,numeric
+,attitudes,I wish science instructors would just tell us what we need to know so we can learn it,instructors_tell_us,d,,,numeric
+,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,post_sd,,,"numeric, means in [1,5]"
+,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,t,,,numeric
+,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,p,,,numeric
+,attitudes,There is too much emphasis in science classes on figuring things out for yourself,too_much_emphasis,d,,,numeric
+,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,t,,,numeric
+,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,p,,,numeric
+,attitudes,Scientists play with statistics to support their own ideas,play_with_statistics,d,,,numeric
+,attitudes,You can rely on scientific results to be true and correct,rely_on_results,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,You can rely on scientific results to be true and correct,rely_on_results,post_sd,,,"numeric, means in [1,5]"
+,attitudes,You can rely on scientific results to be true and correct,rely_on_results,t,,,numeric
+,attitudes,You can rely on scientific results to be true and correct,rely_on_results,p,,,numeric
+,attitudes,You can rely on scientific results to be true and correct,rely_on_results,d,,,numeric
+,attitudes,"Even if I forget the facts, I'll still be able to use thinking skills learned in science",forget_facts_thinking_skills,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,"Even if I forget the facts, I'll still be able to use thinking skills learned in science",forget_facts_thinking_skills,post_sd,,,"numeric, means in [1,5]"
+,attitudes,"Even if I forget the facts, I'll still be able to use thinking skills learned in science",forget_facts_thinking_skills,t,,,numeric
+,attitudes,"Even if I forget the facts, I'll still be able to use thinking skills learned in science",forget_facts_thinking_skills,p,,,numeric
+,attitudes,"Even if I forget the facts, I'll still be able to use thinking skills learned in science",forget_facts_thinking_skills,d,,,numeric
+,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,t,,,numeric
+,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,p,,,numeric
+,attitudes,Lab experiments are used to confirm information studied in science class,lab_confirm,d,,,numeric
+,attitudes,I can do well in science courses,can_do_well,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,I can do well in science courses,can_do_well,post_sd,,,"numeric, means in [1,5]"
+,attitudes,I can do well in science courses,can_do_well,t,,,numeric
+,attitudes,I can do well in science courses,can_do_well,p,,,numeric
+,attitudes,I can do well in science courses,can_do_well,d,,,numeric
+,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,post_sd,,,"numeric, means in [1,5]"
+,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,t,,,numeric
+,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,p,,,numeric
+,attitudes,I get personal satisfaction when I solve a scientific problem by figuring it out myself,personal_satisfaction,d,,,numeric
+,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,post_sd,,,"numeric, means in [1,5]"
+,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,t,,,numeric
+,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,p,,,numeric
+,attitudes,"If an experiment shows that something doesn't work, the experiment was a failure",failed_experiment_failure,d,,,numeric
+,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,post_sd,,,"numeric, means in [1,5]"
+,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,t,,,numeric
+,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,p,,,numeric
+,attitudes,The process of writing in science is helpful for understanding scientific ideas,writing_helpful,d,,,numeric
+,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,pre_sd,,,"numeric, means in [1,5]"
+,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,post_sd,,,"numeric, means in [1,5]"
+,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,t,,,numeric
+,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,p,,,numeric
+,attitudes,Explaining science ideas to others has helped me understand the ideas better,explaining_helps,d,,,numeric

@@ -18,6 +18,12 @@ Three files under `data/`, plus one mapping file:
 3. `mapping/<source>_mapping.csv` — your survey wording mapped to canonical
    `item_key`s (`templates/mapping_template.csv`).
 
+Start from `templates/benchmark_filling_template.csv`: every canonical
+(section, item_key, measure) combination observed in the published sources (524 rows),
+pre-filled with the question wording and a value-range hint. Fill `value` and `n`, or
+delete rows you did not collect (derived statistics such as per-item t/d/p may be left
+out); save the result as `data/<source>.csv` with `source` set to your slug.
+
 `<source>` is a lowercase slug (`msu_fall26`, `tsu_spring27`, …) and must equal
 the `source` column value in the CSV.
 
