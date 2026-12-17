@@ -1,0 +1,28 @@
+name: Vocabulary extension
+description: Propose a new canonical section or item_key for the shared schema
+title: "[vocabulary] "
+labels: [vocabulary]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed section / item_key and verbatim instrument text
+      description: The shared vocabulary carries standard CURE instrument blocks. Institution-specific blocks stay in the contributor's own repo/DOI and are NOT proposed here.
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: Evidence and IRB basis
+      description: Published source or instrument version the items come from, plus the IRB/exemption basis for public inclusion.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: These items belong to the standard CURE instrument family (not an institution-local block)
+          required: true
+        - label: Adding them keeps cross-institution comparability intact
+          required: true
