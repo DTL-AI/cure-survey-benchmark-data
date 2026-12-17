@@ -7,6 +7,7 @@ on:
       - "*.csv"
       - "dictionary/**"
       - "tools/build_portal.py"
+      - "templates/portal_template.html"
 permissions:
   contents: write
 jobs:
