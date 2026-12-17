@@ -2,12 +2,15 @@ source: "cure_national_2014_15"
 institution_type: "national aggregate (all disciplines)"
 discipline: "all disciplines"
 course_level: "undergraduate"
-term: "June 2014 - January 2015 collection window"
+term: "data collection window June 1, 2014 - January 6, 2015"
 instrument_version: "standard Lopatto CURE survey (same blocks as the 2015-2018 benchmark)"
 irb_status: "n/a - published aggregate report; no individual-level data"
-n_pre: 4807
-n_post: 4807
+n_pre: 5057                                # 'All Students' pre-course total (report header)
+n_post: 4962                               # 'All Students' post-course total (report header)
 license: "CC-BY-4.0"
 contact: "yjiang@morgan.edu (curator)"
 provenance: "Lopatto & Jaworski, Fall 2014 CURE report, QubeShub collection 16350; 'All Students' columns"
-n_range_note: "published national N varies 4,807-5,057 by item; 4,807 is the smallest published block N"
+n_range_note: >-
+  Source publishes N per item (varies 4,807-5,057; smallest block N is 4,807 in
+  learning gains post). Row-level n is therefore left blank; the cohort totals
+  above are the report-header numbers.

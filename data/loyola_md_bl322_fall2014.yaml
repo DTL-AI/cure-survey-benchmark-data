@@ -2,7 +2,7 @@ source: "loyola_md_bl322_fall2014"
 institution_type: "private university (Loyola University Maryland)"
 discipline: "biology (course-based undergraduate research experience)"
 course_level: "lower-division introductory biology (BL 322)"
-term: "Fall 2014 report; BL 322 Spring 2015 cohort"
+term: "Fall 2014 report (data collection window June 1, 2014 - January 6, 2015)"
 instrument_version: "standard Lopatto CURE survey (22 attitudes, 25 course elements, 21 benefits, 10 reasons, 4 overall)"
 irb_status: "n/a - published aggregate report; no individual-level data"
 n_pre: 22
@@ -10,3 +10,7 @@ n_post: 21
 license: "CC-BY-4.0"
 contact: "yjiang@morgan.edu (curator)"
 provenance: "Lopatto & Jaworski, Fall 2014 CURE report, QubeShub collection 16350; 'Your Students' columns"
+verification_note: >-
+  Report format and the companion 'All Students' column verified 2026-12-17
+  against a published copy of the Fall 2014 report; the QubeShub collection ID
+  itself was not independently re-checked (host could not reach qubeshub.org).
