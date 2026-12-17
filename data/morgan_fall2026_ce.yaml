@@ -1,0 +1,25 @@
+# Administration metadata for morgan_fall2026_ce.csv
+source: morgan_fall2026_ce                   # registered in dictionary/sources.json
+institution_type: "HBCU, R2 doctoral (Morgan State University)"
+discipline: "civil engineering (CEGR 106 service-learning CURE)"
+course_level: "freshman introductory course"
+term: "Fall 2026"
+instrument_version: "standard Lopatto CURE survey blocks (attitudes 22; course elements 25, post-only; learning gains 21; overall 4) plus custom civil-engineering tool blocks not included here"
+irb_status: "exempt, 45 CFR 46.104(d) Category 2, Morgan State IRB #26/05-0149; consent at administration (aggregated reporting only)"
+n_pre: 38
+n_post: 32
+license: "CC-BY-4.0"
+contact: "yuhan.jiang@morgan.edu"
+provenance: "Morgan State University CEGR 106 Fall 2026 administration, collected by the course instructor (Y. Jiang); aggregates computed from individual-level de-identified responses"
+scale_note: >-
+  Word-label exports mapped ordinally: attitudes and overall 1-5 (strongly
+  disagree to strongly agree); course elements None=1, Little=2, Some=3,
+  Much=4, Extensive=5 (survey scale: none to extensive); learning gains 1-5.
+  All responses complete (38/38 pre, 32/32 post block cells).
+matched_pairs_note: >-
+  Pre and post are independent samples; 15 true matched pairs are recoverable
+  from the respondent-written unique-sentence key under punctuation-insensitive
+  matching (paired attitude gain +0.43, t(14) = 2.01, p = 0.064). Row-level
+  files are NOT published in this repository: the linking sentence is a
+  natural-language quasi-identifier in a class of ~38, and consent promised
+  aggregate reporting. Contact the curator for row-level access.
