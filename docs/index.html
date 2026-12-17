@@ -1,188 +1,171 @@
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CURE Survey Dataset &mdash; portal</title><style>
-:root{--bg:#0e1116;--card:#161b22;--line:#2d333b;--txt:#e6edf3;--mut:#8b949e;--acc:#ff6a1f;--acc2:#58a6ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.bar{display:flex;gap:10px;align-items:center;padding:14px 0;flex-wrap:wrap}
-.logo{font-weight:700;font-size:17px}.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--mut);text-decoration:none}
-.chip.acc{color:var(--acc);border-color:var(--acc)}.btn{background:var(--acc);color:#111;border-radius:8px;padding:8px 14px;font-weight:600;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.hero{padding:34px 0 10px}.eyebrow{color:var(--acc);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
-h1{font-size:30px;margin:8px 0 6px}.sub{color:var(--mut);max-width:70ch}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h3{margin:0 0 8px;font-size:15px}.big{font-size:26px;font-weight:700;color:var(--acc)}
-h2{font-size:20px;margin:34px 0 10px;border-top:1px solid var(--line);padding-top:26px}
-table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
-th{background:#1c2128}code{background:#1c2128;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px}
-svg{width:100%;height:auto}.lab{fill:var(--txt);font-size:11.5px}.v{fill:var(--mut);font-size:11px}.t{fill:var(--mut);font-size:12px}
-.grid{stroke:var(--line);stroke-width:1}
-footer{color:var(--mut);font-size:12.5px;padding:30px 0 40px}
-a{color:var(--acc2)}
-</style></head><body><header><div class="wrap bar">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CURE Survey Dataset — portal</title>
+<meta name="description" content="Community-contributed CURE survey comparison dataset: national benchmark 2015-2018 and civil-engineering comparator (Yan et al. 2026). Open schema, contributions welcome.">
+<style>
+:root{--bg:#faf9f7;--ink:#16181d;--mut:#5b6472;--line:#e4e0d8;--card:#ffffff;--acc:#0e6f5c;--acc2:#b45309;--code:#f1efe9;--shadow:0 1px 2px rgba(20,20,20,.05),0 8px 24px rgba(20,20,20,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#e8e6e1;--mut:#9aa3b0;--line:#2a2e36;--card:#1b1e24;--acc:#3ecf9a;--acc2:#e8a33d;--code:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:700;letter-spacing:-.01em}
+.chip{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--mut);background:var(--card)}
+.chip.acc{color:var(--acc);border-color:var(--acc)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:9px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.hero{padding:56px 0 36px}
+.eyebrow{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--acc2);text-transform:uppercase}
+h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
+.lede{font-size:18px;color:var(--mut);max-width:64ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--mut)}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 6px}
+.sub{color:var(--mut);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--code)}
+tr:last-child td{border-bottom:none}
+code,.mono{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border-radius:6px}
+td code{padding:2px 6px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,monospace}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:16px}
+.card .tag{font:11px/1 ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.08em}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--mut);font-size:14px}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
 <span class="logo">CURE Survey Dataset</span>
-<span class="chip acc">CC-BY 4.0</span><span class="chip">v1.0.0</span>
-<a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">DOI 10.5281/zenodo.25313231</a>
+<span class="chip acc">CC-BY 4.0</span><span class="chip">v1.0.0</span><a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">DOI 10.5281/zenodo.25313231</a>
 <span style="flex:1"></span><a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">View on GitHub</a>
 </div></header>
 <div class="wrap">
 <section class="hero">
 <div class="eyebrow">Open, community-contributed dataset</div>
+<p class="sub" style="margin-top:6px">Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)</p>
 <h1>CURE Survey Dataset</h1>
-<p class="sub">A growing, openly contributed comparison dataset built on the standard CURE survey
-instrument. Every administration shares one schema, so results stay comparable by filter and join
-&mdash; and the collection expands with each contribution.</p>
-<p><a class="btn" href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/CONTRIBUTING.md">Contribute an administration</a>
-&nbsp; <a class="btn ghost" href="#schema">Browse the data</a></p>
-<div class="grid4"><div class="card"><div class="big">674</div>rows in the shared schema</div><div class="card"><div class="big">87</div>instrument items shared across sources</div><div class="card"><div class="big">6</div>shared survey sections</div><div class="card"><div class="big">18,302</div>student respondents across administrations</div></div><h2>What&rsquo;s inside</h2><div class="grid2"><div class="card"><h3>National benchmark 2015&amp;ndash;2018</h3><p class="sub">All disciplines nationally &amp;middot; Grinnell College SURE surveys (Lopatto &amp;amp; Jaworski 2018) &amp;middot; N = 18,062 matched pre/post</p><p><code>source: benchmark</code> &middot; 380 rows &middot; 13 sections &middot; N = 18,062</p></div><div class="card"><h3>Civil engineering comparator 2026</h3><p class="sub">Civil &amp;amp; architectural engineering, Tennessee State University &amp;middot; Yan et al. 2026 (ASCE JCED 152(4)) &amp;middot; N = 159 pre / 81 post, unmatched independent-samples tests</p><p><code>source: yan_2026_tsu</code> &middot; 294 rows &middot; 7 sections &middot; N = 240</p></div></div><h2 id="schema">Schema</h2><p class="sub">One row per measurement. Comparison is a filter/join: match on <code>section</code> + <code>item_key</code>, pivot on <code>measure</code>, split on <code>source</code>.</p><table><tr><th>column</th><th>meaning</th></tr><tr><td><code>source</code></td><td>administration slug</td></tr><tr><td><code>section</code></td><td>instrument block</td></tr><tr><td><code>item</code></td><td>the source's own wording</td></tr><tr><td><code>item_key</code></td><td>canonical key aligning items across administrations</td></tr><tr><td><code>measure</code></td><td>real measure name (pre_mean, post_gain_mean, cure_mean, &hellip;)</td></tr><tr><td><code>value</code></td><td>the published number</td></tr><tr><td><code>n</code></td><td>per-row N where the source publishes one</td></tr><tr><td><code>note</code></td><td>per-row caveat</td></tr></table><h2>Section inventory</h2><table><tr><th>section</th><th>benchmark items</th><th>yan_2026_tsu items</th><th>measures</th></tr><tr><td>attitudes</td><td>22</td><td>22</td><td><code>post_mean, pre_mean &amp;rarr; d, p, post_mean, post_sd, pre_mean, pre_sd, t</code></td></tr><tr><td>course_elements</td><td>25</td><td>25</td><td><code>post_gain_mean, post_gain_sd, pre_experience_mean, pre_experience_sd &amp;rarr; post_mean, post_sd</code></td></tr><tr><td>declared_major_post</td><td>1</td><td>&mdash;</td><td><code>count, percent</code></td></tr><tr><td>declared_major_pre</td><td>1</td><td>&mdash;</td><td><code>count, percent</code></td></tr><tr><td>degree_aspirations</td><td>&mdash;</td><td>1</td><td><code>post_percent, pre_percent</code></td></tr><tr><td>demographics_class_standing_pre</td><td>1</td><td>&mdash;</td><td><code>count, percent</code></td></tr><tr><td>demographics_ethnicity_pre</td><td>1</td><td>&mdash;</td><td><code>count, percent</code></td></tr><tr><td>demographics_gender_pre</td><td>1</td><td>&mdash;</td><td><code>count, percent</code></td></tr><tr><td>learning_gains</td><td>21</td><td>21</td><td><code>cure_mean, cure_sd, sure_mean, sure_sd &amp;rarr; post_mean, post_sd</code></td></tr><tr><td>overall</td><td>4</td><td>4</td><td><code>post_mean, post_sd &amp;rarr; post_mean, post_sd</code></td></tr><tr><td>postgrad_plans_post</td><td>1</td><td>&mdash;</td><td><code>count, percent</code></td></tr><tr><td>postgrad_plans_pre</td><td>1</td><td>&mdash;</td><td><code>count, percent</code></td></tr><tr><td>reasons</td><td>10</td><td>10</td><td><code>count_moderate, count_not_important, count_very_important &amp;rarr; post_mean, post_sd</code></td></tr><tr><td>stem_intent</td><td>5</td><td>5</td><td><code>post_count, post_percent, pre_count, pre_percent &amp;rarr; post_percent, pre_percent</code></td></tr></table><p class="sub">Source-only sections:</p><table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr><tr><td>attitudes</td><td>benchmark</td><td>22</td><td>44</td></tr><tr><td>course_elements</td><td>benchmark</td><td>25</td><td>100</td></tr><tr><td>declared_major_post</td><td>benchmark</td><td>1</td><td>6</td></tr><tr><td>declared_major_pre</td><td>benchmark</td><td>1</td><td>6</td></tr><tr><td>demographics_class_standing_pre</td><td>benchmark</td><td>1</td><td>14</td></tr><tr><td>demographics_ethnicity_pre</td><td>benchmark</td><td>1</td><td>24</td></tr><tr><td>demographics_gender_pre</td><td>benchmark</td><td>1</td><td>4</td></tr><tr><td>learning_gains</td><td>benchmark</td><td>21</td><td>84</td></tr><tr><td>overall</td><td>benchmark</td><td>4</td><td>8</td></tr><tr><td>postgrad_plans_post</td><td>benchmark</td><td>1</td><td>16</td></tr><tr><td>postgrad_plans_pre</td><td>benchmark</td><td>1</td><td>24</td></tr><tr><td>reasons</td><td>benchmark</td><td>10</td><td>30</td></tr><tr><td>stem_intent</td><td>benchmark</td><td>5</td><td>20</td></tr><tr><td>attitudes</td><td>yan_2026_tsu</td><td>22</td><td>154</td></tr><tr><td>course_elements</td><td>yan_2026_tsu</td><td>25</td><td>50</td></tr><tr><td>degree_aspirations</td><td>yan_2026_tsu</td><td>1</td><td>10</td></tr><tr><td>learning_gains</td><td>yan_2026_tsu</td><td>21</td><td>42</td></tr><tr><td>overall</td><td>yan_2026_tsu</td><td>4</td><td>8</td></tr><tr><td>reasons</td><td>yan_2026_tsu</td><td>10</td><td>20</td></tr><tr><td>stem_intent</td><td>yan_2026_tsu</td><td>5</td><td>10</td></tr></table><h2>Visualizations</h2><svg viewBox="0 0 800 810" role="img" aria-label="Attitudes: pre to post mean (0-5)">
-<text x="150" y="124" class="t">1</text><text x="710" y="124" class="t" text-anchor="end">5</text>
-<text x="142" y="169.0" class="lab" text-anchor="end">straight_line_method</text>
-<line x1="434.2" y1="165.0" x2="466.4" y2="165.0" class="grid"/>
-<circle cx="434.2" cy="165.0" r="4" fill="var(--mut)"/>
-<circle cx="466.4" cy="165.0" r="4" fill="var(--acc)"/>
-<text x="476.4" y="169.0" class="v">3.03 &rarr; 3.26</text>
-<text x="142" y="199.0" class="lab" text-anchor="end">know_results_before</text>
-<line x1="283.0" y1="195.0" x2="313.8" y2="195.0" class="grid"/>
-<circle cx="283.0" cy="195.0" r="4" fill="var(--mut)"/>
-<circle cx="313.8" cy="195.0" r="4" fill="var(--acc)"/>
-<text x="323.8" y="199.0" class="v">1.95 &rarr; 2.17</text>
-<text x="142" y="229.0" class="lab" text-anchor="end">science_not_connected</text>
-<line x1="284.4" y1="225.0" x2="313.8" y2="225.0" class="grid"/>
-<circle cx="284.4" cy="225.0" r="4" fill="var(--mut)"/>
-<circle cx="313.8" cy="225.0" r="4" fill="var(--acc)"/>
-<text x="323.8" y="229.0" class="v">1.96 &rarr; 2.17</text>
-<text x="142" y="259.0" class="lab" text-anchor="end">creativity_not_role</text>
-<line x1="267.6" y1="255.0" x2="297.0" y2="255.0" class="grid"/>
-<circle cx="267.6" cy="255.0" r="4" fill="var(--mut)"/>
-<circle cx="297.0" cy="255.0" r="4" fill="var(--acc)"/>
-<text x="307.0" y="259.0" class="v">1.84 &rarr; 2.05</text>
-<text x="142" y="289.0" class="lab" text-anchor="end">non_major_should_not_take</text>
-<line x1="325.0" y1="285.0" x2="353.0" y2="285.0" class="grid"/>
-<circle cx="325.0" cy="285.0" r="4" fill="var(--mut)"/>
-<circle cx="353.0" cy="285.0" r="4" fill="var(--acc)"/>
-<text x="363.0" y="289.0" class="v">2.25 &rarr; 2.45</text>
-<text x="142" y="319.0" class="lab" text-anchor="end">follow_personal_experience</text>
-<line x1="423.0" y1="315.0" x2="446.8" y2="315.0" class="grid"/>
-<circle cx="423.0" cy="315.0" r="4" fill="var(--mut)"/>
-<circle cx="446.8" cy="315.0" r="4" fill="var(--acc)"/>
-<text x="456.8" y="319.0" class="v">2.95 &rarr; 3.12</text>
-<text x="142" y="349.0" class="lab" text-anchor="end">only_experts_qualified</text>
-<line x1="347.4" y1="345.0" x2="371.2" y2="345.0" class="grid"/>
-<circle cx="347.4" cy="345.0" r="4" fill="var(--mut)"/>
-<circle cx="371.2" cy="345.0" r="4" fill="var(--acc)"/>
-<text x="381.2" y="349.0" class="v">2.41 &rarr; 2.58</text>
-<text x="142" y="379.0" class="lab" text-anchor="end">failed_experiment_failure</text>
-<line x1="266.2" y1="375.0" x2="285.8" y2="375.0" class="grid"/>
-<circle cx="266.2" cy="375.0" r="4" fill="var(--mut)"/>
-<circle cx="285.8" cy="375.0" r="4" fill="var(--acc)"/>
-<text x="295.8" y="379.0" class="v">1.83 &rarr; 1.97</text>
-<text x="142" y="409.0" class="lab" text-anchor="end">experts_disagree_facts</text>
-<line x1="421.6" y1="405.0" x2="439.8" y2="405.0" class="grid"/>
-<circle cx="421.6" cy="405.0" r="4" fill="var(--mut)"/>
-<circle cx="439.8" cy="405.0" r="4" fill="var(--acc)"/>
-<text x="449.8" y="409.0" class="v">2.94 &rarr; 3.07</text>
-<text x="142" y="439.0" class="lab" text-anchor="end">all_theories_equal</text>
-<line x1="382.4" y1="435.0" x2="399.2" y2="435.0" class="grid"/>
-<circle cx="382.4" cy="435.0" r="4" fill="var(--mut)"/>
-<circle cx="399.2" cy="435.0" r="4" fill="var(--acc)"/>
-<text x="409.2" y="439.0" class="v">2.66 &rarr; 2.78</text>
-<text x="142" y="469.0" class="lab" text-anchor="end">instructor_structures</text>
-<line x1="469.2" y1="465.0" x2="484.6" y2="465.0" class="grid"/>
-<circle cx="469.2" cy="465.0" r="4" fill="var(--mut)"/>
-<circle cx="484.6" cy="465.0" r="4" fill="var(--acc)"/>
-<text x="494.6" y="469.0" class="v">3.28 &rarr; 3.39</text>
-<text x="142" y="499.0" class="lab" text-anchor="end">forget_facts_thinking_skills</text>
-<line x1="585.4" y1="495.0" x2="600.8" y2="495.0" class="grid"/>
-<circle cx="585.4" cy="495.0" r="4" fill="var(--mut)"/>
-<circle cx="600.8" cy="495.0" r="4" fill="var(--acc)"/>
-<text x="610.8" y="499.0" class="v">4.11 &rarr; 4.22</text>
-<text x="142" y="529.0" class="lab" text-anchor="end">too_much_emphasis</text>
-<line x1="385.2" y1="525.0" x2="397.8" y2="525.0" class="grid"/>
-<circle cx="385.2" cy="525.0" r="4" fill="var(--mut)"/>
-<circle cx="397.8" cy="525.0" r="4" fill="var(--acc)"/>
-<text x="407.8" y="529.0" class="v">2.68 &rarr; 2.77</text>
-<text x="142" y="559.0" class="lab" text-anchor="end">writing_helpful</text>
-<line x1="568.6" y1="555.0" x2="574.2" y2="555.0" class="grid"/>
-<circle cx="568.6" cy="555.0" r="4" fill="var(--mut)"/>
-<circle cx="574.2" cy="555.0" r="4" fill="var(--acc)"/>
-<text x="584.2" y="559.0" class="v">3.99 &rarr; 4.03</text>
-<text x="142" y="589.0" class="lab" text-anchor="end">rely_on_results</text>
-<line x1="483.2" y1="585.0" x2="487.4" y2="585.0" class="grid"/>
-<circle cx="483.2" cy="585.0" r="4" fill="var(--mut)"/>
-<circle cx="487.4" cy="585.0" r="4" fill="var(--acc)"/>
-<text x="497.4" y="589.0" class="v">3.38 &rarr; 3.41</text>
-<text x="142" y="619.0" class="lab" text-anchor="end">accumulation_facts</text>
-<line x1="456.6" y1="615.0" x2="459.4" y2="615.0" class="grid"/>
-<circle cx="456.6" cy="615.0" r="4" fill="var(--mut)"/>
-<circle cx="459.4" cy="615.0" r="4" fill="var(--acc)"/>
-<text x="469.4" y="619.0" class="v">3.19 &rarr; 3.21</text>
-<text x="142" y="649.0" class="lab" text-anchor="end">can_do_well</text>
-<line x1="575.6" y1="645.0" x2="578.4" y2="645.0" class="grid"/>
-<circle cx="575.6" cy="645.0" r="4" fill="var(--mut)"/>
-<circle cx="578.4" cy="645.0" r="4" fill="var(--acc)"/>
-<text x="588.4" y="649.0" class="v">4.04 &rarr; 4.06</text>
-<text x="142" y="679.0" class="lab" text-anchor="end">explaining_helps</text>
-<line x1="586.8" y1="675.0" x2="588.2" y2="675.0" class="grid"/>
-<circle cx="586.8" cy="675.0" r="4" fill="var(--mut)"/>
-<circle cx="588.2" cy="675.0" r="4" fill="var(--acc)"/>
-<text x="598.2" y="679.0" class="v">4.12 &rarr; 4.13</text>
-<text x="142" y="709.0" class="lab" text-anchor="end">instructors_tell_us</text>
-<line x1="413.2" y1="705.0" x2="413.2" y2="705.0" class="grid"/>
-<circle cx="413.2" cy="705.0" r="4" fill="var(--mut)"/>
-<circle cx="413.2" cy="705.0" r="4" fill="var(--acc)"/>
-<text x="423.2" y="709.0" class="v">2.88 &rarr; 2.88</text>
-<text x="142" y="739.0" class="lab" text-anchor="end">play_with_statistics</text>
-<line x1="407.6" y1="735.0" x2="407.6" y2="735.0" class="grid"/>
-<circle cx="407.6" cy="735.0" r="4" fill="var(--mut)"/>
-<circle cx="407.6" cy="735.0" r="4" fill="var(--acc)"/>
-<text x="417.6" y="739.0" class="v">2.84 &rarr; 2.84</text>
-<text x="142" y="769.0" class="lab" text-anchor="end">personal_satisfaction</text>
-<line x1="603.6" y1="765.0" x2="599.4" y2="765.0" class="grid"/>
-<circle cx="603.6" cy="765.0" r="4" fill="var(--mut)"/>
-<circle cx="599.4" cy="765.0" r="4" fill="var(--acc)"/>
-<text x="609.4" y="769.0" class="v">4.24 &rarr; 4.21</text>
-<text x="142" y="799.0" class="lab" text-anchor="end">lab_confirm</text>
-<line x1="533.6" y1="795.0" x2="529.4" y2="795.0" class="grid"/>
-<circle cx="533.6" cy="795.0" r="4" fill="var(--mut)"/>
-<circle cx="529.4" cy="795.0" r="4" fill="var(--acc)"/>
-<text x="539.4" y="799.0" class="v">3.74 &rarr; 3.71</text>
-</svg><svg viewBox="0 0 760 240" role="img" aria-label="STEM intent percent">
-<rect x="94.8" y="193.3" width="33.2" height="6.7" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="111.4" y="187.3" class="v" text-anchor="middle">2.75</text>
-<rect x="132.0" y="182.8" width="33.2" height="17.2" fill="var(--acc)" opacity="1.00" rx="2"/>
-<text x="148.6" y="176.8" class="v" text-anchor="middle">7.05</text>
-<text x="132.0" y="218" class="lab" text-anchor="middle">definitely_no</text>
-<rect x="218.8" y="50.0" width="33.2" height="150.0" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="235.4" y="44.0" class="v" text-anchor="middle">61.45</text>
-<rect x="256.0" y="56.0" width="33.2" height="144.0" fill="var(--acc)" opacity="1.00" rx="2"/>
-<text x="272.6" y="50.0" class="v" text-anchor="middle">59</text>
-<text x="256.0" y="218" class="lab" text-anchor="middle">definitely_yes</text>
-<rect x="342.8" y="142.8" width="33.2" height="57.2" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="359.4" y="136.8" class="v" text-anchor="middle">23.45</text>
-<rect x="380.0" y="159.6" width="33.2" height="40.4" fill="var(--acc)" opacity="1.00" rx="2"/>
-<text x="396.6" y="153.6" class="v" text-anchor="middle">16.55</text>
-<text x="380.0" y="218" class="lab" text-anchor="middle">likely</text>
-<rect x="466.8" y="179.9" width="33.2" height="20.1" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="483.4" y="173.9" class="v" text-anchor="middle">8.25</text>
-<rect x="504.0" y="164.7" width="33.2" height="35.3" fill="var(--acc)" opacity="1.00" rx="2"/>
-<text x="520.6" y="158.7" class="v" text-anchor="middle">14.45</text>
-<text x="504.0" y="218" class="lab" text-anchor="middle">not_sure</text>
-<rect x="590.8" y="190.1" width="33.2" height="9.9" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="607.4" y="184.1" class="v" text-anchor="middle">4.05</text>
-<rect x="628.0" y="192.8" width="33.2" height="7.2" fill="var(--acc)" opacity="1.00" rx="2"/>
-<text x="644.6" y="186.8" class="v" text-anchor="middle">2.95</text>
-<text x="628.0" y="218" class="lab" text-anchor="middle">unlikely</text>
-</svg><svg viewBox="0 0 760 240" role="img" aria-label="CURE vs SURE cohort mean gains">
-<rect x="179.0" y="50.0" width="42.0" height="150.0" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="200.0" y="44.0" class="v" text-anchor="middle">3.57333</text>
-<text x="225.0" y="218" class="lab" text-anchor="middle">cure_mean</text>
-<rect x="489.0" y="53.0" width="42.0" height="147.0" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="510.0" y="47.0" class="v" text-anchor="middle">3.5019</text>
-<text x="535.0" y="218" class="lab" text-anchor="middle">sure_mean</text>
-</svg><svg viewBox="0 0 760 240" role="img" aria-label="Overall post-course mean">
-<rect x="202.0" y="50.0" width="42.0" height="150.0" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="223.0" y="44.0" class="v" text-anchor="middle">4.1475</text>
-<text x="225.0" y="218" class="lab" text-anchor="middle">benchmark</text>
-<rect x="512.0" y="56.5" width="42.0" height="143.5" fill="var(--acc)" opacity="0.55" rx="2"/>
-<text x="533.0" y="50.5" class="v" text-anchor="middle">3.9675</text>
-<text x="535.0" y="218" class="lab" text-anchor="middle">yan_2026_tsu</text>
-</svg><h2>Cite</h2><p class="sub">Jiang, Y. (2026). CURE Survey Dataset [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25313231 (concept DOI; cite the version DOI of record). Every number on this page is computed from the CSVs in this repository.</p><h2>Contribute</h2><p class="sub">See <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>: one administration per pull request, aggregates only, validated by CI. Merged administrations appear here automatically on the next deploy.</p><h2>Versions</h2><ul class="sub"><li><b>v1.0.0</b> &mdash; 2026-12-17 &mdash; first release: national benchmark 2015&ndash;2018 + Yan TSU civil-engineering comparator.</li></ul><footer>Generated by tools/build_portal.py &mdash; do not edit this file by hand. License CC BY 4.0.</footer></div></body></html>
+<p class="lede">A growing, openly contributed comparison dataset built on the standard CURE survey instrument.
+Every administration shares one schema, so results stay comparable by filter and join &mdash; and the collection
+expands with each contribution.</p>
+<p><a class="btn" href="https://github.com/DTL-AI/cure-survey-benchmark-data/issues">Contribute an administration</a>&nbsp;
+<a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">Browse the data</a></p>
+<!-- AUTO:stats -->
+<div class="stats">
+<div class="stat"><b>674</b><span>rows in the shared schema</span></div>
+<div class="stat"><b>87</b><span>instrument items shared across sources</span></div>
+<div class="stat"><b>6</b><span>shared survey sections</span></div>
+<div class="stat"><b>18,302</b><span>student respondents across administrations</span></div>
+</div>
+<!-- /AUTO:stats -->
+
+</section>
+<h2>What&rsquo;s inside</h2>
+<p class="sub">Two administrations of the same instrument, stored in one long schema.</p>
+<!-- AUTO:sourcecards -->
+<div class="grid2">
+<div class="card"><span class="tag">SOURCE: BENCHMARK</span><h3>National benchmark 2015&ndash;2018</h3>
+<p class="sub">All disciplines nationally &middot; Grinnell College SURE surveys (Lopatto &amp; Jaworski 2018) &middot; N = 18,062 matched pre/post &middot;
+380 rows across 13 sections.</p></div>
+<div class="card"><span class="tag">SOURCE: YAN_2026_TSU</span><h3>Civil engineering comparator 2026</h3>
+<p class="sub">Civil &amp; architectural engineering, Tennessee State University &middot; Yan et al. 2026 (ASCE JCED 152(4)) &middot; N = 159 pre / 81 post, unmatched independent-samples tests &middot;
+294 rows across 7 sections.</p></div>
+</div>
+<!-- /AUTO:sourcecards -->
+
+<h2>Schema</h2>
+<p class="sub">One row per measurement. Comparison is a filter/join: match on <code>section</code> + <code>item_key</code>, pivot on <code>measure</code>, split on <code>source</code>.</p>
+<table><tr><th>column</th><th>meaning</th></tr>
+<tr><td><code>source</code></td><td>administration: <code>benchmark</code> | <code>yan_2026_tsu</code> | future contributions</td></tr>
+<tr><td><code>section</code></td><td>instrument block (attitudes, course_elements, learning_gains, overall, stem_intent, reasons, &hellip;)</td></tr>
+<tr><td><code>item</code></td><td>the source&rsquo;s own wording for the item</td></tr>
+<tr><td><code>item_key</code></td><td>canonical key aligning the same instrument item across administrations</td></tr>
+<tr><td><code>measure</code></td><td>real measure name (pre_mean, post_gain_mean, cure_mean, t, p, d, pre_percent, &hellip;)</td></tr>
+<tr><td><code>value</code></td><td>the published number</td></tr>
+<tr><td><code>n</code></td><td>per-row N where the source publishes one</td></tr>
+<tr><td><code>note</code></td><td>per-row caveat (scale, construct, test type)</td></tr></table>
+<h2>Section inventory</h2>
+<p class="sub">Shared sections align 1:1 across sources; source-only sections appear once.</p>
+<!-- AUTO:inventory -->
+<table><tr><th>section</th><th>benchmark items</th><th>yan_2026_tsu items</th><th>measures (benchmark &rarr; yan_2026_tsu)</th></tr>
+<tr><td><code>attitudes</code></td><td>22</td><td>22</td><td class='mono'>post_mean, pre_mean &rarr; d, p, post_mean, post_sd, pre_mean, pre_sd, t</td></tr>
+<tr><td><code>course_elements</code></td><td>25</td><td>25</td><td class='mono'>post_gain_mean, post_gain_sd, pre_experience_mean, pre_experience_sd &rarr; post_mean, post_sd</td></tr>
+<tr><td><code>declared_major_post</code></td><td>1</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>declared_major_pre</code></td><td>1</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>degree_aspirations</code></td><td>&mdash;</td><td>1</td><td class='mono'>post_percent, pre_percent</td></tr>
+<tr><td><code>demographics_class_standing_pre</code></td><td>1</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>demographics_ethnicity_pre</code></td><td>1</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>demographics_gender_pre</code></td><td>1</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>learning_gains</code></td><td>21</td><td>21</td><td class='mono'>cure_mean, cure_sd, sure_mean, sure_sd &rarr; post_mean, post_sd</td></tr>
+<tr><td><code>overall</code></td><td>4</td><td>4</td><td class='mono'>post_mean, post_sd &rarr; post_mean, post_sd</td></tr>
+<tr><td><code>postgrad_plans_post</code></td><td>1</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>postgrad_plans_pre</code></td><td>1</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
+<tr><td><code>reasons</code></td><td>10</td><td>10</td><td class='mono'>count_moderate, count_not_important, count_very_important &rarr; post_mean, post_sd</td></tr>
+<tr><td><code>stem_intent</code></td><td>5</td><td>5</td><td class='mono'>post_count, post_percent, pre_count, pre_percent &rarr; post_percent, pre_percent</td></tr>
+</table>
+<p class="sub" style="margin-top:14px">Source-only sections:</p>
+<table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>
+<tr><td><code>declared_major_post</code></td><td>benchmark</td><td>1</td><td>6</td></tr>
+<tr><td><code>declared_major_pre</code></td><td>benchmark</td><td>1</td><td>6</td></tr>
+<tr><td><code>demographics_class_standing_pre</code></td><td>benchmark</td><td>1</td><td>14</td></tr>
+<tr><td><code>demographics_ethnicity_pre</code></td><td>benchmark</td><td>1</td><td>24</td></tr>
+<tr><td><code>demographics_gender_pre</code></td><td>benchmark</td><td>1</td><td>4</td></tr>
+<tr><td><code>postgrad_plans_post</code></td><td>benchmark</td><td>1</td><td>16</td></tr>
+<tr><td><code>postgrad_plans_pre</code></td><td>benchmark</td><td>1</td><td>24</td></tr>
+<tr><td><code>degree_aspirations</code></td><td>yan_2026_tsu</td><td>1</td><td>10</td></tr>
+</table>
+<!-- /AUTO:inventory -->
+<h2 id='viz'>Visualizations</h2><p class='sub'>Computed directly from the published CSVs; hover-free static SVG, no external libraries. Cross-source bars share a scale only where the construct does (attitudes, overall); cohort and percent views are labeled as such.</p><style>svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-monospace,monospace;fill:var(--mut)}svg .h{font:600 11px/1 ui-monospace,monospace;fill:var(--mut)}svg .grid{stroke:var(--line);stroke-width:1}</style><div class='card'><h3>Attitudes: pre &rarr; post mean (0&ndash;5)</h3><svg viewBox="0 0 800 716" role="img" aria-label="Attitudes pre and post means by item, benchmark vs Yan"><text x="636" y="18" class="h">B-pre</text><text x="676" y="18" class="h">B-post</text><text x="716" y="18" class="h">Y-pre</text><text x="756" y="18" class="h">Y-post</text><line x1="330.0" y1="26" x2="330.0" y2="690" class="grid"/><text x="330.0" y="690" class="v" text-anchor="middle">0</text><line x1="388.0" y1="26" x2="388.0" y2="690" class="grid"/><text x="388.0" y="690" class="v" text-anchor="middle">1</text><line x1="446.0" y1="26" x2="446.0" y2="690" class="grid"/><text x="446.0" y="690" class="v" text-anchor="middle">2</text><line x1="504.0" y1="26" x2="504.0" y2="690" class="grid"/><text x="504.0" y="690" class="v" text-anchor="middle">3</text><line x1="562.0" y1="26" x2="562.0" y2="690" class="grid"/><text x="562.0" y="690" class="v" text-anchor="middle">4</text><line x1="620.0" y1="26" x2="620.0" y2="690" class="grid"/><text x="620.0" y="690" class="v" text-anchor="middle">5</text><text x="322" y="44" text-anchor="end" class="l">Scientists know what the results of their experiments w…</text><rect x="330" y="30" width="113.1" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="35" class="v">1.95</text><rect x="330" y="38" width="125.9" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="43" class="v">2.17</text><rect x="330" y="46" width="140.9" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="51" class="v">2.43</text><rect x="330" y="54" width="168.8" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="59" class="v">2.91</text><text x="322" y="74" text-anchor="end" class="l">Science is not connected to non-science fields such as …</text><rect x="330" y="60" width="113.7" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="65" class="v">1.96</text><rect x="330" y="68" width="125.9" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="73" class="v">2.17</text><rect x="330" y="76" width="136.3" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="81" class="v">2.35</text><rect x="330" y="84" width="160.7" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="89" class="v">2.77</text><text x="322" y="104" text-anchor="end" class="l">Only scientific experts are qualified to make judgments…</text><rect x="330" y="90" width="139.8" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="95" class="v">2.41</text><rect x="330" y="98" width="149.6" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="103" class="v">2.58</text><rect x="330" y="106" width="161.2" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="111" class="v">2.78</text><rect x="330" y="114" width="181.5" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="119" class="v">3.13</text><text x="322" y="134" text-anchor="end" class="l">Students who do not major/concentrate in science should…</text><rect x="330" y="120" width="130.5" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="125" class="v">2.25</text><rect x="330" y="128" width="142.1" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="133" class="v">2.45</text><rect x="330" y="136" width="154.9" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="141" class="v">2.67</text><rect x="330" y="144" width="175.7" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="149" class="v">3.03</text><text x="322" y="164" text-anchor="end" class="l">Since nothing in science is known for certain, all theo…</text><rect x="330" y="150" width="154.3" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="155" class="v">2.66</text><rect x="330" y="158" width="161.2" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="163" class="v">2.78</text><rect x="330" y="166" width="174.0" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="171" class="v">3.00</text><rect x="330" y="174" width="190.2" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="179" class="v">3.28</text><text x="322" y="194" text-anchor="end" class="l">Main job of the instructor is to structure the work so …</text><rect x="330" y="180" width="190.2" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="185" class="v">3.28</text><rect x="330" y="188" width="196.6" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="193" class="v">3.39</text><rect x="330" y="196" width="196.0" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="201" class="v">3.38</text><rect x="330" y="204" width="209.4" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="209" class="v">3.61</text><text x="322" y="224" text-anchor="end" class="l">When experts disagree on a science question, it's becau…</text><rect x="330" y="210" width="170.5" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="215" class="v">2.94</text><rect x="330" y="218" width="178.1" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="223" class="v">3.07</text><rect x="330" y="226" width="181.5" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="231" class="v">3.13</text><rect x="330" y="234" width="194.3" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="239" class="v">3.35</text><text x="322" y="254" text-anchor="end" class="l">Creativity does not play a role in science</text><rect x="330" y="240" width="106.7" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="245" class="v">1.84</text><rect x="330" y="248" width="118.9" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="253" class="v">2.05</text><rect x="330" y="256" width="136.9" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="261" class="v">2.36</text><rect x="330" y="264" width="152.0" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="269" class="v">2.62</text><text x="322" y="284" text-anchor="end" class="l">When scientific results conflict with my personal exper…</text><rect x="330" y="270" width="171.1" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="275" class="v">2.95</text><rect x="330" y="278" width="181.0" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="283" class="v">3.12</text><rect x="330" y="286" width="188.5" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="291" class="v">3.25</text><rect x="330" y="294" width="196.0" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="299" class="v">3.38</text><text x="322" y="314" text-anchor="end" class="l">Real scientists don't follow the scientific method in a…</text><rect x="330" y="300" width="175.7" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="305" class="v">3.03</text><rect x="330" y="308" width="189.1" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="313" class="v">3.26</text><rect x="330" y="316" width="185.6" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="321" class="v">3.20</text><rect x="330" y="324" width="193.1" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="329" class="v">3.33</text><text x="322" y="344" text-anchor="end" class="l">Science is essentially an accumulation of facts, rules,…</text><rect x="330" y="330" width="185.0" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="335" class="v">3.19</text><rect x="330" y="338" width="186.2" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="343" class="v">3.21</text><rect x="330" y="346" width="211.7" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="351" class="v">3.65</text><rect x="330" y="354" width="212.9" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="359" class="v">3.67</text><text x="322" y="374" text-anchor="end" class="l">I wish science instructors would just tell us what we n…</text><rect x="330" y="360" width="167.0" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="365" class="v">2.88</text><rect x="330" y="368" width="167.0" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="373" class="v">2.88</text><rect x="330" y="376" width="200.1" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="381" class="v">3.45</text><rect x="330" y="384" width="200.1" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="389" class="v">3.45</text><text x="322" y="404" text-anchor="end" class="l">There is too much emphasis in science classes on figuri…</text><rect x="330" y="390" width="155.4" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="395" class="v">2.68</text><rect x="330" y="398" width="160.7" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="403" class="v">2.77</text><rect x="330" y="406" width="186.8" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="411" class="v">3.22</text><rect x="330" y="414" width="185.0" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="419" class="v">3.19</text><text x="322" y="434" text-anchor="end" class="l">Scientists play with statistics to support their own id…</text><rect x="330" y="420" width="164.7" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="425" class="v">2.84</text><rect x="330" y="428" width="164.7" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="433" class="v">2.84</text><rect x="330" y="436" width="194.3" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="441" class="v">3.35</text><rect x="330" y="444" width="191.4" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="449" class="v">3.30</text><text x="322" y="464" text-anchor="end" class="l">You can rely on scientific results to be true and corre…</text><rect x="330" y="450" width="196.0" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="455" class="v">3.38</text><rect x="330" y="458" width="197.8" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="463" class="v">3.41</text><rect x="330" y="466" width="224.5" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="471" class="v">3.87</text><rect x="330" y="474" width="215.2" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="479" class="v">3.71</text><text x="322" y="494" text-anchor="end" class="l">Even if I forget the facts, I'll still be able to use t…</text><rect x="330" y="480" width="238.4" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="485" class="v">4.11</text><rect x="330" y="488" width="244.8" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="493" class="v">4.22</text><rect x="330" y="496" width="236.1" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="501" class="v">4.07</text><rect x="330" y="504" width="224.5" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="509" class="v">3.87</text><text x="322" y="524" text-anchor="end" class="l">Lab experiments are used to confirm information studied…</text><rect x="330" y="510" width="216.9" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="515" class="v">3.74</text><rect x="330" y="518" width="215.2" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="523" class="v">3.71</text><rect x="330" y="526" width="227.9" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="531" class="v">3.93</text><rect x="330" y="534" width="215.2" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="539" class="v">3.71</text><text x="322" y="554" text-anchor="end" class="l">I can do well in science courses</text><rect x="330" y="540" width="234.3" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="545" class="v">4.04</text><rect x="330" y="548" width="235.5" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="553" class="v">4.06</text><rect x="330" y="556" width="241.9" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="561" class="v">4.17</text><rect x="330" y="564" width="226.8" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="569" class="v">3.91</text><text x="322" y="584" text-anchor="end" class="l">I get personal satisfaction when I solve a scientific p…</text><rect x="330" y="570" width="245.9" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="575" class="v">4.24</text><rect x="330" y="578" width="244.2" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="583" class="v">4.21</text><rect x="330" y="586" width="245.3" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="591" class="v">4.23</text><rect x="330" y="594" width="230.3" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="599" class="v">3.97</text><text x="322" y="614" text-anchor="end" class="l">If an experiment shows that something doesn't work, the…</text><rect x="330" y="600" width="106.1" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="605" class="v">1.83</text><rect x="330" y="608" width="114.3" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="613" class="v">1.97</text><rect x="330" y="616" width="151.4" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="621" class="v">2.61</text><rect x="330" y="624" width="172.3" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="629" class="v">2.97</text><text x="322" y="644" text-anchor="end" class="l">The process of writing in science is helpful for unders…</text><rect x="330" y="630" width="231.4" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="635" class="v">3.99</text><rect x="330" y="638" width="233.7" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="643" class="v">4.03</text><rect x="330" y="646" width="243.6" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="651" class="v">4.20</text><rect x="330" y="654" width="226.2" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="659" class="v">3.90</text><text x="322" y="674" text-anchor="end" class="l">Explaining science ideas to others has helped me unders…</text><rect x="330" y="660" width="239.0" height="5" fill="var(--acc)" opacity="0.5" rx="2"/><text x="636" y="665" class="v">4.12</text><rect x="330" y="668" width="239.5" height="5" fill="var(--acc)" opacity="0.95" rx="2"/><text x="676" y="673" class="v">4.13</text><rect x="330" y="676" width="229.7" height="5" fill="var(--acc2)" opacity="0.5" rx="2"/><text x="716" y="681" class="v">3.96</text><rect x="330" y="684" width="211.7" height="5" fill="var(--acc2)" opacity="0.95" rx="2"/><text x="756" y="689" class="v">3.65</text><g><rect x="330" y="698" width="10" height="5" fill="var(--acc)"/><text x="344" y="703">benchmark teal</text><rect x="470" y="698" width="10" height="5" fill="var(--acc2)"/><text x="484" y="703">Yan amber</text><text x="560" y="703" class="v">rows: B-pre, B-post, Y-pre, Y-post (0-5)</text></g></svg></div><div class='card' style='margin-top:14px'><h3>STEM intent: pre &rarr; post percent</h3><svg viewBox="0 0 760 230" role="img" aria-label="STEM intent percent pre to post by source"><text x="90" y="12" class="h">pre %</text><text x="510" y="12" class="h">post %</text><line x1="90" y1="18" x2="90" y2="200" class="grid"/><line x1="510" y1="18" x2="510" y2="200" class="grid"/><text x="82" y="29" text-anchor="end" class="l">Definitely yes</text><line x1="351.7" y1="26" x2="344.5" y2="26" stroke="var(--acc)" stroke-width="2" opacity="0.8"/><circle cx="351.7" cy="26" r="3.4" fill="var(--acc)"/><circle cx="344.5" cy="26" r="3.4" fill="var(--acc)"/><text x="352.5" y="29" class="v">B:61%</text><line x1="336.1" y1="26" x2="339.5" y2="26" stroke="var(--acc2)" stroke-width="2" opacity="0.8"/><circle cx="336.1" cy="26" r="3.4" fill="var(--acc2)"/><circle cx="339.5" cy="26" r="3.4" fill="var(--acc2)"/><text x="347.5" y="29" class="v">Y:59%</text><text x="82" y="63" text-anchor="end" class="l">It is likely</text><line x1="197.5" y1="60" x2="179.5" y2="60" stroke="var(--acc)" stroke-width="2" opacity="0.8"/><circle cx="197.5" cy="60" r="3.4" fill="var(--acc)"/><circle cx="179.5" cy="60" r="3.4" fill="var(--acc)"/><text x="187.5" y="63" class="v">B:21%</text><line x1="156.4" y1="60" x2="162.7" y2="60" stroke="var(--acc2)" stroke-width="2" opacity="0.8"/><circle cx="156.4" cy="60" r="3.4" fill="var(--acc2)"/><circle cx="162.7" cy="60" r="3.4" fill="var(--acc2)"/><text x="170.7" y="63" class="v">Y:17%</text><text x="82" y="97" text-anchor="end" class="l">I'm not sure</text><line x1="119.4" y1="94" x2="129.9" y2="94" stroke="var(--acc)" stroke-width="2" opacity="0.8"/><circle cx="119.4" cy="94" r="3.4" fill="var(--acc)"/><circle cx="129.9" cy="94" r="3.4" fill="var(--acc)"/><text x="137.9" y="97" class="v">B:10%</text><line x1="156.4" y1="94" x2="145.0" y2="94" stroke="var(--acc2)" stroke-width="2" opacity="0.8"/><circle cx="156.4" cy="94" r="3.4" fill="var(--acc2)"/><circle cx="145.0" cy="94" r="3.4" fill="var(--acc2)"/><text x="153.0" y="97" class="v">Y:13%</text><text x="82" y="131" text-anchor="end" class="l">It is unlikely</text><line x1="103.0" y1="128" x2="111.0" y2="128" stroke="var(--acc)" stroke-width="2" opacity="0.8"/><circle cx="103.0" cy="128" r="3.4" fill="var(--acc)"/><circle cx="111.0" cy="128" r="3.4" fill="var(--acc)"/><text x="119.0" y="131" class="v">B:5%</text><line x1="96.3" y1="128" x2="108.5" y2="128" stroke="var(--acc2)" stroke-width="2" opacity="0.8"/><circle cx="96.3" cy="128" r="3.4" fill="var(--acc2)"/><circle cx="108.5" cy="128" r="3.4" fill="var(--acc2)"/><text x="116.5" y="131" class="v">Y:4%</text><text x="82" y="165" text-anchor="end" class="l">Definitely no</text><line x1="98.0" y1="162" x2="105.1" y2="162" stroke="var(--acc)" stroke-width="2" opacity="0.8"/><circle cx="98.0" cy="162" r="3.4" fill="var(--acc)"/><circle cx="105.1" cy="162" r="3.4" fill="var(--acc)"/><text x="113.1" y="165" class="v">B:4%</text><line x1="124.9" y1="162" x2="114.4" y2="162" stroke="var(--acc2)" stroke-width="2" opacity="0.8"/><circle cx="124.9" cy="162" r="3.4" fill="var(--acc2)"/><circle cx="114.4" cy="162" r="3.4" fill="var(--acc2)"/><text x="122.4" y="165" class="v">Y:6%</text></svg><svg viewBox="0 0 720 640" role="img" aria-label="CURE vs SURE cohort mean gains by item"><text x="636" y="16" class="h">CURE</text><text x="676" y="16" class="h">SURE</text><text x="322" y="40" text-anchor="end" class="l">Clarification of a career path</text><rect x="330" y="28" width="235.2" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="33" class="v">3.13</text><rect x="330" y="37" width="244.9" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="42" class="v">3.26</text><text x="322" y="68" text-anchor="end" class="l">Skill in interpretation of results</text><rect x="330" y="56" width="278.0" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="61" class="v">3.70</text><rect x="330" y="65" width="270.5" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="70" class="v">3.60</text><text x="322" y="96" text-anchor="end" class="l">Tolerance for obstacles faced in the research process</text><rect x="330" y="84" width="275.7" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="89" class="v">3.67</text><rect x="330" y="93" width="285.5" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="98" class="v">3.80</text><text x="322" y="124" text-anchor="end" class="l">Readiness for more demanding research</text><rect x="330" y="112" width="269.7" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="117" class="v">3.59</text><rect x="330" y="121" width="278.7" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="126" class="v">3.71</text><text x="322" y="152" text-anchor="end" class="l">Understanding how knowledge is constructed</text><rect x="330" y="140" width="270.5" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="145" class="v">3.60</text><rect x="330" y="149" width="266.7" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="154" class="v">3.55</text><text x="322" y="180" text-anchor="end" class="l">Understanding the research process</text><rect x="330" y="168" width="275.0" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="173" class="v">3.66</text><rect x="330" y="177" width="288.5" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="182" class="v">3.84</text><text x="322" y="208" text-anchor="end" class="l">Ability to integrate theory and practice</text><rect x="330" y="196" width="271.2" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="201" class="v">3.61</text><rect x="330" y="205" width="266.0" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="210" class="v">3.54</text><text x="322" y="236" text-anchor="end" class="l">Understanding how scientists work on real problems</text><rect x="330" y="224" width="281.7" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="229" class="v">3.75</text><rect x="330" y="233" width="281.7" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="238" class="v">3.75</text><text x="322" y="264" text-anchor="end" class="l">Understanding that scientific assertions require suppor…</text><rect x="330" y="252" width="284.0" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="257" class="v">3.78</text><rect x="330" y="261" width="263.0" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="266" class="v">3.50</text><text x="322" y="292" text-anchor="end" class="l">Ability to analyze data and other information</text><rect x="330" y="280" width="290.0" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="285" class="v">3.86</text><rect x="330" y="289" width="275.0" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="294" class="v">3.66</text><text x="322" y="320" text-anchor="end" class="l">Understanding science</text><rect x="330" y="308" width="283.2" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="313" class="v">3.77</text><rect x="330" y="317" width="262.2" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="322" class="v">3.49</text><text x="322" y="348" text-anchor="end" class="l">Learning ethical conduct</text><rect x="330" y="336" width="253.9" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="341" class="v">3.38</text><rect x="330" y="345" width="241.2" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="350" class="v">3.21</text><text x="322" y="376" text-anchor="end" class="l">Learning laboratory techniques</text><rect x="330" y="364" width="290.0" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="369" class="v">3.86</text><rect x="330" y="373" width="275.0" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="378" class="v">3.66</text><text x="322" y="404" text-anchor="end" class="l">Ability to read and understand primary literature</text><rect x="330" y="392" width="267.5" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="397" class="v">3.56</text><rect x="330" y="401" width="261.5" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="406" class="v">3.48</text><text x="322" y="432" text-anchor="end" class="l">Skill in how to give an effective oral presentation</text><rect x="330" y="420" width="252.4" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="425" class="v">3.36</text><rect x="330" y="429" width="251.7" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="434" class="v">3.35</text><text x="322" y="460" text-anchor="end" class="l">Skill in science writing</text><rect x="330" y="448" width="265.2" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="453" class="v">3.53</text><rect x="330" y="457" width="235.9" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="462" class="v">3.14</text><text x="322" y="488" text-anchor="end" class="l">Self-confidence</text><rect x="330" y="476" width="257.7" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="481" class="v">3.43</text><rect x="330" y="485" width="255.4" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="490" class="v">3.40</text><text x="322" y="516" text-anchor="end" class="l">Understanding how scientists think</text><rect x="330" y="504" width="270.5" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="509" class="v">3.60</text><rect x="330" y="513" width="259.2" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="518" class="v">3.45</text><text x="322" y="544" text-anchor="end" class="l">Learning to work independently</text><rect x="330" y="532" width="261.5" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="537" class="v">3.48</text><rect x="330" y="541" width="270.5" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="546" class="v">3.60</text><text x="322" y="572" text-anchor="end" class="l">Becoming part of a learning community</text><rect x="330" y="560" width="271.2" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="565" class="v">3.61</text><rect x="330" y="569" width="263.0" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="574" class="v">3.50</text><text x="322" y="600" text-anchor="end" class="l">Confidence in my potential as a teacher</text><rect x="330" y="588" width="233.7" height="5" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="593" class="v">3.11</text><rect x="330" y="597" width="229.1" height="5" fill="var(--mut)" opacity="0.85" rx="2"/><text x="676" y="602" class="v">3.05</text></svg></svg><svg viewBox="0 0 720 184" role="img" aria-label="Overall post-course means, benchmark vs Yan"><text x="636" y="14" class="h">bench</text><text x="676" y="14" class="h">yan</text><text x="322" y="36" text-anchor="end" class="l">I was able to ask questions in this class and get helpful respo…</text><rect x="330" y="24" width="289.3" height="6" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="30" class="v">4.21</text><rect x="330" y="36" width="283.1" height="6" fill="var(--acc2)" opacity="0.85" rx="2"/><text x="676" y="42" class="v">4.12</text><text x="322" y="70" text-anchor="end" class="l">This course was a good way of learning about the subject matter</text><rect x="330" y="58" width="285.2" height="6" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="64" class="v">4.15</text><rect x="330" y="70" width="272.8" height="6" fill="var(--acc2)" opacity="0.85" rx="2"/><text x="676" y="76" class="v">3.97</text><text x="322" y="104" text-anchor="end" class="l">This course had a positive effect on my interest in science</text><rect x="330" y="92" width="275.6" height="6" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="98" class="v">4.01</text><rect x="330" y="104" width="272.1" height="6" fill="var(--acc2)" opacity="0.85" rx="2"/><text x="676" y="110" class="v">3.96</text><text x="322" y="138" text-anchor="end" class="l">This course was a good way of learning about the process of sci…</text><rect x="330" y="126" width="290.0" height="6" fill="var(--acc)" opacity="0.85" rx="2"/><text x="636" y="132" class="v">4.22</text><rect x="330" y="138" width="262.5" height="6" fill="var(--acc2)" opacity="0.85" rx="2"/><text x="676" y="144" class="v">3.82</text></svg></svg></div>
+<h2>Cite</h2>
+<pre>% v1.0.0 version DOI: 10.5281/zenodo.25313232 (concept DOI above always resolves to latest)
+@dataset{cure_survey_dataset_2026,
+  title  = {CURE Survey Dataset: community-contributed comparison administrations},
+  author = {Jiang, Yuhan},
+  year   = {2026},
+  publisher = {GitHub},
+  url    = {https://github.com/DTL-AI/cure-survey-benchmark-data},
+  doi    = {10.5281/zenodo.25313231},
+  version = {v1.0.0}
+}
+@techreport{lopatto2018cure,
+  title   = {CURE Benchmarks 2015--2018},
+  author  = {Lopatto, D. and Jaworski, L.},
+  institution = {Grinnell College SURE surveys},
+  year    = {2018},
+  url     = {https://sure.sites.grinnell.edu/wp-content/uploads/2020/05/CURE-Benchmark-Statistics-2015-2018.pdf},
+  note    = {National benchmark source; instruments CC BY-NC-SA 4.0}
+}
+@article{yan2026cure,
+  title   = {Exploring the Impact of Course-Based Research Experiences on Student Engagement in STEM at HBCUs},
+  author  = {Yan, Jing and Yang, Li and Xiong, Kaiqi and Liu, Shihui and Li, Lin},
+  journal = {Journal of Civil Engineering Education}, volume = {152}, number = {4},
+  pages   = {04026015}, year = {2026}, doi = {10.1061/JCEECD.EIENG-2407}
+}</pre>
+<p class="sub">Recommended citation: Jiang, Y. (2026). <i>CURE Survey Dataset</i> (v1.0.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25313231</p>
+<h2>Contribute</h2>
+<ul>
+<li>Add any CURE-survey administration that uses the standard instrument as a new <code>source</code>.</li>
+<li>Map wording variants onto existing <code>item_key</code>s; propose new keys for new sections via PR.</li>
+<li>Keep <code>measure</code> names consistent with the column dictionary (README) so administrations stay comparable.</li>
+<li>Open a pull request or an issue &mdash; issues are the discussion home for schema questions.</li>
+</ul>
+<h2>Versions</h2>
+<table><tr><th>version</th><th>date</th><th>contents</th><th>DOI</th></tr>
+<tr><td><code>v1.0.0</code></td><td>2026-12-16</td><td>initial release: benchmark + yan_2026_tsu, shared schema, README dictionary, CC-BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25313232">10.5281/zenodo.25313232</a> (concept: 10.5281/zenodo.25313231)</td></tr></table>
+</div>
+<footer><div class="wrap">
+<p>License: CC-BY 4.0 for this pack (see LICENSE). Third-party terms: Grinnell SURE instruments are CC BY-NC-SA 4.0
+(<a href="https://sure.sites.grinnell.edu/cure-survey/">linked, not redistributed</a>); the Yan et al. paper is &copy; ASCE and cited via DOI.
+Statistics compiled from the published sources; see the README verification log.</p>
+</div></footer>
+</body>
+</html>
