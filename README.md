@@ -1,6 +1,6 @@
 # CURE Survey Dataset
 Portal: https://dtl-ai.github.io/cure-survey-benchmark-data/ &middot; Data: https://github.com/DTL-AI/cure-survey-benchmark-data
-DOI: https://doi.org/10.5281/zenodo.25313231 (concept DOI; always resolves to the latest version). This version v1.0.0: https://doi.org/10.5281/zenodo.25313232. Author: Yuhan Jiang (Morgan State University)
+DOI: https://doi.org/10.5281/zenodo.25313231 (concept DOI; always resolves to the latest version). This version v1.0.0: https://doi.org/10.5281/zenodo.25313232. Author: <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)
 
 Assembled 2026-12-16. Machine-readable comparison dataset for Course-Based Undergraduate Research
 Experience (CURE) survey analysis: the national CURE benchmark (Lopatto & Jaworski, Grinnell College),
