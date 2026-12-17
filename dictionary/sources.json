@@ -20,25 +20,31 @@
  {
   "source": "cure_national_2014_15",
   "label": "National CURE snapshot, Jun 2014–Jan 2015",
-  "description": "All disciplines nationally · ‘All Students’ column of the Fall 2014 CURE report · N up to 5,057 per item, unmatched",
+  "description": "All disciplines nationally · ‘All Students’ column of the Fall 2014 CURE report · N = 5,057 pre / 4,962 post (per-item N varies), unmatched",
   "n_respondents": 5057
  },
  {
   "source": "mcc_protein_cure",
   "label": "Multi-institution biology CURE pool (MCC)",
-  "description": "Biology CURE across 19 institutions &middot; Eddy et al. 2023 (PLOS ONE 18(3):e0282170) / LDbase 10.33009/ldbase.1667941609.e3ab &middot; N = 675 treatment (CURE) rows; attitudes &amp; overall blocks excluded (7-point scales in the source instrument)",
+  "description": "Biology CURE across 19 institutions · Eddy et al. 2023 (PLOS ONE 18(3):e0282170) / LDbase 10.33009/ldbase.1667941609.e3ab · N = 675 treatment (CURE) rows; attitudes & overall blocks excluded (7-point scales in the source instrument)",
   "n_respondents": 675
  },
  {
   "source": "allegheny_fsbio201",
   "label": "Institutional CURE report, Allegheny College FSBio 201",
-  "description": "Biology CURE, Allegheny College &middot; Thu et al. 2021 (ICB 61(3):944-956), Supplement 2 &middot; N = 210, post-course means, Spring 2014&ndash;Spring 2017",
+  "description": "Biology CURE, Allegheny College · Thu et al. 2021 (ICB 61(3):944-956), Supplement 2 · N = 210, post-course means, Spring 2014–Spring 2017",
   "n_respondents": 210
  },
  {
   "source": "allegheny_national_2014_2017",
-  "label": "National CURE snapshot, Spring 2014&ndash;Spring 2017",
-  "description": "All disciplines nationally (&lsquo;All Students&rsquo; column incl. the Allegheny cohort) &middot; Thu et al. 2021, Supplement 2 &middot; N = 41,659, post-course means",
+  "label": "National CURE snapshot, Spring 2014–Spring 2017",
+  "description": "All disciplines nationally (‘All Students’ column incl. the Allegheny cohort) · Thu et al. 2021, Supplement 2 · N = 41,659, post-course means",
   "n_respondents": 41659
+ },
+ {
+  "source": "morgan_fall2026_ce",
+  "label": "Morgan State CEGR 106 CURE, Fall 2026",
+  "description": "Civil engineering CURE (HBCU) · N = 38 pre / 32 post, unmatched cohorts (15 linkable pairs) · course elements post-only",
+  "n_respondents": 38
  }
 ]
