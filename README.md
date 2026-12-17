@@ -1,4 +1,5 @@
 # CURE Survey Dataset
+Portal: https://dtl-ai.github.io/cure-survey-benchmark-data/ &middot; Data: https://github.com/DTL-AI/cure-survey-benchmark-data
 
 Assembled 2026-12-16. Machine-readable comparison dataset for Course-Based Undergraduate Research
 Experience (CURE) survey analysis: the national CURE benchmark (Lopatto & Jaworski, Grinnell College)
