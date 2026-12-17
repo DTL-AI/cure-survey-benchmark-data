@@ -63,7 +63,9 @@ your IRB/exemption basis.
    (requires PyYAML). The same check runs on every pull request via GitHub Actions.
 4. Open a pull request. The curator reviews schema conformance, mapping sanity,
    and the ethics attestation, then merges.
-5. Merged administrations enter the next tagged release; the Zenodo GitHub
+5. Add one entry for your administration to `dictionary/sources.json` (source slug, label,
+   description, respondent count) so the portal can render its card and respondent total.
+6. Merged administrations enter the next tagged release; the Zenodo GitHub
    integration mints a new version and the concept DOI always resolves to the
    latest. The portal page recomputes from the merged CSVs on deploy.
 
