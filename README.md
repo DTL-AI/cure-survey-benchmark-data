@@ -89,3 +89,9 @@ dictionary above so administrations remain comparable by filter/join.
 
 Derived aggregate numbers carry no copyright of their own; this pack is released under
 CC-BY 4.0 (see LICENSE); attribution to the sources above is requested. Recommended citation: Jiang, Y. (2026), CURE Survey Dataset, https://doi.org/10.5281/zenodo.25313231. The Grinnell survey instruments remain CC BY-NC-SA 4.0. The ASCE paper is not redistributed.
+
+## Contributing
+
+One administration per contribution. See [CONTRIBUTING.md](CONTRIBUTING.md) for the shared
+schema, the item_key vocabulary, the ethics gate, and the pull-request workflow;
+validate your files locally with `python tools/validate_administration.py data/<source>.csv`.

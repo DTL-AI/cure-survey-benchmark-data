@@ -1,0 +1,8 @@
+source: example_source
+section: attitudes
+item: "I feel confident in my ability to do well in science courses"
+item_key: can_do_well
+measure: post_mean
+value: 4.16
+n: 32
+note: ""

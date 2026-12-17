@@ -1,0 +1,4 @@
+survey_item_text,item_key,action,note
+"I feel confident in my ability to do well in science courses",can_do_well,map,verbatim standard CURE attitudes item 18
+"An experiment that shows that something doesn't work is useful",failed_experiment_useful,map,standard attitudes item 20
+"Our course-specific tool block item",,drop,institution-specific block: out of scope for shared schema; keep in your own repo/DOI

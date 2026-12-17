@@ -1,0 +1,230 @@
+{
+ "_comment": "Canonical section/item_key dictionary for community contributions. Extend via pull request (see CONTRIBUTING.md).",
+ "sections": {
+  "attitudes": {
+   "item_keys": [
+    "accumulation_facts",
+    "all_theories_equal",
+    "can_do_well",
+    "creativity_not_role",
+    "experts_disagree_facts",
+    "explaining_helps",
+    "failed_experiment_failure",
+    "follow_personal_experience",
+    "forget_facts_thinking_skills",
+    "instructor_structures",
+    "instructors_tell_us",
+    "know_results_before",
+    "lab_confirm",
+    "non_major_should_not_take",
+    "only_experts_qualified",
+    "personal_satisfaction",
+    "play_with_statistics",
+    "rely_on_results",
+    "science_not_connected",
+    "straight_line_method",
+    "too_much_emphasis",
+    "writing_helpful"
+   ],
+   "measures": [
+    "d",
+    "p",
+    "post_mean",
+    "post_sd",
+    "pre_mean",
+    "pre_sd",
+    "t"
+   ]
+  },
+  "course_elements": {
+   "item_keys": [
+    "analyze_data",
+    "collect_data",
+    "computer_modeling",
+    "critique_peers",
+    "discuss_readings",
+    "instructor_structured_project",
+    "lab_no_one_knows",
+    "lab_notebook",
+    "lab_only_instructor_knows",
+    "listen_lectures",
+    "present_oral",
+    "present_posters",
+    "present_written",
+    "problem_sets",
+    "read_primary_lit",
+    "read_textbook",
+    "responsible_for_part",
+    "scripted_lab_known_outcome",
+    "student_design_project",
+    "student_input_project",
+    "tests_in_class",
+    "work_individually",
+    "work_small_groups",
+    "work_whole_class",
+    "write_proposal"
+   ],
+   "measures": [
+    "post_gain_mean",
+    "post_gain_sd",
+    "post_mean",
+    "post_sd",
+    "pre_experience_mean",
+    "pre_experience_sd"
+   ]
+  },
+  "declared_major_post": {
+   "item_keys": [
+    ""
+   ],
+   "measures": [
+    "count",
+    "percent"
+   ]
+  },
+  "declared_major_pre": {
+   "item_keys": [
+    ""
+   ],
+   "measures": [
+    "count",
+    "percent"
+   ]
+  },
+  "degree_aspirations": {
+   "item_keys": [
+    ""
+   ],
+   "measures": [
+    "post_percent",
+    "pre_percent"
+   ]
+  },
+  "demographics_class_standing_pre": {
+   "item_keys": [
+    ""
+   ],
+   "measures": [
+    "count",
+    "percent"
+   ]
+  },
+  "demographics_ethnicity_pre": {
+   "item_keys": [
+    ""
+   ],
+   "measures": [
+    "count",
+    "percent"
+   ]
+  },
+  "demographics_gender_pre": {
+   "item_keys": [
+    ""
+   ],
+   "measures": [
+    "count",
+    "percent"
+   ]
+  },
+  "learning_gains": {
+   "item_keys": [
+    "analyze_data_info",
+    "assertions_require_evidence",
+    "career_path_clarification",
+    "ethical_conduct",
+    "integrate_theory_practice",
+    "interpret_results",
+    "knowledge_constructed",
+    "lab_techniques",
+    "learning_community",
+    "oral_presentation_skill",
+    "read_understand_primary_lit",
+    "readiness_demanding",
+    "science_writing_skill",
+    "scientists_real_problems",
+    "scientists_think",
+    "self_confidence",
+    "teacher_potential_confidence",
+    "tolerance_obstacles",
+    "understand_research_process",
+    "understanding_science",
+    "work_independently"
+   ],
+   "measures": [
+    "cure_mean",
+    "cure_sd",
+    "post_mean",
+    "post_sd",
+    "sure_mean",
+    "sure_sd"
+   ]
+  },
+  "overall": {
+   "item_keys": [
+    "ask_questions_helpful",
+    "good_way_research_process",
+    "good_way_subject",
+    "positive_interest"
+   ],
+   "measures": [
+    "post_mean",
+    "post_sd"
+   ]
+  },
+  "postgrad_plans_post": {
+   "item_keys": [
+    ""
+   ],
+   "measures": [
+    "count",
+    "percent"
+   ]
+  },
+  "postgrad_plans_pre": {
+   "item_keys": [
+    ""
+   ],
+   "measures": [
+    "count",
+    "percent"
+   ]
+  },
+  "reasons": {
+   "item_keys": [
+    "distribution_req",
+    "employment",
+    "grad_prof_school",
+    "hands_on_research",
+    "interest_subject",
+    "lab_techniques_reason",
+    "major_req",
+    "reputation",
+    "schedule_fit",
+    "science_research_process"
+   ],
+   "measures": [
+    "count_moderate",
+    "count_not_important",
+    "count_very_important",
+    "post_mean",
+    "post_sd"
+   ]
+  },
+  "stem_intent": {
+   "item_keys": [
+    "definitely_no",
+    "definitely_yes",
+    "likely",
+    "not_sure",
+    "unlikely"
+   ],
+   "measures": [
+    "post_count",
+    "post_percent",
+    "pre_count",
+    "pre_percent"
+   ]
+  }
+ }
+}

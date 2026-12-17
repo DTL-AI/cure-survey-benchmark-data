@@ -1,0 +1,11 @@
+source: example_source            # lowercase slug; must equal the CSV filename stem (data/<source>.csv)
+institution_type: ""             # neutral descriptor, e.g. "public", "private", "community college"
+discipline: ""                  # e.g. "civil engineering", "biology", "multi"
+course_level: ""                # e.g. "introductory", "junior/senior", "graduate"
+term: ""                        # e.g. "Fall 2026"
+instrument_version: ""           # e.g. "CURE standard blocks 2026" or your instrument version string
+irb_status: ""                  # e.g. "exempt under 45 CFR 46.104(d), protocol #..." or "approved #..."
+n_pre: 0                       # pre-survey respondents
+n_post: 0                       # post-survey respondents
+license: CC-BY-4.0              # contributions are licensed CC BY 4.0; contributor retains copyright
+contact: ""                     # optional: ORCID iD or personal/site URL (never an institutional identifier of participants)
