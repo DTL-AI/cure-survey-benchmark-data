@@ -34,6 +34,7 @@ h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
 h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 6px}
 .sub{color:var(--mut);margin:0 0 14px}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.scroll{overflow-x:auto}
 th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--code)}
 tr:last-child td{border-bottom:none}
@@ -61,7 +62,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2
 <header><div class="wrap bar">
 <span class="logo">CURE Survey Dataset</span>
 <nav class="navlinks" aria-label="Page sections">
-<a href="#inside">What&rsquo;s inside</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a><a href="#versions">Versions</a>
+<a href="#quickstart">Quick start</a><a href="#inside">What&rsquo;s inside</a><a href="#blockmeans">Block means</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a><a href="#versions">Versions</a>
 </nav>
 <span class="chip acc">CC-BY 4.0</span><span class="chip">v1.0.0</span><a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">DOI 10.5281/zenodo.25313231</a>
 <span style="flex:1"></span><a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">View on GitHub</a>
@@ -71,9 +72,10 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2
 <div class="eyebrow">Open, community-contributed dataset</div>
 <p class="sub" style="margin-top:6px">Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)</p>
 <h1>CURE Survey Dataset</h1>
-<p class="lede">A growing, openly contributed comparison dataset built on the standard CURE survey instrument.
-Every administration shares one schema, so results stay comparable by filter and join &mdash; and the collection
-expands with each contribution.</p>
+<p class="lede">Eight administrations and national snapshots of the standard CURE survey instrument &mdash;
+from the 18,062-student national benchmark down to a single civil-engineering CURE at an HBCU.
+Every administration shares one tidy schema, so results stay comparable by filter and join &mdash;
+and the collection expands with each contribution.</p>
 <p><a class="btn" href="https://github.com/DTL-AI/cure-survey-benchmark-data/issues">Contribute an administration</a>&nbsp;
 <a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">Browse the data</a></p>
 <!-- AUTO:stats -->
@@ -86,40 +88,67 @@ expands with each contribution.</p>
 <!-- /AUTO:stats -->
 
 </section>
+<h2 id="quickstart">Quick start</h2>
+<p class="sub">Every file is one tidy CSV &mdash; one row per published number. Comparing administrations is a filter/join on <code>section</code> + <code>item_key</code>.</p>
+<pre>import pandas as pd
+url = "https://raw.githubusercontent.com/DTL-AI/cure-survey-benchmark-data/main/data/"
+bench = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
+morgan  = pd.read_csv(url + "morgan_fall2026_ce.csv")
+
+# course-elements post-course gains: HBCU civil-engineering CURE vs national benchmark
+cmp = (bench[bench.section == "course_elements"].set_index("item_key")["value"].rename("national").to_frame()
+       .join(morgan[morgan.section == "course_elements"].set_index("item_key")["value"].rename("this CURE")))
+cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</pre>
 <h2 id="inside">What&rsquo;s inside</h2>
-<p class="sub">Multiple administrations and national snapshots of the same instrument, stored in one long schema.</p>
+<p class="sub">Eight administrations and national snapshots of the same instrument, each with a provenance YAML and download links.</p>
 <!-- AUTO:sourcecards -->
 <div class="grid2">
 <div class="card"><span class="tag">SOURCE: BENCHMARK</span><h3>National benchmark 2015–2018</h3>
 <p class="sub">All disciplines nationally · Grinnell College SURE surveys (Lopatto & Jaworski 2018) · N = 18,062 matched pre/post &middot;
-380 rows across 13 sections.</p></div>
+380 rows across 13 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/benchmark_2015_2018_all_students.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/benchmark_2015_2018_all_students.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/benchmark_2015_2018_all_students.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: YAN_2026_TSU</span><h3>Civil engineering comparator 2026</h3>
 <p class="sub">Civil & architectural engineering, Tennessee State University · Yan et al. 2026 (ASCE JCED 152(4)) · N = 159 pre / 81 post, unmatched independent-samples tests &middot;
-294 rows across 7 sections.</p></div>
+294 rows across 7 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/yan_2026_tsu_civil_engineering.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/yan_2026_tsu_civil_engineering.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/yan_2026_tsu_civil_engineering.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: LOYOLA_MD_BL322_FALL2014</span><h3>Institutional CURE report, Loyola MD BL322 Fall 2014</h3>
 <p class="sub">Biology CURE, Loyola University Maryland · Lopatto & Jaworski Fall 2014 CURE report (QubeShub 16350) · N = 22 pre / 21 post, unmatched &middot;
-149 rows across 5 sections.</p></div>
+149 rows across 5 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/loyola_md_bl322_fall2014.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/loyola_md_bl322_fall2014.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/loyola_md_bl322_fall2014.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: CURE_NATIONAL_2014_15</span><h3>National CURE snapshot, Jun 2014–Jan 2015</h3>
 <p class="sub">All disciplines nationally · ‘All Students’ column of the Fall 2014 CURE report · N = 5,057 pre / 4,962 post (per-item N varies), unmatched &middot;
-119 rows across 4 sections.</p></div>
+119 rows across 4 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/cure_national_2014_15.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/cure_national_2014_15.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/cure_national_2014_15.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: MCC_PROTEIN_CURE</span><h3>Multi-institution biology CURE pool (MCC)</h3>
 <p class="sub">Biology CURE across 19 institutions · Eddy et al. 2023 (PLOS ONE 18(3):e0282170) / LDbase 10.33009/ldbase.1667941609.e3ab · N = 675 treatment (CURE) rows; attitudes & overall blocks excluded (7-point scales in the source instrument) &middot;
-98 rows across 3 sections.</p></div>
+98 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/mcc_protein_cure.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/mcc_protein_cure.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/mcc_protein_cure.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: ALLEGHENY_FSBIO201</span><h3>Institutional CURE report, Allegheny College FSBio 201</h3>
 <p class="sub">Biology CURE, Allegheny College · Thu et al. 2021 (ICB 61(3):944-956), Supplement 2 · N = 210, post-course means, Spring 2014–Spring 2017 &middot;
-68 rows across 3 sections.</p></div>
+68 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/allegheny_fsbio201.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/allegheny_fsbio201.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/allegheny_fsbio201.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: ALLEGHENY_NATIONAL_2014_2017</span><h3>National CURE snapshot, Spring 2014–Spring 2017</h3>
 <p class="sub">All disciplines nationally (‘All Students’ column incl. the Allegheny cohort) · Thu et al. 2021, Supplement 2 · N = 41,659, post-course means &middot;
-68 rows across 3 sections.</p></div>
+68 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/allegheny_national_2014_2017.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/allegheny_national_2014_2017.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/allegheny_national_2014_2017.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: MORGAN_FALL2026_CE</span><h3>Morgan State civil engineering CURE, Fall 2026</h3>
 <p class="sub">Civil engineering CURE (HBCU) · N = 38 pre / 32 post, unmatched cohorts (15 linkable pairs) · course elements post-only &middot;
-94 rows across 4 sections.</p></div>
+94 rows across 4 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/morgan_fall2026_ce.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/morgan_fall2026_ce.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/morgan_fall2026_ce.csv">view on GitHub</a></p></div>
 </div>
 <!-- /AUTO:sourcecards -->
 <p class="sub" style="margin-top:18px">Source comparison at a glance:</p>
 <!-- AUTO:sourcetable -->
 <table><tr><th>source</th><th>administration</th><th>type / discipline</th><th>term</th><th>N</th><th>rows</th><th>sections</th></tr><tr><td><code>benchmark</code></td><td>National benchmark 2015–2018</td><td>multi-institution (14 US institutions, public and private) &middot; multi</td><td>Jan 2015 - May 2018 administration window</td><td>24250&nbsp;/&nbsp;17168</td><td>380</td><td>13</td></tr><tr><td><code>yan_2026_tsu</code></td><td>Civil engineering comparator 2026</td><td>public HBCU &middot; civil and architectural engineering</td><td>Fall 2023 and Spring 2024 (five courses)</td><td>159&nbsp;/&nbsp;81</td><td>294</td><td>7</td></tr><tr><td><code>loyola_md_bl322_fall2014</code></td><td>Institutional CURE report, Loyola MD BL322 Fall 2014</td><td>private university (Loyola University Maryland) &middot; biology (course-based undergraduate research experience)</td><td>Fall 2014 report (data collection window June 1, 2014 - January 6, 2015)</td><td>22&nbsp;/&nbsp;21</td><td>149</td><td>5</td></tr><tr><td><code>cure_national_2014_15</code></td><td>National CURE snapshot, Jun 2014–Jan 2015</td><td>national aggregate (all disciplines) &middot; all disciplines</td><td>data collection window June 1, 2014 - January 6, 2015</td><td>5057&nbsp;/&nbsp;4962</td><td>119</td><td>4</td></tr><tr><td><code>mcc_protein_cure</code></td><td>Multi-institution biology CURE pool (MCC)</td><td>multi-institution pool (19 institutions, Malate dehydrogenase CUREs Community) &middot; biology (protein-centric CURE)</td><td>not stated in public file; deposited 2022-11 (Eddy et al. 2023, PLOS ONE 18(3):e0282170)</td><td>675&nbsp;/&nbsp;675</td><td>98</td><td>3</td></tr><tr><td><code>allegheny_fsbio201</code></td><td>Institutional CURE report, Allegheny College FSBio 201</td><td>private liberal arts college (Allegheny College) &middot; biology (FSBio 201 course-based undergraduate research experience)</td><td>Spring 2014 - Spring 2017</td><td>210&nbsp;/&nbsp;210</td><td>68</td><td>3</td></tr><tr><td><code>allegheny_national_2014_2017</code></td><td>National CURE snapshot, Spring 2014–Spring 2017</td><td>national aggregate (All Students column, includes Allegheny cohort) &middot; biology (FSBio 201 course-based undergraduate research experience)</td><td>Spring 2014 - Spring 2017</td><td>41659&nbsp;/&nbsp;41659</td><td>68</td><td>3</td></tr><tr><td><code>morgan_fall2026_ce</code></td><td>Morgan State civil engineering CURE, Fall 2026</td><td>HBCU, R2 doctoral (Morgan State University) &middot; civil engineering CURE</td><td>Fall 2026</td><td>38&nbsp;/&nbsp;32</td><td>94</td><td>4</td></tr></table>
 <!-- /AUTO:sourcetable -->
+
+<h2 id="blockmeans">Block means at a glance</h2>
+<p class="sub">Computed live from the published CSVs &mdash; the one-screen numeric comparison across all sources. Blank means that source did not collect that block.</p>
+<!-- AUTO:blockmeans -->
+<table><tr><th>source</th><th>attitudes pre</th><th>attitudes post</th><th>elements pre-exp</th><th>elements post-gain</th><th>learning gains</th><th>overall post</th></tr>
+<tr><td><code>benchmark</code></td><td>3.01</td><td>3.11</td><td>3.37</td><td>3.59</td><td>3.57</td><td>4.15</td></tr>
+<tr><td><code>yan_2026_tsu</code></td><td>3.33</td><td>3.40</td><td>&mdash;</td><td>&mdash;</td><td>3.54</td><td>3.97</td></tr>
+<tr><td><code>loyola_md_bl322_fall2014</code></td><td>2.98</td><td>2.84</td><td>3.53</td><td>3.80</td><td>3.90</td><td>4.46</td></tr>
+<tr><td><code>cure_national_2014_15</code></td><td>3.00</td><td>3.08</td><td>3.33</td><td>3.50</td><td>3.39</td><td>3.90</td></tr>
+<tr><td><code>mcc_protein_cure</code></td><td>&mdash;</td><td>&mdash;</td><td>3.48</td><td>3.63</td><td>3.62</td><td>&mdash;</td></tr>
+<tr><td><code>allegheny_fsbio201</code></td><td>&mdash;</td><td>2.99</td><td>&mdash;</td><td>3.56</td><td>3.71</td><td>&mdash;</td></tr>
+<tr><td><code>allegheny_national_2014_2017</code></td><td>&mdash;</td><td>3.10</td><td>&mdash;</td><td>3.53</td><td>3.47</td><td>&mdash;</td></tr>
+<tr><td><code>morgan_fall2026_ce</code></td><td>2.94</td><td>3.31</td><td>&mdash;</td><td>3.55</td><td>3.86</td><td>4.03</td></tr>
+</table>
+<p class="sub" style="margin-top:10px">Mean of per-item means of the published aggregate values (all 1&ndash;5 scales). &ldquo;pre&rdquo;/&ldquo;pre-exp&rdquo; columns are experience/attitude ratings, &ldquo;post-gain&rdquo; and &ldquo;learning gains&rdquo; are gain ratings; learning gains = <code>cure_mean</code> for the benchmark (CURE-cohort mean) and <code>post_mean</code> for single-cohort sources. Blank = block not collected (see source table above).</p>
+<!-- /AUTO:blockmeans -->
 
 <h2 id="schema">Schema</h2>
 <p class="sub">One row per measurement. Comparison is a filter/join: match on <code>section</code> + <code>item_key</code>, pivot on <code>measure</code>, split on <code>source</code>.</p>
@@ -135,7 +164,7 @@ expands with each contribution.</p>
 <h2 id="inventory">Section inventory</h2>
 <p class="sub">Shared sections align 1:1 across sources; source-only sections appear once.</p>
 <!-- AUTO:inventory -->
-<table><tr><th>section</th><th>benchmark items</th><th>yan_2026_tsu items</th><th>loyola_md_bl322_fall2014 items</th><th>cure_national_2014_15 items</th><th>mcc_protein_cure items</th><th>allegheny_fsbio201 items</th><th>allegheny_national_2014_2017 items</th><th>morgan_fall2026_ce items</th><th>measures (benchmark &rarr; yan_2026_tsu &rarr; loyola_md_bl322_fall2014 &rarr; cure_national_2014_15 &rarr; mcc_protein_cure &rarr; allegheny_fsbio201 &rarr; allegheny_national_2014_2017 &rarr; morgan_fall2026_ce)</th></tr>
+<div class="scroll"><table><tr><th>section</th><th>benchmark items</th><th>yan_2026_tsu items</th><th>loyola_md_bl322_fall2014 items</th><th>cure_national_2014_15 items</th><th>mcc_protein_cure items</th><th>allegheny_fsbio201 items</th><th>allegheny_national_2014_2017 items</th><th>morgan_fall2026_ce items</th><th>measures (benchmark &rarr; yan_2026_tsu &rarr; loyola_md_bl322_fall2014 &rarr; cure_national_2014_15 &rarr; mcc_protein_cure &rarr; allegheny_fsbio201 &rarr; allegheny_national_2014_2017 &rarr; morgan_fall2026_ce)</th></tr>
 <tr><td><code>attitudes</code></td><td>22</td><td>22</td><td>22</td><td>22</td><td>&mdash;</td><td>22</td><td>22</td><td>22</td><td class='mono'>post_mean, pre_mean &rarr; d, p, post_mean, post_sd, pre_mean, pre_sd, t &rarr; post_mean, pre_mean &rarr; post_mean, pre_mean &rarr; post_mean &rarr; post_mean &rarr; post_mean, pre_mean</td></tr>
 <tr><td><code>course_elements</code></td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td class='mono'>post_gain_mean, post_gain_sd, pre_experience_mean, pre_experience_sd &rarr; post_mean, post_sd &rarr; post_gain_mean, pre_experience_mean &rarr; post_gain_mean, pre_experience_mean &rarr; post_gain_mean, pre_experience_mean &rarr; post_gain_mean &rarr; post_gain_mean &rarr; post_gain_mean</td></tr>
 <tr><td><code>declared_major_post</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
@@ -150,9 +179,9 @@ expands with each contribution.</p>
 <tr><td><code>postgrad_plans_pre</code></td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count, percent</td></tr>
 <tr><td><code>reasons</code></td><td>10</td><td>10</td><td>10</td><td>&mdash;</td><td>9</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>count_moderate, count_not_important, count_very_important &rarr; post_mean, post_sd &rarr; count_moderate, count_not_important, count_very_important &rarr; count_moderate, count_not_important, count_very_important</td></tr>
 <tr><td><code>stem_intent</code></td><td>5</td><td>5</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class='mono'>post_count, post_percent, pre_count, pre_percent &rarr; post_percent, pre_percent</td></tr>
-</table>
+</table></div>
 <p class="sub" style="margin-top:14px">Source-only sections:</p>
-<table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>
+<div class="scroll"><table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>
 <tr><td><code>declared_major_post</code></td><td>benchmark</td><td>1</td><td>6</td></tr>
 <tr><td><code>declared_major_pre</code></td><td>benchmark</td><td>1</td><td>6</td></tr>
 <tr><td><code>demographics_class_standing_pre</code></td><td>benchmark</td><td>1</td><td>14</td></tr>
@@ -161,7 +190,7 @@ expands with each contribution.</p>
 <tr><td><code>postgrad_plans_post</code></td><td>benchmark</td><td>1</td><td>16</td></tr>
 <tr><td><code>postgrad_plans_pre</code></td><td>benchmark</td><td>1</td><td>24</td></tr>
 <tr><td><code>degree_aspirations</code></td><td>yan_2026_tsu</td><td>1</td><td>10</td></tr>
-</table>
+</table></div>
 <!-- /AUTO:inventory -->
 <h2 id="viz">Visualizations</h2>
 <p class="sub">Computed directly from the published CSVs on every build: hover any bar or label for the full item wording. Cross-source bars share a scale only where the construct does (attitudes, overall); cohort and percent views are labeled as such.</p>
@@ -207,7 +236,8 @@ expands with each contribution.</p>
 </ul>
 <h2 id="versions">Versions</h2>
 <table><tr><th>version</th><th>date</th><th>contents</th><th>DOI</th></tr>
-<tr><td><code>v1.0.0</code></td><td>2026-12-16</td><td>initial release: benchmark + yan_2026_tsu, shared schema, README dictionary, CC-BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25313232">10.5281/zenodo.25313232</a> (concept: 10.5281/zenodo.25313231)</td></tr></table>
+<tr><td><code>v1.0.0</code></td><td>2026-12-16</td><td>initial release: benchmark + yan_2026_tsu, shared schema, README dictionary, CC-BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25313232">10.5281/zenodo.25313232</a> (concept: 10.5281/zenodo.25313231)</td></tr>
+<tr><td><code>main</code> (unreleased)</td><td>2026-12-17</td><td>+6 administrations (Loyola BL322, national 2014&ndash;15, MCC protein CURE, Allegheny &times;2, Morgan State civil engineering CURE Fall 2026); all files unified under <code>data/</code></td><td>next release will mint a new version DOI</td></tr></table>
 </div>
 <footer><div class="wrap">
 <!-- AUTO:updated -->
