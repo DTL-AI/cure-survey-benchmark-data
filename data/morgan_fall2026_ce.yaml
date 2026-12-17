@@ -1,7 +1,7 @@
 # Administration metadata for morgan_fall2026_ce.csv
 source: morgan_fall2026_ce                   # registered in dictionary/sources.json
 institution_type: "HBCU, R2 doctoral (Morgan State University)"
-discipline: "civil engineering (CEGR 106 CURE)"
+discipline: "civil engineering CURE"
 course_level: "freshman introductory course"
 term: "Fall 2026"
 instrument_version: "standard Lopatto CURE survey blocks (attitudes 22; course elements 25, post-only; learning gains 21; overall 4) plus custom civil-engineering tool blocks not included here"
@@ -10,7 +10,7 @@ n_pre: 38
 n_post: 32
 license: "CC-BY-4.0"
 contact: "yuhan.jiang@morgan.edu"
-provenance: "Morgan State University CEGR 106 Fall 2026 administration, collected by the course instructor (Y. Jiang); aggregates computed from individual-level de-identified responses"
+provenance: "Morgan State University Fall 2026 administration, collected by the course instructor (Y. Jiang); aggregates computed from individual-level de-identified responses"
 scale_note: >-
   Word-label exports mapped ordinally: attitudes and overall 1-5 (strongly
   disagree to strongly agree); course elements None=1, Little=2, Some=3,
