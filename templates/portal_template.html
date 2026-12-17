@@ -34,6 +34,7 @@ h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
 h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 6px}
 .sub{color:var(--mut);margin:0 0 14px}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.scroll{overflow-x:auto}
 th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--code)}
 tr:last-child td{border-bottom:none}
@@ -61,7 +62,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2
 <header><div class="wrap bar">
 <span class="logo">CURE Survey Dataset</span>
 <nav class="navlinks" aria-label="Page sections">
-<a href="#inside">What&rsquo;s inside</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a><a href="#versions">Versions</a>
+<a href="#quickstart">Quick start</a><a href="#inside">What&rsquo;s inside</a><a href="#blockmeans">Block means</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a><a href="#versions">Versions</a>
 </nav>
 <span class="chip acc">CC-BY 4.0</span><span class="chip">v1.0.0</span><a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">DOI 10.5281/zenodo.25313231</a>
 <span style="flex:1"></span><a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">View on GitHub</a>
@@ -71,9 +72,10 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2
 <div class="eyebrow">Open, community-contributed dataset</div>
 <p class="sub" style="margin-top:6px">Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)</p>
 <h1>CURE Survey Dataset</h1>
-<p class="lede">A growing, openly contributed comparison dataset built on the standard CURE survey instrument.
-Every administration shares one schema, so results stay comparable by filter and join &mdash; and the collection
-expands with each contribution.</p>
+<p class="lede">Eight administrations and national snapshots of the standard CURE survey instrument &mdash;
+from the 18,062-student national benchmark down to a single civil-engineering CURE at an HBCU.
+Every administration shares one tidy schema, so results stay comparable by filter and join &mdash;
+and the collection expands with each contribution.</p>
 <p><a class="btn" href="https://github.com/DTL-AI/cure-survey-benchmark-data/issues">Contribute an administration</a>&nbsp;
 <a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">Browse the data</a></p>
 <!-- AUTO:stats -->
@@ -86,8 +88,19 @@ expands with each contribution.</p>
 <!-- /AUTO:stats -->
 
 </section>
+<h2 id="quickstart">Quick start</h2>
+<p class="sub">Every file is one tidy CSV &mdash; one row per published number. Comparing administrations is a filter/join on <code>section</code> + <code>item_key</code>.</p>
+<pre>import pandas as pd
+url = "https://raw.githubusercontent.com/DTL-AI/cure-survey-benchmark-data/main/data/"
+bench = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
+morgan  = pd.read_csv(url + "morgan_fall2026_ce.csv")
+
+# course-elements post-course gains: HBCU civil-engineering CURE vs national benchmark
+cmp = (bench[bench.section == "course_elements"].set_index("item_key")["value"].rename("national").to_frame()
+       .join(morgan[morgan.section == "course_elements"].set_index("item_key")["value"].rename("this CURE")))
+cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</pre>
 <h2 id="inside">What&rsquo;s inside</h2>
-<p class="sub">Multiple administrations and national snapshots of the same instrument, stored in one long schema.</p>
+<p class="sub">Eight administrations and national snapshots of the same instrument, each with a provenance YAML and download links.</p>
 <!-- AUTO:sourcecards -->
 <div class="grid2">
 <div class="card"><span class="tag">SOURCE: BENCHMARK</span><h3>National benchmark 2015&ndash;2018</h3>
@@ -101,6 +114,12 @@ N = 159 pre / 81 post, unmatched independent-samples tests &middot; 294 rows acr
 <p class="sub" style="margin-top:18px">Source comparison at a glance:</p>
 <!-- AUTO:sourcetable -->
 <!-- /AUTO:sourcetable -->
+
+<h2 id="blockmeans">Block means at a glance</h2>
+<p class="sub">Computed live from the published CSVs &mdash; the one-screen numeric comparison across all sources. Blank means that source did not collect that block.</p>
+<!-- AUTO:blockmeans -->
+<p class="sub">(built by tools/build_portal.py)</p>
+<!-- /AUTO:blockmeans -->
 
 <h2 id="schema">Schema</h2>
 <p class="sub">One row per measurement. Comparison is a filter/join: match on <code>section</code> + <code>item_key</code>, pivot on <code>measure</code>, split on <code>source</code>.</p>
@@ -164,7 +183,8 @@ N = 159 pre / 81 post, unmatched independent-samples tests &middot; 294 rows acr
 </ul>
 <h2 id="versions">Versions</h2>
 <table><tr><th>version</th><th>date</th><th>contents</th><th>DOI</th></tr>
-<tr><td><code>v1.0.0</code></td><td>2026-12-16</td><td>initial release: benchmark + yan_2026_tsu, shared schema, README dictionary, CC-BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25313232">10.5281/zenodo.25313232</a> (concept: 10.5281/zenodo.25313231)</td></tr></table>
+<tr><td><code>v1.0.0</code></td><td>2026-12-16</td><td>initial release: benchmark + yan_2026_tsu, shared schema, README dictionary, CC-BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25313232">10.5281/zenodo.25313232</a> (concept: 10.5281/zenodo.25313231)</td></tr>
+<tr><td><code>main</code> (unreleased)</td><td>2026-12-17</td><td>+6 administrations (Loyola BL322, national 2014&ndash;15, MCC protein CURE, Allegheny &times;2, Morgan State civil engineering CURE Fall 2026); all files unified under <code>data/</code></td><td>next release will mint a new version DOI</td></tr></table>
 </div>
 <footer><div class="wrap">
 <!-- AUTO:updated -->

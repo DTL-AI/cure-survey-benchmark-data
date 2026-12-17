@@ -48,11 +48,14 @@ def load_all():
                       (os.listdir(os.path.join(ROOT, "data"))
                        if os.path.isdir(os.path.join(ROOT, "data")) else []) if f.endswith(".csv")])
     rows = []
+    src_files = {}
     for p in paths:
         with open(p, encoding="utf-8-sig", newline="") as fh:
             for r in csv.DictReader(fh):
                 rows.append({k: (r.get(k) or "").strip() for k in COLS})
-    return rows
+                src_files.setdefault((r.get("source") or "").strip(),
+                                     os.path.relpath(p, ROOT))
+    return rows, src_files
 
 
 def hbar_svg(rows, series, maxv=5, width=800, label_w=320, top=26, bar_h=5, gap=3):
@@ -158,7 +161,9 @@ def source_table(by_src, reg, yamls):
     return "".join(rows)
 
 
-def fill(template, by_src, src_order, reg, yamls):
+def fill(template, by_src, src_order, reg, yamls, src_files):
+    RAW = "https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/"
+    BLOB = "https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/"
     # --- stats ---
     present = collections.defaultdict(set)
     for s in src_order:
@@ -188,13 +193,54 @@ def fill(template, by_src, src_order, reg, yamls):
         # stored HTML entities (they would otherwise render literally)
         label = html.unescape(e["label"])
         desc = html.unescape(e["description"])
+        rel = src_files.get(s, "")
+        links = ""
+        if rel:
+            links = (f'<p style="margin:10px 0 0;font-size:13px">Download: '
+                     f'<a href="{RAW}{rel}">CSV</a> &middot; '
+                     f'<a href="{BLOB}{rel[:-4]}.yaml">provenance YAML</a> &middot; '
+                     f'<a href="{BLOB}{rel}">view on GitHub</a></p>')
         cards.append(f'<div class="card"><span class="tag">SOURCE: {s.upper()}</span>'
                      f'<h3>{label}</h3>\n<p class="sub">{desc} &middot;\n'
-                     f'{len(rs)} rows across {secs} sections.</p></div>')
+                     f'{len(rs)} rows across {secs} sections.</p>{links}</div>')
     cards.append("</div>")
     template = swap(template, "sourcecards", "\n".join(cards))
+    # --- block means at a glance ---
+    def blkmean(s, section, measures):
+        for m in measures:
+            cells = {}
+            for r in by_src[s]:
+                if r["section"] == section and r["measure"] == m and r["value"]:
+                    try:
+                        cells[r["item_key"] or r["item"]] = float(r["value"])
+                    except ValueError:
+                        pass
+            if cells:
+                return f"{sum(cells.values()) / len(cells):.2f}"
+        return "&mdash;"
+    bcols = [("attitudes", "attitudes pre", ["pre_mean"]),
+             ("attitudes", "attitudes post", ["post_mean"]),
+             ("course_elements", "elements pre-exp", ["pre_experience_mean"]),
+             ("course_elements", "elements post-gain", ["post_gain_mean"]),
+             ("learning_gains", "learning gains", ["cure_mean", "post_mean"]),
+             ("overall", "overall post", ["post_mean"])]
+    bm = ['<table><tr><th>source</th>' + "".join(f"<th>{lab}</th>" for _, lab, _ in bcols) + "</tr>"]
+    for e in reg:
+        s = e["source"]
+        if s not in by_src:
+            continue
+        bm.append(f'<tr><td><code>{s}</code></td>'
+                  + "".join(f"<td>{blkmean(s, sec, ms)}</td>" for sec, _, ms in bcols) + "</tr>")
+    bm.append("</table>")
+    bm.append('<p class="sub" style="margin-top:10px">Mean of per-item means of the published '
+              'aggregate values (all 1&ndash;5 scales). &ldquo;pre&rdquo;/&ldquo;pre-exp&rdquo; columns are '
+              'experience/attitude ratings, &ldquo;post-gain&rdquo; and &ldquo;learning gains&rdquo; are '
+              'gain ratings; learning gains = <code>cure_mean</code> for the benchmark '
+              '(CURE-cohort mean) and <code>post_mean</code> for single-cohort sources. '
+              'Blank = block not collected (see source table above).</p>')
+    template = swap(template, "blockmeans", "\n".join(bm))
     # --- inventory ---
-    inv = ['<table><tr><th>section</th>' + "".join(f"<th>{s} items</th>" for s in src_order)
+    inv = ['<div class="scroll"><table><tr><th>section</th>' + "".join(f"<th>{s} items</th>" for s in src_order)
            + f"<th>measures ({' &rarr; '.join(src_order)})</th></tr>"]
     for sec in sorted({r["section"] for r in sum(by_src.values(), [])}):
         cells = []
@@ -206,16 +252,16 @@ def fill(template, by_src, src_order, reg, yamls):
             msets.append(", ".join(ms) if ms else "")
         inv.append(f"<tr><td><code>{sec}</code></td>" + "".join(cells)
                    + f"<td class='mono'>{' &rarr; '.join(m for m in msets if m)}</td></tr>")
-    inv.append("</table>")
+    inv.append("</table></div>")
     inv.append('<p class="sub" style="margin-top:14px">Source-only sections:</p>')
-    inv.append('<table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>')
+    inv.append('<div class="scroll"><table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>')
     for s in src_order:
         shared_secs = {k[0] for k, ss in present.items() if len(ss) >= 2}
         for sec in sorted({r["section"] for r in by_src[s]} - shared_secs):
             rs = [r for r in by_src[s] if r["section"] == sec]
             inv.append(f"<tr><td><code>{sec}</code></td><td>{s}</td>"
                        f"<td>{len({r['item_key'] for r in rs})}</td><td>{len(rs)}</td></tr>")
-    inv.append("</table>")
+    inv.append("</table></div>")
     template = swap(template, "inventory", "\n".join(inv))
     # --- source comparison table ---
     template = swap(template, "sourcetable", source_table(by_src, reg, yamls))
@@ -244,7 +290,7 @@ def swap(template, name, body):
 def main():
     reg = load_registry()
     yamls = load_yamls()
-    rows = load_all()
+    rows, src_files = load_all()
     by_src = collections.defaultdict(list)
     for r in rows:
         by_src[r["source"]].append(r)
@@ -252,7 +298,7 @@ def main():
                 [s for s in sorted(by_src) if s not in [e["source"] for e in reg]]
     with open(os.path.join(ROOT, "templates", "portal_template.html"), encoding="utf-8") as fh:
         template = fh.read()
-    out = fill(template, by_src, src_order, reg, yamls)
+    out = fill(template, by_src, src_order, reg, yamls, src_files)
     dst = os.path.join(ROOT, "docs", "index.html")
     with open(dst, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(out)
