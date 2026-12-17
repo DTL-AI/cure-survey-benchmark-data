@@ -1,0 +1,9 @@
+source,section,item,item_key,measure,value,n,note
+example_source,attitudes,I feel confident in my ability to do well in science courses,accumulation_facts,pre_mean,3.10,38,example row: replace with your aggregates
+example_source,attitudes,I feel confident in my ability to do well in science courses,accumulation_facts,post_mean,4.20,32,
+example_source,reasons,Very important: explore science as a career,distribution_req,count_very_important,21,32,"counts, not means"
+example_source,course_elements,Team-based research project,analyze_data,pre_experience_mean,1.00,38,pre-experience on 1-5
+example_source,course_elements,Team-based research project,analyze_data,post_gain_mean,1.46,32,gain on 1-5
+example_source,learning_gains,Learned to design an experiment,analyze_data_info,cure_mean,4.10,32,
+example_source,overall,"Overall, the course was valuable",ask_questions_helpful,post_mean,4.03,32,
+example_source,stem_intent,Definite intention to major in STEM,definitely_no,post_count,19,32,"counts or percents, name the measure"

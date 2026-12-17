@@ -12,7 +12,7 @@ Three files under `data/`, plus one mapping file:
 
 1. `data/<source>.csv` — the administration in the shared long schema:
    `source, section, item, item_key, measure, value, n, note`
-   (`templates/submission_row_template.csv` shows one valid row.)
+   (`templates/administration_template.csv` carries one example row per section with valid item_keys.)
 2. `data/<source>.yaml` — administration metadata
    (`templates/administration_metadata.yaml`; keys are validated).
 3. `mapping/<source>_mapping.csv` — your survey wording mapped to canonical
