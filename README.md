@@ -88,4 +88,4 @@ dictionary above so administrations remain comparable by filter/join.
 ## Reuse
 
 Derived aggregate numbers carry no copyright of their own; this pack is released under
-CC-BY 4.0 (see LICENSE); attribution to the sources above is requested. Recommended citation: DTL-AI (2026), CURE Survey Dataset, https://doi.org/10.5281/zenodo.25313232. The Grinnell survey instruments remain CC BY-NC-SA 4.0. The ASCE paper is not redistributed.
+CC-BY 4.0 (see LICENSE); attribution to the sources above is requested. Recommended citation: Jiang, Y. (2026), CURE Survey Dataset, https://doi.org/10.5281/zenodo.25313232. The Grinnell survey instruments remain CC BY-NC-SA 4.0. The ASCE paper is not redistributed.
