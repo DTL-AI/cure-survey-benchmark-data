@@ -1,14 +1,14 @@
 [
  {
   "source": "benchmark",
-  "label": "National benchmark 2015&ndash;2018",
-  "description": "All disciplines nationally &middot; Grinnell College SURE surveys (Lopatto &amp; Jaworski 2018) &middot; N = 18,062 matched pre/post",
+  "label": "National benchmark 2015–2018",
+  "description": "All disciplines nationally · Grinnell College SURE surveys (Lopatto & Jaworski 2018) · N = 18,062 matched pre/post",
   "n_respondents": 18062
  },
  {
   "source": "yan_2026_tsu",
   "label": "Civil engineering comparator 2026",
-  "description": "Civil &amp; architectural engineering, Tennessee State University &middot; Yan et al. 2026 (ASCE JCED 152(4)) &middot; N = 159 pre / 81 post, unmatched independent-samples tests",
+  "description": "Civil & architectural engineering, Tennessee State University · Yan et al. 2026 (ASCE JCED 152(4)) · N = 159 pre / 81 post, unmatched independent-samples tests",
   "n_respondents": 240
  }
 ]
