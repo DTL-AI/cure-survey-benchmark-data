@@ -3,8 +3,10 @@ Portal: https://dtl-ai.github.io/cure-survey-benchmark-data/ &middot; Data: http
 DOI: https://doi.org/10.5281/zenodo.25313231 (concept DOI; always resolves to the latest version). This version v1.0.0: https://doi.org/10.5281/zenodo.25313232. Author: <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University), website https://www.yuhanjiang.com/
 
 Assembled 2026-12-16. Machine-readable comparison dataset for Course-Based Undergraduate Research
-Experience (CURE) survey analysis: the national CURE benchmark (Lopatto & Jaworski, Grinnell College)
-and the closest civil-engineering comparator (Yan et al. 2026, Tennessee State University).
+Experience (CURE) survey analysis: the national CURE benchmark (Lopatto & Jaworski, Grinnell College),
+the closest civil-engineering comparator (Yan et al. 2026, Tennessee State University), and an institutional
+Fall 2014 CURE report (Loyola University Maryland) together with the national 'All Students' column of that
+same report (a pre-2015 national snapshot).
 
 "CURE" here = **Course-Based Undergraduate Research Experience** — not the ML benchmarks that share the
 acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
@@ -30,6 +32,12 @@ acronym (CURE-Bench therapeutics, CURE VLM reasoning, CURE coder-RL).
    CC BY-NC-SA 4.0 (© 2005–18 Grinnell College) at https://sure.sites.grinnell.edu/cure-survey/ and are
    not bundled here; fetch from the source if needed.
 
+3. `loyola_md_bl322_fall2014.csv` (149 rows) - institutional table, Loyola University Maryland BL 322.
+   Source: Lopatto, D., & Jaworski, L. Fall 2014 CURE report (QubeShub collection 16350), 'Your Students'
+   columns. N = 22 pre / 21 post, unmatched; biology CURE, lower-division course.
+4. `cure_national_2014_15.csv` (119 rows) - national snapshot of the same report ('All Students' columns),
+   collection window Jun 1 2014 - Jan 6 2015; N up to 5,057 per item, unmatched. Provides a pre-2015
+   national comparator against the 2015-2018 benchmark.
 ## Column dictionary (shared schema)
 
 Both CSVs share one long/tidy schema — `source, section, item, item_key, measure, value, n, note` —

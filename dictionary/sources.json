@@ -10,5 +10,17 @@
   "label": "Civil engineering comparator 2026",
   "description": "Civil & architectural engineering, Tennessee State University · Yan et al. 2026 (ASCE JCED 152(4)) · N = 159 pre / 81 post, unmatched independent-samples tests",
   "n_respondents": 240
+ },
+ {
+  "source": "loyola_md_bl322_fall2014",
+  "label": "Institutional CURE report, Loyola MD BL322 Fall 2014",
+  "description": "Biology CURE, Loyola University Maryland &middot; Lopatto &amp; Jaworski Fall 2014 CURE report (QubeShub 16350) &middot; N = 22 pre / 21 post, unmatched",
+  "n_respondents": 22
+ },
+ {
+  "source": "cure_national_2014_15",
+  "label": "National CURE snapshot, Jun 2014&ndash;Jan 2015",
+  "description": "All disciplines nationally &middot; &lsquo;All Students&rsquo; column of the Fall 2014 CURE report &middot; N up to 5,057 per item, unmatched",
+  "n_respondents": 5057
  }
 ]
