@@ -114,6 +114,15 @@ Survey instruments (pre-course, post-course, annotated, instructor form) are pub
 under CC BY-NC-SA 4.0 (© 2005–18 Grinnell College) at
 <https://sure.sites.grinnell.edu/cure-survey/> and are not bundled here.
 
+The instruments belong to a family developed by Lopatto and colleagues at Grinnell
+College: the **Research on Learning and Education (ROLE) Survey** (general science
+courses), the **Survey of Undergraduate Research Experiences (SURE)** (undergraduate
+research students), the **Classroom Undergraduate Research Experience (CURE) survey**
+(CURE courses), and the **Research on the Integrated Science Curriculum (RISC)**
+longitudinal survey. This dataset is built on the CURE survey; `sure_*` measures and
+"CURE-vs-SURE" labels in the benchmark files name the SURE cohort as published in the
+source — they are distinct instruments, not naming drift, and are kept verbatim.
+
 ## Column dictionary (shared schema)
 
 One row per measurement, so measure names are data instead of positional codes.
@@ -133,7 +142,8 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
 - `measure`: the real name of the number in `value`. Common ones:
   `pre_mean`/`post_mean` (attitudes); `pre_experience_mean`/`post_gain_mean` (course
   elements — pre is experience, post is gain); `cure_mean`/`sure_mean` (benchmark
-  learning gains — CURE-vs-SURE cohorts, **not** two time points);
+  learning gains — CURE cohort vs the Survey of Undergraduate Research Experiences
+  (SURE) comparison cohort, **not** two time points);
   `post_mean`/`post_sd` (overall, Yan tables); `pre_percent`/`post_percent`,
   `pre_count`/`post_count` (stem intent); `count_*` (reasons, 1–3 scale);
   `t`/`p`/`d` (Yan unmatched-cohort tests). Each file's YAML lists its full measure set.
