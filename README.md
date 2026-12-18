@@ -151,9 +151,8 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
   attitudes 22/22, course elements 25/25, learning gains 21/21, overall 4/4, reasons
   10/10, post-grad plans 8/8, STEM intent 5/5.
 - The Fall-2014 report values were spot-checked 16/16 against the published PDF; the
-  Morgan Fall-2026 aggregates were verified against the tables of the associated
-  i3CE 2027 paper (course elements 3.55, overall 4.03, learning gains 3.85, matched
-  attitudes 3.05→3.48, paired t(14) = 2.01).
+  Morgan Fall-2026 aggregates were verified cell-by-cell against the source survey
+  export (15 matched pairs, paired t(14) = 2.01).
 - The cross-check caught two transcription errors, fixed before release:
   (1) learning-gains item "Understanding how scientists work on real problems" CURE SD
   is 1.00 (not 1.01); (2) declared-major counts are post-course under n = 17,778 while
