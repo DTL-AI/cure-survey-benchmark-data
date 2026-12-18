@@ -1,0 +1,27 @@
+{
+ "spec_version": 1,
+ "_comment": "Example course extension. Copy for each administration: set course_name, consent, and stem_intent.question (identical on pre and post), add custom blocks, then link the form with ?ext=<this file>.json. Strings here override core spec strings; scale labels for standard blocks are edited in a copy of core_items.json only with care (they change the published wording).",
+ "course_name": "Example civil engineering CURE",
+ "consent": "You are invited to take the pre-course survey for a course-based undergraduate research experience in civil engineering. Responses are used for course assessment and reported only in aggregate; they do not affect your grade. This activity is covered by an institutional IRB exemption for normal educational practices (45 CFR 46.104(d) Category 2).",
+ "stem_intent": {
+   "question": "Do you intend to pursue a degree or career in a STEM field after this course?"
+ },
+ "stem_intent_also_pre": true,
+ "linking": {
+   "pre": { "question": "Create a unique sentence that only you will know (for example, combine a food, a place, and a year). You will re-enter it on the post-course survey to link your two responses. Save it somewhere; without it your answers can only join the anonymous aggregates." },
+   "post": { "question": "Re-enter the unique sentence you created on the pre-course survey, exactly as you wrote it. If you did not take the pre-survey, enter NONE." }
+ },
+ "sections": {
+   "custom_tools": {
+     "title": "Course-specific experiences",
+     "custom": true,
+     "scale": "ce_post",
+     "pre": true,
+     "post": true,
+     "items": [
+       { "item_key": "autocad_civil_section", "text": "Using CAD software for civil engineering drawings" },
+       { "item_key": "field_material_testing", "text": "Field or lab testing of construction materials" }
+     ]
+   }
+ }
+}

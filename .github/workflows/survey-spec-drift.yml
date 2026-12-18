@@ -1,0 +1,18 @@
+name: survey-spec-drift
+on:
+  pull_request:
+    paths: ["survey/**", "data/benchmark_2015_2018_all_students.csv"]
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Spec must equal generated canonical wording
+        run: |
+          python3 survey/tools/build_spec.py > /tmp/core_items.json
+          diff -q /tmp/core_items.json survey/spec/core_items.json \
+            || { echo "survey/spec/core_items.json is stale; run: python3 survey/tools/build_spec.py > survey/spec/core_items.json"; exit 1; }
