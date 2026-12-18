@@ -81,7 +81,7 @@ def hbar_svg(rows, series, maxv=5, width=800, label_w=320, top=26, bar_h=5, gap=
     plot_x0, plot_x1 = label_w, width - val_area
     scale = (plot_x1 - plot_x0) / float(maxv)
     rh = s * bar_h + (s - 1) * gap + 8
-    height = top + rh * len(rows) + 8
+    height = top + rh * len(rows) + 16  # room below the last bar for tick labels
     out = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="'
            + html.escape(" vs ".join(n for n, _ in series)) + '">']
     step = 1 if maxv <= 10 else (20 if maxv <= 100 else 50)
