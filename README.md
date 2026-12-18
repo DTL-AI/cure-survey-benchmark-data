@@ -3,13 +3,14 @@
 **CURESuite** — the open-source ecosystem for Course-based Undergraduate Research Experiences: community-contributed benchmark data today, CURE designs and instructional materials tomorrow.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25313231.svg)](https://doi.org/10.5281/zenodo.25313231)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE.md)
 [![Validate submissions](https://github.com/DTL-AI/cures/actions/workflows/validate-submissions.yml/badge.svg)](https://github.com/DTL-AI/cures/actions/workflows/validate-submissions.yml)
 
-Portal: <https://dtl-ai.github.io/cures/> ·
+Ecosystem home: <https://dtl-ai.github.io/cures/> ·
+Dataset portal: <https://dtl-ai.github.io/cures/dataset/> ·
 Concept DOI (always latest): <https://doi.org/10.5281/zenodo.25313231> ·
 Latest release v1.0.0: <https://doi.org/10.5281/zenodo.25313232> ·
-Author: <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)
+Author: <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> — Digital Intelligence Engineering Lab (DTL-AI), Morgan State University
 
 A community-contributed comparison dataset for Course-Based Undergraduate Research
 Experience (CURE) evaluation. Eight administrations and national snapshots of the
@@ -20,6 +21,17 @@ schema**, so any two administrations are comparable by a filter and a join.
 > **"CURE" here = Course-Based Undergraduate Research Experience** — not the ML
 > benchmarks that share the acronym (CURE-Bench therapeutics, CURE VLM reasoning,
 > CURE coder-RL).
+
+## The ecosystem
+
+CURESuite connects four layers, each citable and openly licensed:
+
+1. **Survey instrument** — the standard CURE survey questionnaire (Grinnell College SURE surveys, © 2005–18 Grinnell College, CC BY-NC-SA 4.0): <https://sure.sites.grinnell.edu/cure-survey/> (linked, not redistributed).
+2. **Survey dataset** (this repository) — eight administrations on one tidy schema: <https://doi.org/10.5281/zenodo.25313231>.
+3. **Course design & instructional materials** — e.g., an introduction-to-civil-engineering CURE at an HBCU: <https://doi.org/10.5281/zenodo.25314714>.
+4. **Contributions** — any administration using the standard instrument joins the benchmark by pull request; CI validates every file and regenerates the portal on each data push.
+
+Front door: <https://dtl-ai.github.io/cures/> · Dataset portal: <https://dtl-ai.github.io/cures/dataset/>
 
 ## Quick start
 
@@ -183,12 +195,12 @@ them in your own repository/DOI (see CONTRIBUTING.md).
 | Version | Date | Contents | DOI |
 |---|---|---|---|
 | v1.0.0 | 2026-12-16 | Initial release: national benchmark + Yan comparator, shared schema | [10.5281/zenodo.25313232](https://doi.org/10.5281/zenodo.25313232) |
-| main (unreleased) | 2026-12-17 | +6 administrations (Loyola, national 2014–15, MCC, Allegheny ×2, Morgan the Morgan CURE); all files unified under `data/` | next release |
+| main (unreleased) | 2026-12-17 | +6 administrations (Loyola, national 2014–15, MCC, Allegheny ×2, Morgan CE CURE); all files unified under `data/` | next release |
 
 ## Reuse
 
 Derived aggregate numbers carry no copyright of their own; this pack is released under
-CC-BY 4.0 (see [LICENSE](LICENSE)); attribution to the sources above is requested.
+CC-BY 4.0 (see [LICENSE](LICENSE.md)); attribution to the sources above is requested.
 Recommended citation: Jiang, Y. (2026). *CURE Survey Dataset* (v1.0.0) [Dataset].
 Zenodo. <https://doi.org/10.5281/zenodo.25313231>. (The Zenodo record keeps the
 descriptive title; CURESuite is the community brand.) The Grinnell survey instruments
