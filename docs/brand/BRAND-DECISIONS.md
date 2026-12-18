@@ -1,0 +1,7 @@
+# CURESuite brand decisions (locked by Dr. Jiang)
+
+- **Mark: Node-Arc C** — chosen by Dr. Jiang 2026-12-18 over the arch/letterform/wordmark options. Seven dots on a 100-viewBox: six rings carry the C shape, the leftmost spine node stays MSU orange #ff6a1f in every ground. Production files: `mark/nodearc.svg` (rings normalized to `currentColor`, so the mark inverts free on ink without a second asset) and `mark/nodearc_favicon.svg` (adds a `prefers-color-scheme` block for browser tabs).
+- **Color roles** (WCAG-verified 2026-12-18): orange #ff6a1f = identity FILL on light grounds only (2.72:1 as text on paper — fails AA, never set it as text-on-light); teal #0e6f5c = functional text accent on paper (5.79:1, passes); mint #3ecf9a = accent text on ink (7.66:1, passes); orange as text on ink is legal (5.30:1).
+- **Voice:** warm paper #faf9f7 + ink #23262b editorial (Iowan/Georgia display, Segoe UI body), as deployed on home + dataset portal. No theme swap.
+- **Open calls (his, not mine):** teal-vs-orange as the portal's single UI accent if he wants one hue total; whether the orange spine node gets a darker #c2410c variant on light grounds for strict WCAG 1.4.11 non-text contrast (4.92:1) — decorative accent as-is is acceptable.
+- Earlier arch-mark exploration kept at `mark/mark.svg` + `mark/favicon.svg` as an alternate; Node-Arc is the ship decision.
