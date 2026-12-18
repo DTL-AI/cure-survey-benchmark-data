@@ -78,6 +78,28 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;colo
 ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
 svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-monospace,monospace;fill:var(--mut)}svg .h{font:600 11px/1 ui-monospace,monospace;fill:var(--mut)}svg .grid{stroke:var(--line);stroke-width:1}svg text.l{cursor:default}
 @media (max-width:640px){h1{font-size:32px}.bar{gap:8px}nav.top{width:100%}}
+/* timeline of administrations */
+.tl-wrap{position:relative}
+.tl-years{position:relative;height:20px;border-bottom:1px solid var(--line)}
+.tl-years i{position:absolute;top:0;transform:translateX(-50%);font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal;color:var(--mut)}
+.tl-grid{position:absolute;left:0;right:0;top:20px;bottom:0;pointer-events:none}
+.tl-grid i{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.55}
+.tl-row{display:grid;grid-template-columns:minmax(150px,236px) 1fr 64px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tl-lbl{font-size:12.5px;line-height:1.3}
+.tl-lbl small{display:block;color:var(--mut);font-size:11px}
+.tl-track{position:relative;height:12px}
+.tl-bar{position:absolute;top:2px;height:8px;border-radius:4px}
+.tl-bar.nat{background:var(--acc)}
+.tl-bar.inst{background:var(--brand)}
+.tl-dot{position:absolute;top:0;width:12px;height:12px;border-radius:50%;transform:translateX(-50%);border:3px solid var(--card);box-shadow:0 0 0 1.5px currentColor;background:currentColor}
+.tl-dot.nat{color:var(--acc)}
+.tl-dot.inst{color:var(--brand)}
+.tl-dot.unq{color:var(--mut);background:transparent;border:1.5px dashed var(--mut);font:700 9px/10px system-ui,sans-serif;text-align:center;width:14px;height:14px}
+.tl-n{font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);text-align:right}
+.tl-legend{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 0}
+.tl-q{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.tl-q::before{content:"";width:28px;height:12px;border:1.5px dashed var(--mut);border-radius:4px}
+@media (max-width:700px){.tl-row{grid-template-columns:1fr 64px}.tl-lbl{grid-column:1/-1}.tl-track{grid-column:1}.tl-n{grid-column:2;align-self:end}.tl-years i.odd{display:none}}
 /* compare any two administrations */
 .cmp-ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:16px 0 4px}
 .cmp-ctl>div{min-width:190px}
@@ -149,6 +171,26 @@ Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.</p>
 </div>
 <!-- /AUTO:stats -->
 </section>
+
+<h2 id="timeline"><span class="kicker" style="display:block">When the data were collected</span>Timeline</h2>
+<div class="card" style="padding:20px 22px">
+<div class="tl-wrap">
+<div class="tl-years"><i class="e" style="left:1.47%">2014</i><i class="odd" style="left:8.82%">2015</i><i class="e" style="left:16.18%">2016</i><i class="odd" style="left:23.53%">2017</i><i class="e" style="left:30.88%">2018</i><i class="odd" style="left:38.24%">2019</i><i class="e" style="left:45.59%">2020</i><i class="odd" style="left:52.94%">2021</i><i class="e" style="left:60.29%">2022</i><i class="odd" style="left:67.65%">2023</i><i class="e" style="left:75.0%">2024</i><i class="odd" style="left:82.35%">2025</i><i class="e" style="left:89.71%">2026</i><i class="odd" style="left:97.06%">2027</i></div>
+<div class="tl-grid"><i style="left:1.47%"></i><i style="left:8.82%"></i><i style="left:16.18%"></i><i style="left:23.53%"></i><i style="left:30.88%"></i><i style="left:38.24%"></i><i style="left:45.59%"></i><i style="left:52.94%"></i><i style="left:60.29%"></i><i style="left:67.65%"></i><i style="left:75.0%"></i><i style="left:82.35%"></i><i style="left:89.71%"></i><i style="left:97.06%"></i></div>
+<!-- AUTO:timeline -->
+<div class="tl-row"><div class="tl-lbl">Institutional CURE report, Allegheny College FSBio 201<small>First-year seminar subset</small></div><div class="tl-track" title="210 respondents"><div class="tl-bar inst" style="left:2.94%;width:22.8%"></div></div><div class="tl-n">210</div></div>
+<div class="tl-row"><div class="tl-lbl">National CURE snapshot, Spring 2014-Spring 2017<small>First-year seminar, Allegheny College</small></div><div class="tl-track" title="41,659 respondents"><div class="tl-bar nat" style="left:2.94%;width:22.8%"></div></div><div class="tl-n">41,659</div></div>
+<div class="tl-row"><div class="tl-lbl">National CURE snapshot, Jun 2014-Jan 2015<small>Grinnell CURE surveys</small></div><div class="tl-track" title="5,057 respondents"><div class="tl-bar nat" style="left:4.49%;width:4.48%"></div></div><div class="tl-n">5,057</div></div>
+<div class="tl-row"><div class="tl-lbl">Institutional CURE report, Loyola MD BL322 Fall 2014<small>Institutional report</small></div><div class="tl-track" title="22 respondents"><div class="tl-dot inst" style="left:6.25%"></div></div><div class="tl-n">22</div></div>
+<div class="tl-row"><div class="tl-lbl">National benchmark 2015-2018<small>Grinnell administration window</small></div><div class="tl-track" title="18,062 respondents"><div class="tl-bar nat" style="left:8.82%;width:25.0%"></div></div><div class="tl-n">18,062</div></div>
+<div class="tl-row"><div class="tl-lbl">Multi-institution biology CURE pool (MCC)<small>Collection dates not stated, deposited Nov 2022</small></div><div class="tl-track" title="675 respondents"><div class="tl-dot unq" style="left:66.54%">?</div></div><div class="tl-n">675</div></div>
+<div class="tl-row"><div class="tl-lbl">Tennessee State University civil engineering, Fall 2023-Spring 2024<small>Five courses, Yan et al. 2026</small></div><div class="tl-track" title="240 respondents"><div class="tl-bar inst" style="left:72.06%;width:5.15%"></div></div><div class="tl-n">240</div></div>
+<div class="tl-row"><div class="tl-lbl">Morgan State civil engineering CURE, Fall 2026<small>Jiang administration</small></div><div class="tl-track" title="38 respondents"><div class="tl-dot inst" style="left:95.0%"></div></div><div class="tl-n">38</div></div>
+<!-- /AUTO:timeline -->
+</div>
+<div class="tl-legend"><span class="la">National or multi-institution snapshot</span><span class="lb">Single course or institution</span><span class="tl-q">Collection dates not stated in the public file</span></div>
+<p class="cmp-meta" style="margin:12px 0 0">N is respondents in each published report. The two civil engineering administrations, Tennessee State and Morgan State, end a gap of several years with no new CURE survey data.</p>
+</div>
 
 <h2 id="compare"><span class="kicker" style="display:block">Any two administrations, item by item</span>Compare</h2>
 <p class="sub">Both selections read the same tidy CSVs joined on <code>section + item_key</code>. Pick a pair and a measure; the address bar follows, so any comparison is citable. Items a source never collected render as <b>n/c</b> and never count as zero. Delta is B minus A.</p>

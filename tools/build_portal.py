@@ -233,6 +233,48 @@ def compare_island(reg, by_src, src_order):
     return ('<script id="cures-compare" type="application/json">' + blob + "</script>")
 
 
+TL = {  # collection spans curated from each source YAML `term`; None start = single-term dot
+    "allegheny_national_2014_2017": (2014.2, 2017.3, "nat", "First-year seminar, Allegheny College"),
+    "allegheny_fsbio201": (2014.2, 2017.3, "inst", "First-year seminar subset"),
+    "cure_national_2014_15": (2014.41, 2015.02, "nat", "Grinnell CURE surveys"),
+    "loyola_md_bl322_fall2014": (None, 2014.65, "inst", "Institutional report"),
+    "benchmark": (2015.0, 2018.4, "nat", "Grinnell administration window"),
+    "mcc_protein_cure": (None, 2022.85, "unq", "Collection dates not stated, deposited Nov 2022"),
+    "yan_2026_tsu": (2023.6, 2024.3, "inst", "Five courses, Yan et al. 2026"),
+    "morgan_fall2026_ce": (None, 2026.72, "inst", "Jiang administration"),
+}
+TL_Y0, TL_Y1 = 2013.8, 2027.4
+
+
+def timeline_rows(reg, src_order):
+    """Static rows for the administrations timeline; the axis and grid live in
+    the template, only the rows depend on the registry."""
+    lab = {e["source"]: hyph(html.unescape(e["label"])) for e in reg}
+    nmap = {e["source"]: e.get("n_respondents") for e in reg}
+
+    def pos(y):
+        return round((y - TL_Y0) / (TL_Y1 - TL_Y0) * 100, 2)
+    out = []
+    for src in sorted(src_order, key=lambda s: TL.get(s, (9999,))[0] or TL.get(s, (0, 9999))[1]):
+        span = TL.get(src)
+        if not span:
+            print("timeline: no span curated for", src, "skipping")
+            continue
+        a, b, kind, sub = span
+        label = html.escape(lab.get(src, src))
+        n = nmap.get(src)
+        num = f"{n:,}" if n else ""
+        if a is None:
+            glyph = "?" if kind == "unq" else ""
+            mark = f'<div class="tl-dot {kind}" style="left:{pos(b)}%">{glyph}</div>'
+        else:
+            mark = f'<div class="tl-bar {kind}" style="left:{pos(a)}%;width:{round(pos(b)-pos(a),2)}%"></div>'
+        out.append(f'<div class="tl-row"><div class="tl-lbl">{label}<small>{sub}</small></div>'
+                   f'<div class="tl-track" title="{num} respondents">{mark}</div>'
+                   f'<div class="tl-n">{num}</div></div>')
+    return "\n".join(out)
+
+
 def fill(template, by_src, src_order, reg, yamls, src_files):
     # --- stats ---
     present = collections.defaultdict(set)
@@ -352,6 +394,8 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
     template = swap(template, "charts", "\n".join(cards))
     # --- compare any two: JSON island consumed by the page script ---
     template = swap(template, "compare", compare_island(reg, by_src, src_order))
+    # --- administrations timeline rows ---
+    template = swap(template, "timeline", timeline_rows(reg, src_order))
     # --- footer build stamp ---
     stamp = (f"Portal regenerated {datetime.date.today().isoformat()} from "
              f"{sum(len(v) for v in by_src.values()):,} rows across {len(by_src)} sources "
