@@ -1,6 +1,6 @@
-# CURES
+# CURESuite
 
-**CURES** — the open community collection for Course-based Undergraduate Research Experiences: community-contributed benchmark data today, CURE designs and instructional materials tomorrow.
+**CURESuite** — the open-source ecosystem for Course-based Undergraduate Research Experiences: community-contributed benchmark data today, CURE designs and instructional materials tomorrow.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25313231.svg)](https://doi.org/10.5281/zenodo.25313231)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE)
@@ -191,5 +191,5 @@ Derived aggregate numbers carry no copyright of their own; this pack is released
 CC-BY 4.0 (see [LICENSE](LICENSE)); attribution to the sources above is requested.
 Recommended citation: Jiang, Y. (2026). *CURE Survey Dataset* (v1.0.0) [Dataset].
 Zenodo. <https://doi.org/10.5281/zenodo.25313231>. (The Zenodo record keeps the
-descriptive title; CURES is the community brand.) The Grinnell survey instruments
+descriptive title; CURESuite is the community brand.) The Grinnell survey instruments
 remain CC BY-NC-SA 4.0; the ASCE paper is not redistributed.
