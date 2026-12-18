@@ -8,28 +8,53 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="CURESuite">
 <meta property="og:description" content="Open benchmark data, CURE designs, and instructional materials for course-based undergraduate research. One ecosystem, citable by DOI.">
+<meta property="og:image" content="https://dtl-ai.github.io/cures/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CURESuite">
+<meta name="twitter:description" content="Open benchmark data, CURE designs, and instructional materials for course-based undergraduate research. One ecosystem, citable by DOI.">
+<meta name="twitter:image" content="https://dtl-ai.github.io/cures/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e6f5c'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23fff' font-family='monospace'%3EC%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#faf9f7;--ink:#16181d;--mut:#5b6472;--line:#e4e0d8;--card:#ffffff;--acc:#0e6f5c;--acc2:#b45309;--code:#f1efe9;--shadow:0 1px 2px rgba(20,20,20,.05),0 8px 24px rgba(20,20,20,.06)}
 @media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#e8e6e1;--mut:#9aa3b0;--line:#2a2e36;--card:#1b1e24;--acc:#3ecf9a;--acc2:#e8a33d;--code:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5}
 .bar{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap}
 .logo{font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{padding:6px 10px;border-radius:8px;color:var(--mut);font-weight:600;font-size:14px}
+.nav a:hover{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);text-decoration:none}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .btn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:9px 16px;font-weight:600}
 .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.hero{padding:56px 0 28px}
+.btn:hover{filter:brightness(1.08);text-decoration:none}
+.hero{padding:56px 0 28px;background:radial-gradient(900px 340px at 12% -20%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%)}
 .eyebrow{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--acc2);text-transform:uppercase}
 h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
 .lede{font-size:18px;color:var(--mut);max-width:64ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:30px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.flow a{flex:1 1 170px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.flow a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--acc);text-decoration:none}
+.flow .n{display:block;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--acc2);margin-bottom:6px}
+.flow .t{font-weight:600;font-size:14.5px}
+.flow .arr{align-self:center;color:var(--mut);font-size:18px;padding:0 2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:30px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .card h2{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
 .card p{color:var(--mut);font-size:14.5px;margin:0 0 12px}
+.card .layer{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--acc2);text-transform:uppercase;margin:0 0 8px}
 .chip{display:inline-block;font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--mut);background:var(--card);margin:0 6px 6px 0}
 .chip.acc{color:var(--acc);border-color:var(--acc)}
+section[id],div[id]{scroll-margin-top:70px}
 .cite{background:var(--code);border-radius:10px;padding:14px 16px;font-size:14px;margin:14px 0}
 .foot{color:var(--mut);font-size:13.5px;padding:34px 0 46px;border-top:1px solid var(--line);margin-top:30px}
 </style>
@@ -37,6 +62,12 @@ h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
 <body>
 <header><div class="wrap bar">
 <a class="logo" href="/cures/">CURESuite</a>
+<nav class="nav">
+<a href="#instrument">Instrument</a>
+<a href="#dataset">Dataset</a>
+<a href="#materials">Materials</a>
+<a href="#contribute">Contribute</a>
+</nav>
 <span style="flex:1"></span>
 <a class="btn ghost" href="https://github.com/DTL-AI/cures">GitHub</a>
 </div></header>
@@ -47,10 +78,26 @@ h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
 <p class="lede">Community-owned, openly licensed, and citable by DOI: the benchmark survey dataset
 that started it, CURE course designs instructors actually teach, and the instructional materials
 that make them reproducible &mdash; one ecosystem from the Digital Intelligence Engineering Lab (DTL-AI) at Morgan State University.</p>
+<div class="stats">
+<div class="stat"><b>8</b><span>administrations on one tidy schema</span></div>
+<div class="stat"><b>18,062+</b><span>matched pre/post in the national benchmark</span></div>
+<div class="stat"><b>4</b><span>survey instruments compared nationally: ROLE &middot; SURE &middot; CURE &middot; RISC</span></div>
+<div class="stat"><b>2</b><span>DOI-citable Zenodo records</span></div>
+</div>
+<div class="flow">
+<a href="#instrument"><span class="n">Layer 01</span><span class="t">Survey instrument</span></a>
+<span class="arr">&rarr;</span>
+<a href="#dataset"><span class="n">Layer 02</span><span class="t">Survey dataset</span></a>
+<span class="arr">&rarr;</span>
+<a href="#materials"><span class="n">Layer 03</span><span class="t">Course design &amp; materials</span></a>
+<span class="arr">&rarr;</span>
+<a href="#contribute"><span class="n">Layer 04</span><span class="t">Community contributions</span></a>
+</div>
 </section>
 
 <div class="cards">
-<div class="card">
+<div class="card" id="instrument">
+<div class="layer">Layer 01 &middot; measurement</div>
 <h2>Survey Instrument</h2>
 <p>The shared measurement layer: the standard CURE survey &mdash; pre-course, post-course and
 instructor forms from the Grinnell College CURE surveys. Every administration in CURESuite is
@@ -61,7 +108,8 @@ built on this one instrument, which is what makes results comparable across inst
 <a class="chip" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
 </div>
 
-<div class="card">
+<div class="card" id="dataset">
+<div class="layer">Layer 02 &middot; data</div>
 <h2>CURE Survey Dataset</h2>
 <p>Eight administrations and national snapshots of the standard CURE survey instrument on one tidy
 schema &mdash; results comparable by filter and join, expanding with each contribution. The interactive
@@ -71,7 +119,8 @@ comparison portal lives on this site.</p>
 <a class="chip" href="https://doi.org/10.5281/zenodo.25313232">v1.0.0</a>
 <a class="chip" href="https://github.com/DTL-AI/cures">CC-BY 4.0</a>
 </div>
-<div class="card">
+<div class="card" id="materials">
+<div class="layer">Layer 03 &middot; materials</div>
 <h2>Course Design &amp; Materials</h2>
 <p>A first offering: the design and instructional materials for an introduction-to-civil-engineering
 CURE at an HBCU &mdash; project sequence, rubrics, and a full teaching-page snapshot, deposited with its own DOI.</p>
@@ -80,7 +129,8 @@ CURE at an HBCU &mdash; project sequence, rubrics, and a full teaching-page snap
 <a class="chip" href="https://www.yuhanjiang.com/teaching/CUREs/CEGR106">live teaching page</a>
 <a class="chip" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
 </div>
-<div class="card">
+<div class="card" id="contribute">
+<div class="layer">Layer 04 &middot; community</div>
 <h2>Contribute</h2>
 <p>Run a CURE and survey it with the standard instrument? One tidy CSV in the repository&rsquo;s schema puts your
 course into the comparison benchmark, regenerated into the portal by CI. Teaching a CURE worth copying?
