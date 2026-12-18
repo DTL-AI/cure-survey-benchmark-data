@@ -12,7 +12,7 @@ BY-NC-SA 4.0. This app renders it; it does not relicense it.
 ## How it fits the pipeline
 
     spec (generated)  ->  survey app (pre / post)  ->  merged JSON  ->  administration CSV + YAML
-    build_spec.py         survey/app/index.html        admin export     responses_to_administration.py
+    build_spec.py         docs/survey/index.html      admin export     responses_to_administration.py
                                                                           |
                                                                           v
                                                             validate_administration.py -> PR
@@ -25,14 +25,21 @@ manual key mapping.
 
 ```bash
 # 1. regenerate the spec from the canonical published wording (run after dict changes)
-python3 survey/tools/build_spec.py > survey/spec/core_items.json
+python3 survey/tools/build_spec.py > docs/survey/spec/core_items.json
+```
 
-# 2. serve the survey folder (any static host works, incl. GitHub Pages)
-python3 -m http.server 8000 --directory survey
+Hosted (default): `https://dtl-ai.github.io/cures/survey/` (GitHub Pages, pushed
+with main). Share the course links:
 
-# 3. share the course link
-http://HOST:8000/app/?form=pre&course=example_course&term=Spring-2027&ext=example_course.json
-http://HOST:8000/app/?form=post&course=example_course&term=Spring-2027&ext=example_course.json
+```
+https://dtl-ai.github.io/cures/survey/?form=pre&course=example_course&term=Spring-2027&ext=example_course.json
+https://dtl-ai.github.io/cures/survey/?form=post&course=example_course&term=Spring-2027&ext=example_course.json
+```
+
+For local testing serve the folder instead of using file://:
+
+```bash
+python3 -m http.server 8000 --directory docs/survey   # http://localhost:8000/?form=pre&course=demo
 ```
 
 Classroom administration (recommended, mirrors Yan et al.'s in-person advice
@@ -40,7 +47,7 @@ and avoids attrition): open the link once per device with `&kiosk=1` appended,
 students pass the device through, each submission is recorded locally and the
 screen returns to a blank thank-you. When the session ends, open
 
-    .../app/?course=...&term=...&admin=1
+    https://dtl-ai.github.io/cures/survey/?course=....../app/?course=...&term=...&admin=1term=....../app/?course=...&term=...&admin=1admin=1
 
 to see the collected count and download the merged responses JSON. Keep that
 file off GitHub; it contains the linking sentences.
@@ -67,12 +74,12 @@ YAML. It never copies linking sentences or row-level answers into the repo.
 
 ## Course extensions
 
-Copy `survey/spec/example_course.json`, set the course name, consent text and
+Copy `docs/survey/spec/example_course.json`, set the course name, consent text and
 the STEM-intent question (identical on pre and post forms), and add any
 course-specific blocks. Bring an existing Google Form over with:
 
 ```bash
-python3 survey/tools/forms_to_spec.py post_form_export.csv --out survey/spec/my_course.json
+python3 survey/tools/forms_to_spec.py post_form_export.csv --out docs/survey/spec/my_course.json
 ```
 
 It maps columns onto canonical item_keys by similarity; anything unmatched is
@@ -100,9 +107,9 @@ to. Custom scale labels live in the extension's own `scales` object.
 
 | path | role |
 | --- | --- |
-| `app/index.html` | the form app (pre, post, admin views) |
-| `spec/core_items.json` | canonical blocks, generated, do not hand-edit |
-| `spec/example_course.json` | extension template |
-| `tools/build_spec.py` | benchmark CSV to spec generator |
-| `tools/responses_to_administration.py` | responses to aggregate CSV + YAML |
-| `tools/forms_to_spec.py` | Google Forms header to extension spec |
+| `docs/survey/index.html` | the form app (pre, post, admin views), served by Pages |
+| `docs/survey/spec/core_items.json` | canonical blocks, generated, do not hand-edit |
+| `docs/survey/spec/example_course.json` | extension template |
+| `survey/tools/build_spec.py` | benchmark CSV to spec generator |
+| `survey/tools/responses_to_administration.py` | responses to aggregate CSV + YAML |
+| `survey/tools/forms_to_spec.py` | Google Forms header to extension spec |

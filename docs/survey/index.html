@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>CURE course survey</title>
+<link rel="icon" href="../brand/nodearc_favicon.svg" type="image/svg+xml">
 <style>
   :root {
     --bg: #faf9f7; --card: #fffdf9; --ink: #1a1a18; --muted: #6b6a66;
@@ -127,14 +128,14 @@ if (ADMIN) {
 // ---------- load specs ----------
 const qs = new URLSearchParams(location.search);
 Promise.all([
-  fetch("../spec/core_items.json").then((r) => r.json()),
-  EXT ? fetch(`../spec/${EXT}`).then((r) => r.json()).catch(() => ({})) : {}
+  fetch("spec/core_items.json").then((r) => r.json()),
+  EXT ? fetch(`spec/${EXT}`).then((r) => r.json()).catch(() => ({})) : {}
 ]).then(([core, ext]) => render(core, ext || {})).catch((e) => {
   document.getElementById("app").innerHTML =
     `<h1>Could not load the survey spec</h1><p class="sub">${esc(e.message)}.
      Serve this folder over HTTP (for example <code class="file">python3 -m http.server</code>
-     in the repository's <code class="file">survey/</code> directory, or host it on GitHub Pages);
-     opening index.html directly via file:// blocks the spec fetch.</p>`;
+     in the repository's <code class="file">docs/survey/</code> directory) or use the
+     hosted copy; opening index.html directly via file:// blocks the spec fetch.</p>`;
 });
 
 function mergedSections(core, ext) {

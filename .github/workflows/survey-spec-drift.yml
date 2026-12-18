@@ -14,5 +14,5 @@ jobs:
       - name: Spec must equal generated canonical wording
         run: |
           python3 survey/tools/build_spec.py > /tmp/core_items.json
-          diff -q /tmp/core_items.json survey/spec/core_items.json \
-            || { echo "survey/spec/core_items.json is stale; run: python3 survey/tools/build_spec.py > survey/spec/core_items.json"; exit 1; }
+          diff -q /tmp/core_items.json docs/survey/spec/core_items.json \
+            || { echo "stale spec; run: python3 survey/tools/build_spec.py > docs/survey/spec/core_items.json"; exit 1; }

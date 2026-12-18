@@ -19,8 +19,8 @@ import os
 import re
 import sys
 
-SPEC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "spec", "core_items.json")
+SPEC = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                    "docs", "survey", "spec", "core_items.json")
 
 
 def slug(text):

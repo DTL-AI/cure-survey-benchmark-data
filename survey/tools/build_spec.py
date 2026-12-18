@@ -5,7 +5,7 @@ Item text is taken verbatim from data/benchmark_2015_2018_all_students.csv
 (the canonical CURE survey wording already curated in this repository), so the
 online form can never drift from the dataset's item_keys or wording.
 
-Usage: python3 survey/tools/build_spec.py > survey/spec/core_items.json
+Usage: python3 survey/tools/build_spec.py > docs/survey/spec/core_items.json
 """
 import csv
 import json

@@ -27,8 +27,8 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-SPEC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "spec", "core_items.json")
+SPEC = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                    "docs", "survey", "spec", "core_items.json")
 
 SECTIONS = ("attitudes", "course_elements", "learning_gains", "overall")
 
@@ -62,7 +62,8 @@ def main():
     ap.add_argument("--source", required=True, help="administration stem (snake_case)")
     ap.add_argument("--term", required=True)
     ap.add_argument("--institution", required=True)
-    ap.add_argument("--discipline", default=None)
+    ap.add_argument("--discipline", required=True,
+                    help="e.g. \"civil engineering CURE\" (validator requires it)")
     ap.add_argument("--course-level", dest="level", required=True,
                     help="e.g. \"freshman introductory course\" (validator requires it)")
     ap.add_argument("--contact", default=None)
