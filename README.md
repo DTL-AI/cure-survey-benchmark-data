@@ -14,7 +14,7 @@ Author: <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> — Digital Intell
 
 A community-contributed comparison dataset for Course-Based Undergraduate Research
 Experience (CURE) evaluation. Eight administrations and national snapshots of the
-standard CURE survey instrument (Lopatto/Jaworski SURE surveys) — from the U.S. national
+standard CURE survey instrument (Lopatto/Jaworski CURE surveys) — from the U.S. national
 benchmark down to a single civil-engineering CURE at an HBCU — stored in **one tidy
 schema**, so any two administrations are comparable by a filter and a join.
 
@@ -26,7 +26,7 @@ schema**, so any two administrations are comparable by a filter and a join.
 
 CURESuite connects four layers, each citable and openly licensed:
 
-1. **Survey instrument** — the standard CURE survey questionnaire (Grinnell College SURE surveys, © 2005–18 Grinnell College, CC BY-NC-SA 4.0): <https://sure.sites.grinnell.edu/cure-survey/> (linked, not redistributed).
+1. **Survey instrument** — the standard CURE survey questionnaire (Grinnell College CURE surveys, © 2005–18 Grinnell College, CC BY-NC-SA 4.0): <https://sure.sites.grinnell.edu/cure-survey/> (linked, not redistributed).
 2. **Survey dataset** (this repository) — eight administrations on one tidy schema: <https://doi.org/10.5281/zenodo.25313231>.
 3. **Course design & instructional materials** — e.g., an introduction-to-civil-engineering CURE at an HBCU: <https://doi.org/10.5281/zenodo.25314714>.
 4. **Contributions** — any administration using the standard instrument joins the benchmark by pull request; CI validates every file and regenerates the portal on each data push.
@@ -72,7 +72,7 @@ collection window, IRB basis, scale notes, access conditions).
 ### Provenance
 
 1. **National benchmark 2015–2018** — Lopatto, D., & Jaworski, L. (2018).
-   *CURE Benchmarks 2015–2018.* Grinnell College SURE surveys
+   *CURE Benchmarks 2015–2018.* Grinnell College CURE surveys
    ([PDF](https://sure.sites.grinnell.edu/wp-content/uploads/2020/05/CURE-Benchmark-Statistics-2015-2018.pdf)).
    The source site states readers are free to use the statistics for comparison with
    their own data; raw microdata is not public (centralized collection ended after
