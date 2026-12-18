@@ -1,12 +1,12 @@
-# OpenCURE
+# CURES
 
-**OpenCURE** — the community-contributed CURE survey comparison dataset.
+**CURES** — the community-contributed CURE survey comparison dataset.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25313231.svg)](https://doi.org/10.5281/zenodo.25313231)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE)
-[![Validate submissions](https://github.com/DTL-AI/cure-survey-benchmark-data/actions/workflows/validate-submissions.yml/badge.svg)](https://github.com/DTL-AI/cure-survey-benchmark-data/actions/workflows/validate-submissions.yml)
+[![Validate submissions](https://github.com/DTL-AI/cures/actions/workflows/validate-submissions.yml/badge.svg)](https://github.com/DTL-AI/cures/actions/workflows/validate-submissions.yml)
 
-Portal: <https://dtl-ai.github.io/cure-survey-benchmark-data/> ·
+Portal: <https://dtl-ai.github.io/cures/> ·
 Concept DOI (always latest): <https://doi.org/10.5281/zenodo.25313231> ·
 Latest release v1.0.0: <https://doi.org/10.5281/zenodo.25313232> ·
 Author: <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)
@@ -25,7 +25,7 @@ schema**, so any two administrations are comparable by a filter and a join.
 
 ```python
 import pandas as pd
-url = "https://raw.githubusercontent.com/DTL-AI/cure-survey-benchmark-data/main/data/"
+url = "https://raw.githubusercontent.com/DTL-AI/cures/main/data/"
 bench = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
 morgan  = pd.read_csv(url + "morgan_fall2026_ce.csv")
 
@@ -189,6 +189,6 @@ them in your own repository/DOI (see CONTRIBUTING.md).
 
 Derived aggregate numbers carry no copyright of their own; this pack is released under
 CC-BY 4.0 (see [LICENSE](LICENSE)); attribution to the sources above is requested.
-Recommended citation: Jiang, Y. (2026). *OpenCURE* (v1.0.0) [Dataset].
+Recommended citation: Jiang, Y. (2026). *CURES* (v1.0.0) [Dataset].
 Zenodo. <https://doi.org/10.5281/zenodo.25313231>. The Grinnell survey instruments
 remain CC BY-NC-SA 4.0; the ASCE paper is not redistributed.

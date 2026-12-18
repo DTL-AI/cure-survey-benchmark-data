@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenCURE — community-contributed CURE survey dataset</title>
+<title>CURES — community-contributed CURE survey dataset</title>
 <meta name="description" content="Community-contributed CURE survey comparison dataset: national benchmark 2015-2018, civil-engineering comparator (Yan et al. 2026), and growing institutional administrations. Open schema, contributions welcome.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenCURE">
+<meta property="og:title" content="CURES">
 <meta property="og:description" content="Open, community-contributed comparison dataset built on the standard CURE survey instrument. One schema, every administration comparable.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e6f5c'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23fff' font-family='monospace'%3EO%3C/text%3E%3C/svg%3E">
 <style>
@@ -60,24 +60,24 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<span class="logo">OpenCURE</span>
+<span class="logo">CURES</span>
 <nav class="navlinks" aria-label="Page sections">
 <a href="#quickstart">Quick start</a><a href="#inside">What&rsquo;s inside</a><a href="#blockmeans">Block means</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a><a href="#versions">Versions</a>
 </nav>
 <span class="chip acc">CC-BY 4.0</span><span class="chip">v1.0.0</span><a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">DOI 10.5281/zenodo.25313231</a>
-<span style="flex:1"></span><a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">View on GitHub</a>
+<span style="flex:1"></span><a class="btn ghost" href="https://github.com/DTL-AI/cures">View on GitHub</a>
 </div></header>
 <div class="wrap" id="main">
 <section class="hero">
 <div class="eyebrow">Open, community-contributed dataset</div>
 <p class="sub" style="margin-top:6px">Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)</p>
-<h1>OpenCURE</h1>
+<h1>CURES</h1>
 <p class="lede">Eight administrations and national snapshots of the standard CURE survey instrument &mdash;
 from the 18,062-student national benchmark down to a single civil-engineering CURE at an HBCU.
 Every administration shares one tidy schema, so results stay comparable by filter and join &mdash;
 and the collection expands with each contribution.</p>
-<p><a class="btn" href="https://github.com/DTL-AI/cure-survey-benchmark-data/issues">Contribute an administration</a>&nbsp;
-<a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">Browse the data</a></p>
+<p><a class="btn" href="https://github.com/DTL-AI/cures/issues">Contribute an administration</a>&nbsp;
+<a class="btn ghost" href="https://github.com/DTL-AI/cures">Browse the data</a></p>
 <!-- AUTO:stats -->
 <div class="stats">
 <div class="stat"><b>1,270</b><span>rows in the shared schema</span></div>
@@ -91,7 +91,7 @@ and the collection expands with each contribution.</p>
 <h2 id="quickstart">Quick start</h2>
 <p class="sub">Every file is one tidy CSV &mdash; one row per published number. Comparing administrations is a filter/join on <code>section</code> + <code>item_key</code>.</p>
 <pre>import pandas as pd
-url = "https://raw.githubusercontent.com/DTL-AI/cure-survey-benchmark-data/main/data/"
+url = "https://raw.githubusercontent.com/DTL-AI/cures/main/data/"
 bench = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
 morgan  = pd.read_csv(url + "morgan_fall2026_ce.csv")
 
@@ -105,28 +105,28 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</p
 <div class="grid2">
 <div class="card"><span class="tag">SOURCE: BENCHMARK</span><h3>National benchmark 2015–2018</h3>
 <p class="sub">All disciplines nationally · Grinnell College SURE surveys (Lopatto & Jaworski 2018) · N = 18,062 matched pre/post &middot;
-380 rows across 13 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/benchmark_2015_2018_all_students.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/benchmark_2015_2018_all_students.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/benchmark_2015_2018_all_students.csv">view on GitHub</a></p></div>
+380 rows across 13 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cures/raw/main/data/benchmark_2015_2018_all_students.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/benchmark_2015_2018_all_students.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/benchmark_2015_2018_all_students.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: YAN_2026_TSU</span><h3>Civil engineering comparator 2026</h3>
 <p class="sub">Civil & architectural engineering, Tennessee State University · Yan et al. 2026 (ASCE JCED 152(4)) · N = 159 pre / 81 post, unmatched independent-samples tests &middot;
-294 rows across 7 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/yan_2026_tsu_civil_engineering.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/yan_2026_tsu_civil_engineering.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/yan_2026_tsu_civil_engineering.csv">view on GitHub</a></p></div>
+294 rows across 7 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cures/raw/main/data/yan_2026_tsu_civil_engineering.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/yan_2026_tsu_civil_engineering.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/yan_2026_tsu_civil_engineering.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: LOYOLA_MD_BL322_FALL2014</span><h3>Institutional CURE report, Loyola MD BL322 Fall 2014</h3>
 <p class="sub">Biology CURE, Loyola University Maryland · Lopatto & Jaworski Fall 2014 CURE report (QubeShub 16350) · N = 22 pre / 21 post, unmatched &middot;
-149 rows across 5 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/loyola_md_bl322_fall2014.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/loyola_md_bl322_fall2014.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/loyola_md_bl322_fall2014.csv">view on GitHub</a></p></div>
+149 rows across 5 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cures/raw/main/data/loyola_md_bl322_fall2014.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/loyola_md_bl322_fall2014.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/loyola_md_bl322_fall2014.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: CURE_NATIONAL_2014_15</span><h3>National CURE snapshot, Jun 2014–Jan 2015</h3>
 <p class="sub">All disciplines nationally · ‘All Students’ column of the Fall 2014 CURE report · N = 5,057 pre / 4,962 post (per-item N varies), unmatched &middot;
-119 rows across 4 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/cure_national_2014_15.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/cure_national_2014_15.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/cure_national_2014_15.csv">view on GitHub</a></p></div>
+119 rows across 4 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cures/raw/main/data/cure_national_2014_15.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/cure_national_2014_15.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/cure_national_2014_15.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: MCC_PROTEIN_CURE</span><h3>Multi-institution biology CURE pool (MCC)</h3>
 <p class="sub">Biology CURE across 19 institutions · Eddy et al. 2023 (PLOS ONE 18(3):e0282170) / LDbase 10.33009/ldbase.1667941609.e3ab · N = 675 treatment (CURE) rows; attitudes & overall blocks excluded (7-point scales in the source instrument) &middot;
-98 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/mcc_protein_cure.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/mcc_protein_cure.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/mcc_protein_cure.csv">view on GitHub</a></p></div>
+98 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cures/raw/main/data/mcc_protein_cure.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/mcc_protein_cure.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/mcc_protein_cure.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: ALLEGHENY_FSBIO201</span><h3>Institutional CURE report, Allegheny College FSBio 201</h3>
 <p class="sub">Biology CURE, Allegheny College · Thu et al. 2021 (ICB 61(3):944-956), Supplement 2 · N = 210, post-course means, Spring 2014–Spring 2017 &middot;
-68 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/allegheny_fsbio201.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/allegheny_fsbio201.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/allegheny_fsbio201.csv">view on GitHub</a></p></div>
+68 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cures/raw/main/data/allegheny_fsbio201.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/allegheny_fsbio201.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/allegheny_fsbio201.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: ALLEGHENY_NATIONAL_2014_2017</span><h3>National CURE snapshot, Spring 2014–Spring 2017</h3>
 <p class="sub">All disciplines nationally (‘All Students’ column incl. the Allegheny cohort) · Thu et al. 2021, Supplement 2 · N = 41,659, post-course means &middot;
-68 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/allegheny_national_2014_2017.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/allegheny_national_2014_2017.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/allegheny_national_2014_2017.csv">view on GitHub</a></p></div>
+68 rows across 3 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cures/raw/main/data/allegheny_national_2014_2017.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/allegheny_national_2014_2017.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/allegheny_national_2014_2017.csv">view on GitHub</a></p></div>
 <div class="card"><span class="tag">SOURCE: MORGAN_FALL2026_CE</span><h3>Morgan State civil engineering CURE, Fall 2026</h3>
 <p class="sub">Civil engineering CURE (HBCU) · N = 38 pre / 32 post, unmatched cohorts (15 linkable pairs) · course elements post-only &middot;
-94 rows across 4 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/data/morgan_fall2026_ce.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/morgan_fall2026_ce.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/data/morgan_fall2026_ce.csv">view on GitHub</a></p></div>
+94 rows across 4 sections.</p><p style="margin:10px 0 0;font-size:13px">Download: <a href="https://github.com/DTL-AI/cures/raw/main/data/morgan_fall2026_ce.csv">CSV</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/morgan_fall2026_ce.yaml">provenance YAML</a> &middot; <a href="https://github.com/DTL-AI/cures/blob/main/data/morgan_fall2026_ce.csv">view on GitHub</a></p></div>
 </div>
 <!-- /AUTO:sourcecards -->
 <p class="sub" style="margin-top:18px">Source comparison at a glance:</p>
@@ -204,11 +204,11 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</p
 <h2 id="cite">Cite</h2>
 <pre>% v1.0.0 version DOI: 10.5281/zenodo.25313232 (concept DOI above always resolves to latest)
 @dataset{cure_survey_dataset_2026,
-  title  = {OpenCURE: community-contributed comparison administrations},
+  title  = {CURES: community-contributed comparison administrations},
   author = {Jiang, Yuhan},
   year   = {2026},
   publisher = {GitHub},
-  url    = {https://github.com/DTL-AI/cure-survey-benchmark-data},
+  url    = {https://github.com/DTL-AI/cures},
   doi    = {10.5281/zenodo.25313231},
   version = {v1.0.0}
 }
@@ -226,7 +226,7 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</p
   journal = {Journal of Civil Engineering Education}, volume = {152}, number = {4},
   pages   = {04026015}, year = {2026}, doi = {10.1061/JCEECD.EIENG-2407}
 }</pre>
-<p class="sub">Recommended citation: Jiang, Y. (2026). <i>OpenCURE</i> (v1.0.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25313231</p>
+<p class="sub">Recommended citation: Jiang, Y. (2026). <i>CURES</i> (v1.0.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25313231</p>
 <h2 id="contribute">Contribute</h2>
 <ul>
 <li>Add any CURE-survey administration that uses the standard instrument as a new <code>source</code>.</li>
