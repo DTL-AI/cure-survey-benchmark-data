@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CURE Survey — online instrument (pre/post)</title>
+<link rel="icon" href="../brand/nodearc_favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css?v=2">
+<style>
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,'Segoe UI',Arial,sans-serif}
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;z-index:5}
+.brand{display:flex;align-items:center;gap:2px;text-decoration:none;color:var(--ink)}
+.wordmark{font:800 22px/1 Iowan,Georgia,'Times New Roman',serif}
+#modes button{font:600 14px/1 system-ui,sans-serif;padding:8px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;border-radius:8px;margin-right:6px}
+#modes button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 20px}
+.meta label{font:600 13px/1 system-ui,sans-serif;color:var(--mut)}
+.meta input{font:400 15px/1 system-ui,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#progress{font:600 13px/1 ui-monospace,Menlo,monospace;color:var(--acc)}
+fieldset{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 20px;padding:16px 18px}
+legend{font:800 18px/1 Iowan,Georgia,'Times New Roman',serif;padding:0 8px;color:var(--ink)}
+.item{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.wording{flex:1;font-size:15px}
+.scale{display:flex;gap:4px;align-items:center;flex:none}
+.scale input{accent-color:var(--acc);width:16px;height:16px}
+.scale label{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--mut);margin-right:6px;cursor:pointer}
+.actions{display:flex;gap:10px;margin:8px 0 0}
+.actions button{font:600 15px/1 system-ui,sans-serif;padding:12px 20px;border-radius:10px;border:1px solid var(--acc);cursor:pointer}
+#export{background:var(--acc);color:#fff}
+#clear{background:var(--card);color:var(--ink);border-color:var(--line)}
+.note{color:var(--mut);font-size:13.5px;margin:14px 0 0}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="brand" href=".." aria-label="CURESuite home"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg><span class="wordmark">CURESuite</span></a>
+  <span id="modes"><button data-m="pre" class="on">Pre</button><button data-m="post">Post</button></span>
+  <span id="progress"></span>
+</div>
+<div class="wrap">
+  <div class="meta">
+    <label for="slug">source slug</label><input id="slug" size="18" spellcheck="false">
+    <label for="link">paired-link code (optional)</label><input id="link" size="14" spellcheck="false">
+  </div>
+  <form id="form" onsubmit="return false"></form>
+  <div class="actions"><button id="export" type="button">Export responses CSV</button><button id="clear" type="button">Clear answers</button></div>
+  <p class="note">Everything stays in this browser until you export. Do not enter names or e-mails in any field; the submission pipeline de-identification gate rejects them.
+  Exported CSVs follow the shared schema (source, section, item, item_key, measure, value, n, note); aggregate with
+  <code>tools/aggregate_responses.py</code>, validate with <code>tools/validate_administration.py</code>, then contribute by pull request
+  (see <a href="../online_instrument.md">docs/online_instrument.md</a>).</p>
+</div>
+<script src="instrument.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
