@@ -18,3 +18,5 @@ html{scroll-behavior:smooth}
 h1{display:flex;align-items:center;gap:.22em}
 h1 .mark{width:1.05em;height:1.05em;margin:0 -.25em 0 0;flex:none}
 .mark svg{width:100%;height:100%;display:block}
+
+.btn:active,.mbtn:active,.copy:active,nav.top a:active{transform:translateY(1px)}
