@@ -23,6 +23,18 @@ RAW = "https://github.com/DTL-AI/cures/raw/main/"
 BLOB = "https://github.com/DTL-AI/cures/blob/main/"
 
 
+def hyph(v):
+    """registry/YAML range dashes render as hyphens in the portal (lint: no dashes in copy)"""
+    return v.replace("\u2013", "-").replace("\u2014", "-") if isinstance(v, str) else v
+
+
+def fnum(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def load_registry():
     with open(os.path.join(ROOT, "dictionary", "sources.json"), encoding="utf-8") as fh:
         return json.load(fh)
@@ -86,7 +98,7 @@ def hbar_svg(rows, series, maxv=5, width=800, label_w=320, top=26, bar_h=5, gap=
         for k, (_name, op) in enumerate(series):
             v = vals[k] if k < len(vals) else None
             if v is None:
-                out.append(f'<text x="{plot_x1+16+k*52}" y="{y+rh/2+3}" class="v">&mdash;</text>')
+                out.append(f'<text x="{plot_x1+16+k*52}" y="{y+rh/2+3}" class="v">n/c</text>')
                 continue
             w = max(0.0, v * scale)
             out.append(f'<rect x="{plot_x0}" y="{y+4+k*(bar_h+gap):.1f}" width="{w:.1f}" '
@@ -118,7 +130,7 @@ def chart_panels(by_src, reg):
     """One panel per comparison, computed across EVERY source (not a hardcoded pair).
     Missing measures render as an em dash, so uncollected blocks stay honest."""
     panels = []
-    lab = {e["source"]: html.unescape(e["label"]) for e in reg}
+    lab = {e["source"]: hyph(html.unescape(e["label"])) for e in reg}
     il = item_labels(by_src)
     order = [e["source"] for e in reg if e["source"] in by_src]
 
@@ -136,11 +148,11 @@ def chart_panels(by_src, reg):
 
     rows = per_source_pair("attitudes", "pre_mean", "post_mean")
     if rows:
-        panels.append(("Attitudes: pre &rarr; post mean, by source (0&ndash;5)",
+        panels.append(("Attitudes: pre &rarr; post mean, by source (0-5)",
                        hbar_svg(rows, [("pre", .5), ("post", .95)])))
     rows = per_source_pair("course_elements", "pre_experience_mean", "post_gain_mean")
     if rows:
-        panels.append(("Course elements: pre-existing experience &rarr; post-course gain (0&ndash;5)",
+        panels.append(("Course elements: pre-existing experience &rarr; post-course gain (0-5)",
                        hbar_svg(rows, [("pre-exp", .5), ("post-gain", .95)])))
     rows = per_source_pair("stem_intent", "pre_percent", "post_percent")
     if rows:
@@ -159,7 +171,7 @@ def chart_panels(by_src, reg):
         if v is not None:
             rows.append((lab.get(s, s), [v]))
     if len(rows) > 1:
-        panels.append(("Overall post-course mean rating, by source (0&ndash;5)",
+        panels.append(("Overall post-course mean rating, by source (0-5)",
                        hbar_svg(rows, [("post", .95)])))
     return panels
 
@@ -174,13 +186,51 @@ def source_table(by_src, reg, yamls, src_files):
         meta = yamls.get(s, {})
         rel = src_files.get(s, "")
         slug = f'<a href="{BLOB}{rel}"><code>{s}</code></a>' if rel else f"<code>{s}</code>"
-        rows.append(f"<tr><td>{slug}</td><td>{html.unescape(e['label'])}</td>"
-                    f"<td>{html.escape(meta.get('institution_type', ''))} &middot; {html.escape(meta.get('discipline', ''))}</td>"
-                    f"<td>{html.escape(meta.get('term', ''))}</td>"
+        rows.append(f"<tr><td>{slug}</td><td>{hyph(html.unescape(e['label']))}</td>"
+                    f"<td>{hyph(html.escape(meta.get('institution_type', '')))} &middot; {hyph(html.escape(meta.get('discipline', '')))}</td>"
+                    f"<td>{hyph(html.escape(meta.get('term', '')))}</td>"
                     f"<td>{meta.get('n_pre', '')}&nbsp;/&nbsp;{meta.get('n_post', '')}</td>"
                     f"<td>{len(by_src[s])}</td><td>{len({r['section'] for r in by_src[s]})}</td></tr>")
     rows.append("</table></div>")
     return "".join(rows)
+
+
+SECNAMES = {"attitudes": "Attitudes toward science",
+            "course_elements": "Course elements",
+            "learning_gains": "Learning gains",
+            "stem_intent": "STEM intent (percent)",
+            "reasons": "Reasons for enrolling",
+            "overall": "Course overall",
+            "degree_aspirations": "Degree aspirations"}
+MEAS_NAME = {"post_mean": "post", "pre_mean": "pre", "post_gain_mean": "gain"}
+
+
+def compare_island(reg, by_src, src_order):
+    """JSON island for the client-side 'compare any two' tool. The join key is
+    section + item_key, the same contract the quickstart documents, so any two
+    sources can be diffed item by item in the browser."""
+    lab = {e["source"]: hyph(html.unescape(e["label"])) for e in reg}
+    items, secs = {}, []
+    for s in src_order:
+        for r in by_src.get(s, []):
+            m = MEAS_NAME.get(r["measure"])
+            v = fnum(r["value"])
+            if not m or v is None:
+                continue
+            sec = r["section"]
+            it = items.setdefault((sec, r["item_key"]), {"label": hyph(r["item"]),
+                                                         "sec": sec, "v": {}})
+            if sec not in secs:
+                secs.append(sec)
+            n = fnum(r["n"])
+            it["v"].setdefault(s, {})[m] = [round(v, 2)] + ([int(n)] if n else [])
+    island = {"sources": [{"slug": s, "label": lab.get(s, s)} for s in src_order
+                          if s in by_src],
+              "sections": [{"name": x, "title": SECNAMES.get(x, x)} for x in secs],
+              "items": [{"sec": it["sec"], "label": it["label"], "v": it["v"]}
+                        for it in items.values()]}
+    blob = json.dumps(island, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return ('<script id="cures-compare" type="application/json">' + blob + "</script>")
 
 
 def fill(template, by_src, src_order, reg, yamls, src_files):
@@ -212,17 +262,22 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
         secs = len({r["section"] for r in rs})
         # registry text is plain UTF-8; unescape defensively if a submission
         # stored HTML entities (they would otherwise render literally)
-        label = html.unescape(e["label"])
-        desc = html.unescape(e["description"])
+        label = hyph(html.unescape(e["label"]))
+        # registry descriptions use " · " between clauses; the portal lint flags
+        # middle-dot meta strings, so render them as plain sentences
+        desc = hyph(html.unescape(e["description"])).replace(" \u00b7 ", ". ")
         rel = src_files.get(s, "")
         links = ""
         if rel:
-            links = (f'<p style="margin:10px 0 0;font-size:13px">Download: '
-                     f'<a href="{RAW}{rel}">CSV</a> &middot; '
-                     f'<a href="{BLOB}{rel[:-4]}.yaml">provenance YAML</a> &middot; '
+            try:
+                size = f" ({os.path.getsize(os.path.join(ROOT, rel)) / 1024:.1f} KB)"
+            except OSError:
+                size = ""
+            links = (f'<p style="margin:12px 0 0;font-size:13px">Download: '
+                     f'<a href="{RAW}{rel}">csv{size}</a>, '
+                     f'<a href="{BLOB}{rel[:-4]}.yaml">provenance YAML</a>, '
                      f'<a href="{BLOB}{rel}">view on GitHub</a></p>')
-        cards.append(f'<div class="card"><span class="tag">SOURCE: {s.upper()}</span>'
-                     f'<h3>{label}</h3>\n<p class="sub">{desc} &middot;\n'
+        cards.append(f'<div class="card"><h3>{label}</h3>\n<p class="sub">{desc} &middot;\n'
                      f'{len(rs)} rows across {secs} sections.</p>{links}</div>')
     cards.append("</div>")
     template = swap(template, "sourcecards", "\n".join(cards))
@@ -238,7 +293,7 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
                         pass
             if cells:
                 return f"{sum(cells.values()) / len(cells):.2f}"
-        return "&mdash;"
+        return "n/c"
     bcols = [("attitudes", "attitudes pre", ["pre_mean"]),
              ("attitudes", "attitudes post", ["post_mean"]),
              ("course_elements", "elements pre-exp", ["pre_experience_mean"]),
@@ -253,8 +308,8 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
         bm.append(f'<tr><td><code>{s}</code></td>'
                   + "".join(f"<td>{blkmean(s, sec, ms)}</td>" for sec, _, ms in bcols) + "</tr>")
     bm.append("</table>")
-    bm.append('<p class="sub" style="margin-top:10px">Mean of per-item means of the published '
-              'aggregate values (all 1&ndash;5 scales). &ldquo;pre&rdquo;/&ldquo;pre-exp&rdquo; columns are '
+    bm.append('<p class="sub" style="margin-top:12px">Mean of per-item means of the published '
+              'aggregate values (all 1-5 scales). &ldquo;pre&rdquo;/&ldquo;pre-exp&rdquo; columns are '
               'experience/attitude ratings, &ldquo;post-gain&rdquo; and &ldquo;learning gains&rdquo; are '
               'gain ratings; learning gains = <code>cure_mean</code> for the benchmark '
               '(CURE-cohort mean) and <code>post_mean</code> for single-cohort sources. '
@@ -268,17 +323,17 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
         msets = []
         for s in src_order:
             rs = [r for r in by_src[s] if r["section"] == sec]
-            cells.append(f"<td>{len({r['item_key'] for r in rs})}</td>" if rs else "<td>&mdash;</td>")
+            cells.append(f"<td>{len({r['item_key'] for r in rs})}</td>" if rs else "<td>n/c</td>")
             ms = sorted({r["measure"] for r in rs})
             msets.append(", ".join(ms) if ms else "")
         # measures: union across sources (per-source nuance lives in the README dictionary;
         # per-source item coverage is visible in the count columns)
         allm = sorted({m.strip() for mset in msets for m in mset.split(",") if m.strip()})
-        mstr = ", ".join(allm) if allm else "&mdash;"
+        mstr = ", ".join(allm) if allm else "n/c"
         inv.append(f"<tr><td><code>{sec}</code></td>" + "".join(cells)
                    + f"<td class='mono'>{mstr}</td></tr>")
     inv.append("</table></div>")
-    inv.append('<p class="sub" style="margin-top:14px">Source-only sections:</p>')
+    inv.append('<p class="sub" style="margin-top:16px">Source-only sections:</p>')
     inv.append('<div class="scroll"><table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>')
     for s in src_order:
         shared_secs = {k[0] for k, ss in present.items() if len(ss) >= 2}
@@ -295,6 +350,8 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
     for title, svg in chart_panels(by_src, reg):
         cards.append(f'<div class="card"><h3>{title}</h3>{svg}</div>')
     template = swap(template, "charts", "\n".join(cards))
+    # --- compare any two: JSON island consumed by the page script ---
+    template = swap(template, "compare", compare_island(reg, by_src, src_order))
     # --- footer build stamp ---
     stamp = (f"Portal regenerated {datetime.date.today().isoformat()} from "
              f"{sum(len(v) for v in by_src.values()):,} rows across {len(by_src)} sources "

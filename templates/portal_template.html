@@ -4,99 +4,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CURE Survey Dataset — CURESuite</title>
+<title>CURE Survey Dataset : CURESuite</title>
 <meta name="description" content="Community-contributed CURE survey comparison dataset: national benchmark 2015-2018, civil-engineering comparator (Yan et al. 2026), and growing institutional administrations. Open schema, contributions welcome.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CURE Survey Dataset — CURESuite">
+<meta property="og:title" content="CURE Survey Dataset, CURESuite">
 <meta property="og:description" content="Open, community-contributed comparison dataset built on the standard CURE survey instrument. One schema, every administration comparable.">
 <meta property="og:image" content="https://dtl-ai.github.io/cures/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e6f5c'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23fff' font-family='monospace'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="../brand/nodearc_favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css?v=2">
 <style>
-:root{--bg:#faf9f7;--ink:#16181d;--mut:#5b6472;--line:#e4e0d8;--card:#ffffff;--acc:#0e6f5c;--acc-soft:#0e6f5c14;--acc2:#b45309;--code:#f1efe9;--shadow:0 1px 2px rgba(20,20,20,.05),0 8px 24px rgba(20,20,20,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#e8e6e1;--mut:#9aa3b0;--line:#2a2e36;--card:#1b1e24;--acc:#3ecf9a;--acc-soft:#3ecf9a1c;--acc2:#e8a33d;--code:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+/* Hallmark · posture: restrained · modes: light+dark · nav: sticky top bar, brand + section anchors · footer: muted license paragraph · hero: centered serif display h1, tagline, two actions · surface: paper · theme: CURESuite warm-paper editorial, user-named brand */
+html,body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+a:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
-h1,h2{font-family:Iowan,Georgia,"Times New Roman",serif;letter-spacing:-.015em}
+h1,h2{font-family:var(--display);letter-spacing:-.015em}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--acc);padding:8px 14px;border-radius:0 0 8px 0;z-index:99}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--acc);padding:8px 16px;border-radius:0 0 8px 0;z-index:99}
 .skip:focus{left:8px}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5}
 .bar{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:2px;color:var(--ink);text-decoration:none}
 .brand:hover{text-decoration:none}
-.mark{width:26px;height:26px;border-radius:6px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 15px/1 Iowan,Georgia,serif}
-.wordmark{font-size:19px;font-weight:700;font-family:Iowan,Georgia,serif;letter-spacing:-.01em}
-.chip{display:inline-block;font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--mut);background:var(--card)}
+.mark{display:inline-flex;width:26px;height:26px;color:var(--ink)}
+.wordmark{font-size:19px;font-weight:700;font-family:var(--display);letter-spacing:-.01em}
+.chip{display:inline-block;font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--mut);background:var(--card)}
 .chip.acc{color:var(--acc);border-color:var(--acc)}
-nav.top{margin-left:auto;display:flex;gap:2px;align-items:center;flex-wrap:wrap}
-nav.top a{color:var(--mut);font-size:14px;padding:7px 10px;border-radius:8px}
+nav.top{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav.top a{color:var(--mut);font-size:14px;padding:8px 12px;border-radius:8px}
 nav.top a:hover,nav.top a.on{color:var(--acc);background:var(--acc-soft);text-decoration:none}
-.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:9px 16px;font-weight:600;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);border-radius:8px;padding:8px 16px;font-weight:600;font-size:15px}
 .btn:hover{filter:brightness(1.07);text-decoration:none}
 .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.btn.sm,.btn.sm.ghost{padding:7px 13px;font-size:14px}
-.hero{padding:52px 0 10px;background:radial-gradient(800px 320px at 50% -120px,var(--acc-soft),transparent 70%)}
-.eyebrow,.kicker{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--acc2);text-transform:uppercase}
-h1{font-size:clamp(38px,6vw,52px);line-height:1.08;margin:12px 0 10px}
+.btn.sm,.btn.sm.ghost{padding:8px 12px;font-size:14px}
+.hero{padding:52px 0 12px;background:radial-gradient(800px 320px at 50% -120px,var(--acc-soft),transparent 70%)}
+h1{font-size:clamp(38px,6vw,52px);line-height:1.08;margin:12px 0 12px}
 .lede{font-size:18px;color:var(--mut);max-width:68ch}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
-.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:26px 0 8px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 14px;text-align:center;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:25px;font-family:Iowan,Georgia,serif;letter-spacing:-.02em;color:var(--acc)}
-.stat span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block;margin-top:2px}
-h2{font-size:27px;margin:52px 0 4px;scroll-margin-top:74px}
-.kicker+h2{margin-top:6px}
-.sub{color:var(--mut);margin:0 0 14px;max-width:78ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:28px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:25px;font-family:var(--display);letter-spacing:-.02em;color:var(--acc)}
+.stat span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block;margin-top:4px}
+h2{font-size:27px;margin:52px 0 4px;scroll-margin-top:76px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:78ch}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
 .scroll{overflow-x:auto}
-th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--code)}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:600 12px/1.2 system-ui,sans-serif;color:var(--mut);background:var(--code)}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--code) 45%,transparent)}
 tbody tr:hover{background:var(--acc-soft)}
 tr:last-child td{border-bottom:none}
 code,.mono{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border-radius:6px}
 td.mono{white-space:normal;min-width:320px;max-width:360px;font-size:12px;line-height:1.35}
-td code{padding:2px 6px}
+td code{padding:4px 8px}
 .codebox{position:relative}
 .codebox pre{margin:0}
-pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,monospace}
-.copy{position:absolute;top:8px;right:8px;font:600 12px/1 ui-monospace,Menlo,monospace;background:var(--card);color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,monospace}
+.copy{position:absolute;top:8px;right:8px;font:600 12px/1 ui-monospace,Menlo,monospace;background:var(--card);color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
 .copy:hover{border-color:var(--acc)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
 .card:hover{transform:translateY(-2px)}
-.card h3{margin:0 0 6px;font-size:16px}
-.card .tag{font:11px/1 ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.08em}
-.viz{display:grid;gap:16px;margin-top:14px}
-.viz .card h3{font-family:Iowan,Georgia,serif;font-size:17px}
-footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--mut);font-size:14px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card .tag{font:600 12px/1.2 system-ui,sans-serif;color:var(--acc)}
+.viz{display:grid;gap:16px;margin-top:16px}
+.viz .card h3{font-family:var(--display);font-size:17px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;color:var(--mut);font-size:14px}
 ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
 svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-monospace,monospace;fill:var(--mut)}svg .h{font:600 11px/1 ui-monospace,monospace;fill:var(--mut)}svg .grid{stroke:var(--line);stroke-width:1}svg text.l{cursor:default}
 @media (max-width:640px){h1{font-size:32px}.bar{gap:8px}nav.top{width:100%}}
+/* compare any two administrations */
+.cmp-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:16px 0 4px}
+.cmp-ctl>div{min-width:190px}
+.cmp-ctl label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+.cmp-ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;max-width:330px}
+.cmp-meas{display:flex;gap:8px}
+.mbtn{font:inherit;font-size:13px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer}
+.mbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.mbtn:disabled{opacity:.4;cursor:not-allowed}
+.cmp-meta{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.la,.lb{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin:0 14px 6px 0}
+.la::before,.lb::before{content:"";width:10px;height:10px;border-radius:2px}
+.la::before{background:var(--acc)}
+.lb::before{background:var(--brand)}
+.cmp-sec{font-size:14px;margin:18px 0 2px}
+.cmp-cnt{font-weight:400;color:var(--mut);font-size:12.5px}
+.cmp-axis{position:relative;height:14px;border-bottom:1px solid var(--line)}
+.cmp-axis i{position:absolute;top:0;transform:translateX(-50%);font-size:10px;color:var(--mut);font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cmp-row{display:grid;grid-template-columns:minmax(140px,240px) 1fr 54px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.cmp-lbl{font-size:12.5px;line-height:1.35;max-height:2.7em;overflow:hidden}
+.cmp-bars{display:flex;flex-direction:column;gap:3px}
+.track{height:11px;border-radius:2px;position:relative;min-width:2px}
+.track.a{background:var(--acc)}
+.track.b{background:var(--brand)}
+.track.miss{width:100%;background:transparent;border:1px dashed var(--line)}
+.track .v{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--mut);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.track.in .v{left:auto;right:6px;color:var(--card)}
+.track.miss .v{left:6px}
+.cmp-d{font-size:12.5px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut)}
+.cmp-d.pos{color:var(--acc)}
+.cmp-d.neg{color:var(--neg)}
+@media (max-width:700px){.cmp-row{grid-template-columns:1fr 50px}.cmp-lbl{grid-column:1/-1;max-height:none}.cmp-bars{grid-column:1}.cmp-d{grid-column:2;align-self:end}}
+@media print{.cmp-ctl{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href="../"><span class="mark">C</span><span class="wordmark">CURESuite</span></a>
+<a class="brand" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span><span class="wordmark">CURESuite</span></a>
 <span class="chip">Dataset portal</span>
 <nav class="top" aria-label="Page sections">
-<a href="#sources">Sources</a><a href="#blockmeans">Block means</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a>
+<a href="#sources">Sources</a><a href="#compare">Compare</a><a href="#blockmeans">Block means</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a>
 </nav>
 <a class="btn ghost sm" href="https://github.com/DTL-AI/cures">GitHub</a>
 </div></header>
 <div class="wrap" id="main">
 <section class="hero">
-<div class="eyebrow">CURESuite &middot; survey dataset</div>
-<h1>CURE Survey Dataset</h1>
-<p class="lede">Eight administrations and national snapshots of the standard CURE survey instrument &mdash;
-from the 18,062-student national benchmark down to a single civil-engineering CURE at an HBCU.
-Every administration shares one tidy schema, so results stay comparable by filter and join &mdash;
-and the collection expands with each contribution. Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a>,
+<h1><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span>CURE Survey Dataset</h1>
+<p class="lede">Eight administrations and national snapshots of the standard CURE survey instrument, from the 18,062-student national benchmark down to a single civil-engineering CURE at an HBCU.
+Every administration shares one tidy schema, so results stay comparable by filter and join, and the collection expands with each contribution. Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a>,
 Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.</p>
 <div class="cta">
 <a class="btn" href="https://doi.org/10.5281/zenodo.25313232" rel="noopener">Download the citable release (Zenodo)</a>
@@ -109,12 +140,30 @@ Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.</p>
 <a class="chip" href="https://github.com/DTL-AI/cures/blob/main/LICENSE.md">CC BY 4.0</a>
 </div>
 <!-- AUTO:stats -->
-<div class="stats"></div>
 <!-- /AUTO:stats -->
 </section>
 
+<h2 id="compare"><span class="kicker" style="display:block">Any two administrations, item by item</span>Compare</h2>
+<p class="sub">Both selections read the same tidy CSVs joined on <code>section + item_key</code>. Pick a pair and a measure; the address bar follows, so any comparison is citable. Items a source never collected render as <b>n/c</b> and never count as zero. Delta is B minus A.</p>
+<div class="card" style="padding:20px 22px">
+<div class="cmp-ctl">
+<div><label for="cmpA">Administration A</label><select id="cmpA"></select></div>
+<div><label for="cmpB">Administration B</label><select id="cmpB"></select></div>
+<div><label id="cmpMLabel">Measure</label><div class="cmp-meas" role="group" aria-labelledby="cmpMLabel">
+<button type="button" class="mbtn" data-m="post" aria-pressed="true">Post</button>
+<button type="button" class="mbtn" data-m="pre" aria-pressed="false">Pre</button>
+<button type="button" class="mbtn" data-m="gain" aria-pressed="false">Gain</button>
+</div></div>
+<div style="min-width:0"><button type="button" class="mbtn" id="cmpShare">Copy link</button></div>
+</div>
+<div id="cmpLegend" style="margin-top:12px"></div>
+<div id="cmpOut" aria-live="polite"></div>
+</div>
+<!-- AUTO:compare -->
+<!-- /AUTO:compare -->
+
 <h2 id="quickstart"><span class="kicker" style="display:block">Quick start</span>Three lines to a comparison</h2>
-<p class="sub">Every file is one tidy CSV &mdash; one row per published number. Comparing administrations is a filter/join on <code>section</code> + <code>item_key</code>.</p>
+<p class="sub">Every file is one tidy CSV, one row per published number. Comparing administrations is a filter/join on <code>section</code> + <code>item_key</code>.</p>
 <div class="codebox"><button class="copy" type="button" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(document.getElementById('qs').textContent).then(()=&gt;{this.textContent='copied';})">copy</button>
 <pre id="qs">import pandas as pd
 url = "https://raw.githubusercontent.com/DTL-AI/cures/main/data/"
@@ -129,14 +178,13 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</p
 <h2 id="sources"><span class="kicker" style="display:block">The administrations</span>What&rsquo;s inside</h2>
 <p class="sub">Each source ships a tidy CSV plus a provenance YAML (source, instrument, window, IRB basis, scale notes).</p>
 <!-- AUTO:sourcecards -->
-<div class="grid2"></div>
 <!-- /AUTO:sourcecards -->
-<p class="sub" style="margin-top:18px">Source comparison at a glance:</p>
+<p class="sub" style="margin-top:20px">Source comparison at a glance:</p>
 <!-- AUTO:sourcetable -->
 <!-- /AUTO:sourcetable -->
 
 <h2 id="blockmeans"><span class="kicker" style="display:block">One-screen comparison</span>Block means at a glance</h2>
-<p class="sub">Computed live from the published CSVs &mdash; the one-screen numeric comparison across all sources. Blank means that source did not collect that block.</p>
+<p class="sub">Computed live from the published CSVs, the one-screen numeric comparison across all sources. Blank means that source did not collect that block.</p>
 <div class="scroll">
 <!-- AUTO:blockmeans -->
 <!-- /AUTO:blockmeans -->
@@ -149,7 +197,7 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</p
 <tr><td><code>section</code></td><td>instrument block (attitudes, course_elements, learning_gains, overall, stem_intent, reasons, &hellip;)</td></tr>
 <tr><td><code>item</code></td><td>the source&rsquo;s own wording for the item</td></tr>
 <tr><td><code>item_key</code></td><td>canonical key aligning the same instrument item across administrations</td></tr>
-<tr><td><code>measure</code></td><td>real measure name (pre_mean, post_gain_mean, cure_mean, sure_mean, t, p, d, pre_percent, &hellip;) &mdash; <code>sure_*</code> names the SURE comparison cohort of the benchmark, a distinct published instrument, not a time point</td></tr>
+<tr><td><code>measure</code></td><td>real measure name (pre_mean, post_gain_mean, cure_mean, sure_mean, t, p, d, pre_percent, &hellip;), <code>sure_*</code> names the SURE comparison cohort of the benchmark, a distinct published instrument, not a time point</td></tr>
 <tr><td><code>value</code></td><td>the published number</td></tr>
 <tr><td><code>n</code></td><td>per-row N where the source publishes one</td></tr>
 <tr><td><code>note</code></td><td>per-row caveat (scale, construct, test type)</td></tr></table></div>
@@ -199,23 +247,79 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</p
 <li>Add any CURE-survey administration that uses the standard instrument as a new <code>source</code>.</li>
 <li>Map wording variants onto existing <code>item_key</code>s; propose new keys for new sections via PR.</li>
 <li>Keep <code>measure</code> names consistent with the column dictionary (README) so administrations stay comparable.</li>
-<li>Open a pull request or an issue &mdash; issues are the discussion home for schema questions.</li>
+<li>Open a pull request or an issue, issues are the discussion home for schema questions.</li>
 </ul>
 
 <h2 id="versions"><span class="kicker" style="display:block">Provenance of the pack</span>Versions</h2>
 <div class="scroll"><table><tr><th>version</th><th>date</th><th>contents</th><th>DOI</th></tr>
 <tr><td><code>v1.0.0</code></td><td>2026-12-16</td><td>initial release: benchmark + yan_2026_tsu, shared schema, README dictionary, CC-BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25313232">10.5281/zenodo.25313232</a> (concept: <a href="https://doi.org/10.5281/zenodo.25313231">10.5281/zenodo.25313231</a>)</td></tr>
-<tr><td><code>main</code> (unreleased)</td><td>2026-12-18</td><td>+6 administrations (Loyola BL322, national 2014&ndash;15, MCC protein CURE, Allegheny &times;2, Morgan State civil engineering CURE Fall 2026); all files unified under <code>data/</code>; portal split into ecosystem home + this dataset portal</td><td>next release will mint a new version DOI</td></tr></table>
+<tr><td><code>main</code> (unreleased)</td><td>2026-12-18</td><td>+6 administrations (Loyola BL322, national 2014-15, MCC protein CURE, Allegheny &times;2, Morgan State civil engineering CURE Fall 2026); all files unified under <code>data/</code>; portal split into ecosystem home + this dataset portal</td><td>next release will mint a new version DOI</td></tr></table>
 </div>
 <footer><div class="wrap">
 <!-- AUTO:updated -->
-<p></p>
 <!-- /AUTO:updated -->
-<p>Part of <a href="../">CURESuite</a> — Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.
+<p>Part of <a href="../">CURESuite</a>, Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.
 License: CC BY 4.0 for this pack (see LICENSE). Third-party terms: Grinnell survey instruments (ROLE/SURE/CURE/RISC family) are CC BY-NC-SA 4.0
 (<a href="https://sure.sites.grinnell.edu/cure-survey/">linked, not redistributed</a>); the Yan et al. paper is &copy; ASCE and cited via DOI.
-Statistics compiled from the published sources; see the README verification log.</p>
+Statistics compiled from the published sources; see the README verification log. Build 20261218c.</p>
 </div></footer>
+<script>
+// compare any two administrations: joins the #cures-compare island on section + item_key
+(function(){
+var node=document.getElementById("cures-compare");if(!node)return;
+var IS=JSON.parse(node.textContent),out=document.getElementById("cmpOut"),
+legend=document.getElementById("cmpLegend"),selA=document.getElementById("cmpA"),selB=document.getElementById("cmpB");
+var q=new URLSearchParams(location.search),M=["post","pre","gain"].indexOf(q.get("m"))>=0?q.get("m"):"post";
+IS.sources.forEach(function(s){selA.add(new Option(s.label,s.slug));selB.add(new Option(s.label,s.slug))});
+function has(slug){return IS.sources.some(function(s){return s.slug===slug})}
+var a=has(q.get("a"))?q.get("a"):(has("benchmark")?"benchmark":IS.sources[0].slug);
+var b=has(q.get("b"))&&q.get("b")!==a?q.get("b"):IS.sources.filter(function(s){return s.slug!==a})[0].slug;
+selA.value=a;selB.value=b;
+function get(it,slug,m){var d=it.v[slug];return d&&d[m]?d[m]:null}
+function avail(m){return IS.items.some(function(it){return get(it,selA.value,m)&&get(it,selB.value,m)})}
+if(!avail(M))M=["post","pre","gain"].filter(avail)[0]||"post";
+function bar(v,n,scale,cls){
+var t=document.createElement("div");t.className="track "+cls+(v/scale>0.36?" in":"");t.style.width=Math.max(1.2,v/scale*100).toFixed(1)+"%";
+var s=document.createElement("span");s.className="v";s.textContent=v.toFixed(2)+(n?" (n="+n+")":"");t.appendChild(s);return t}
+function miss(){var t=document.createElement("div");t.className="track miss";var s=document.createElement("span");s.className="v";s.textContent="n/c";t.appendChild(s);return t}
+function render(){
+Array.prototype.forEach.call(document.querySelectorAll(".cmp-meas .mbtn"),function(b){b.setAttribute("aria-pressed",b.dataset.m===M);b.disabled=!avail(b.dataset.m)});
+var la="",lb="";IS.sources.forEach(function(s){if(s.slug===selA.value)la=s.label;if(s.slug===selB.value)lb=s.label});
+legend.innerHTML="";
+[[la,"la"],[lb,"lb"]].forEach(function(x){var e=document.createElement("span");e.className=x[1];e.textContent=x[0];legend.appendChild(e)});
+var meta=document.createElement("span");meta.className="cmp-meta";meta.textContent=" Delta = B minus A. Axis: published scale (0-5; STEM intent 0-100).";legend.appendChild(meta);
+out.innerHTML="";var tot=0;
+IS.sections.forEach(function(sec){
+var rows=IS.items.filter(function(it){return it.sec===sec.name&&(it.v[selA.value]||it.v[selB.value])});
+if(!rows.length)return;
+var scale=sec.name==="stem_intent"?100:5;
+var both=rows.filter(function(it){return get(it,selA.value,M)&&get(it,selB.value,M)}).length;tot+=both;
+var h=document.createElement("h3");h.className="cmp-sec";h.textContent=sec.title+" ";
+var cnt=document.createElement("span");cnt.className="cmp-cnt";cnt.textContent="("+both+" of "+rows.length+" comparable)";h.appendChild(cnt);out.appendChild(h);
+var axis=document.createElement("div");axis.className="cmp-axis";
+(scale===100?[25,50,75,100]:[1,2,3,4,5]).forEach(function(t){var i=document.createElement("i");i.style.left=(t/scale*100)+"%";i.textContent=t;axis.appendChild(i)});
+out.appendChild(axis);
+rows.forEach(function(it){
+var row=document.createElement("div");row.className="cmp-row";
+var lbl=document.createElement("div");lbl.className="cmp-lbl";lbl.textContent=it.label;lbl.title=it.label;
+var bars=document.createElement("div");bars.className="cmp-bars";
+var av=get(it,selA.value,M),bv=get(it,selB.value,M);
+bars.appendChild(av?bar(av[0],av[1],scale,"a"):miss());
+bars.appendChild(bv?bar(bv[0],bv[1],scale,"b"):miss());
+var d=document.createElement("div");d.className="cmp-d";
+if(av&&bv){var dv=bv[0]-av[0];d.textContent=(dv>0?"+":"")+dv.toFixed(2);if(dv>0.05)d.className="cmp-d pos";else if(dv<-0.05)d.className="cmp-d neg"}
+else d.textContent="n/a";
+row.appendChild(lbl);row.appendChild(bars);row.appendChild(d);out.appendChild(row)})});
+if(!tot)out.innerHTML='<p class="cmp-meta">No shared items for this pair on this measure. Try another measure or pair.</p>';
+else{var p=document.createElement("p");p.className="cmp-meta";p.textContent=tot+" items comparable between the two selections on "+M+" means.";out.insertBefore(p,out.firstChild)}
+history.replaceState(null,"","?a="+selA.value+"&b="+selB.value+"&m="+M)}
+selA.onchange=selB.onchange=function(){if(selA.value===selB.value)selB.value=IS.sources.filter(function(s){return s.slug!==selA.value})[0].slug;
+if(!avail(M))M=["post","pre","gain"].filter(avail)[0];render()};
+document.querySelector(".cmp-meas").onclick=function(e){var b=e.target.closest(".mbtn");if(b&&!b.disabled){M=b.dataset.m;render()}};
+var sh=document.getElementById("cmpShare");
+if(sh)sh.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);sh.textContent="Copied";setTimeout(function(){sh.textContent="Copy link"},1500)};
+render()})();
+</script>
 <script>
 // nav highlight: mark the section currently in view
 (function(){if(!("IntersectionObserver" in window))return;
