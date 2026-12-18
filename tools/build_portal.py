@@ -54,7 +54,7 @@ def load_all():
             for r in csv.DictReader(fh):
                 rows.append({k: (r.get(k) or "").strip() for k in COLS})
                 src_files.setdefault((r.get("source") or "").strip(),
-                                     os.path.relpath(p, ROOT))
+                                     os.path.relpath(p, ROOT).replace(os.sep, "/"))
     return rows, src_files
 
 
