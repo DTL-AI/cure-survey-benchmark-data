@@ -24,10 +24,10 @@ jobs:
         run: |
           git config user.name "portal-bot"
           git config user.email "portal-bot@users.noreply.github.com"
-          if git diff --quiet docs/index.html; then
+          if git diff --quiet docs/dataset/index.html; then
             echo "portal unchanged"
           else
-            git add docs/index.html
+            git add docs/dataset/index.html
             git commit -m "portal: regenerate from data [skip ci]"
             git push
           fi
