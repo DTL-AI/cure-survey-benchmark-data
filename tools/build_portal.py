@@ -162,8 +162,8 @@ def source_table(by_src, reg, yamls):
 
 
 def fill(template, by_src, src_order, reg, yamls, src_files):
-    RAW = "https://github.com/DTL-AI/cure-survey-benchmark-data/raw/main/"
-    BLOB = "https://github.com/DTL-AI/cure-survey-benchmark-data/blob/main/"
+    RAW = "https://github.com/DTL-AI/cures/raw/main/"
+    BLOB = "https://github.com/DTL-AI/cures/blob/main/"
     # --- stats ---
     present = collections.defaultdict(set)
     for s in src_order:

@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenCURE — community-contributed CURE survey dataset</title>
+<title>CURES — community-contributed CURE survey dataset</title>
 <meta name="description" content="Community-contributed CURE survey comparison dataset: national benchmark 2015-2018, civil-engineering comparator (Yan et al. 2026), and growing institutional administrations. Open schema, contributions welcome.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenCURE">
+<meta property="og:title" content="CURES">
 <meta property="og:description" content="Open, community-contributed comparison dataset built on the standard CURE survey instrument. One schema, every administration comparable.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e6f5c'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23fff' font-family='monospace'%3EO%3C/text%3E%3C/svg%3E">
 <style>
@@ -60,24 +60,24 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<span class="logo">OpenCURE</span>
+<span class="logo">CURES</span>
 <nav class="navlinks" aria-label="Page sections">
 <a href="#quickstart">Quick start</a><a href="#inside">What&rsquo;s inside</a><a href="#blockmeans">Block means</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a><a href="#versions">Versions</a>
 </nav>
 <span class="chip acc">CC-BY 4.0</span><span class="chip">v1.0.0</span><a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">DOI 10.5281/zenodo.25313231</a>
-<span style="flex:1"></span><a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">View on GitHub</a>
+<span style="flex:1"></span><a class="btn ghost" href="https://github.com/DTL-AI/cures">View on GitHub</a>
 </div></header>
 <div class="wrap" id="main">
 <section class="hero">
 <div class="eyebrow">Open, community-contributed dataset</div>
 <p class="sub" style="margin-top:6px">Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)</p>
-<h1>OpenCURE</h1>
+<h1>CURES</h1>
 <p class="lede">Eight administrations and national snapshots of the standard CURE survey instrument &mdash;
 from the 18,062-student national benchmark down to a single civil-engineering CURE at an HBCU.
 Every administration shares one tidy schema, so results stay comparable by filter and join &mdash;
 and the collection expands with each contribution.</p>
-<p><a class="btn" href="https://github.com/DTL-AI/cure-survey-benchmark-data/issues">Contribute an administration</a>&nbsp;
-<a class="btn ghost" href="https://github.com/DTL-AI/cure-survey-benchmark-data">Browse the data</a></p>
+<p><a class="btn" href="https://github.com/DTL-AI/cures/issues">Contribute an administration</a>&nbsp;
+<a class="btn ghost" href="https://github.com/DTL-AI/cures">Browse the data</a></p>
 <!-- AUTO:stats -->
 <div class="stats">
 <div class="stat"><b>674</b><span>rows in the shared schema</span></div>
@@ -91,7 +91,7 @@ and the collection expands with each contribution.</p>
 <h2 id="quickstart">Quick start</h2>
 <p class="sub">Every file is one tidy CSV &mdash; one row per published number. Comparing administrations is a filter/join on <code>section</code> + <code>item_key</code>.</p>
 <pre>import pandas as pd
-url = "https://raw.githubusercontent.com/DTL-AI/cure-survey-benchmark-data/main/data/"
+url = "https://raw.githubusercontent.com/DTL-AI/cures/main/data/"
 bench = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
 morgan  = pd.read_csv(url + "morgan_fall2026_ce.csv")
 
@@ -151,11 +151,11 @@ N = 159 pre / 81 post, unmatched independent-samples tests &middot; 294 rows acr
 <h2 id="cite">Cite</h2>
 <pre>% v1.0.0 version DOI: 10.5281/zenodo.25313232 (concept DOI above always resolves to latest)
 @dataset{cure_survey_dataset_2026,
-  title  = {OpenCURE: community-contributed comparison administrations},
+  title  = {CURES: community-contributed comparison administrations},
   author = {Jiang, Yuhan},
   year   = {2026},
   publisher = {GitHub},
-  url    = {https://github.com/DTL-AI/cure-survey-benchmark-data},
+  url    = {https://github.com/DTL-AI/cures},
   doi    = {10.5281/zenodo.25313231},
   version = {v1.0.0}
 }
@@ -173,7 +173,7 @@ N = 159 pre / 81 post, unmatched independent-samples tests &middot; 294 rows acr
   journal = {Journal of Civil Engineering Education}, volume = {152}, number = {4},
   pages   = {04026015}, year = {2026}, doi = {10.1061/JCEECD.EIENG-2407}
 }</pre>
-<p class="sub">Recommended citation: Jiang, Y. (2026). <i>OpenCURE</i> (v1.0.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25313231</p>
+<p class="sub">Recommended citation: Jiang, Y. (2026). <i>CURES</i> (v1.0.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25313231</p>
 <h2 id="contribute">Contribute</h2>
 <ul>
 <li>Add any CURE-survey administration that uses the standard instrument as a new <code>source</code>.</li>

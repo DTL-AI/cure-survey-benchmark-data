@@ -4,7 +4,7 @@ message: >-
   instruments are credited in README.md (Grinnell College SURE CURE surveys;
   Yan et al. 2026, ASCE J. Civ. Eng. Educ.).
 title: >-
-  CURE Survey Dataset: community-contributed comparison administrations of the
+  CURES: community-contributed comparison administrations of the
   standard CURE survey instrument
 type: dataset
 license: CC-BY-4.0
@@ -12,12 +12,12 @@ authors:
   - family-names: Jiang
     given-names: Yuhan
     affiliation: Morgan State University
-repository-code: https://github.com/DTL-AI/cure-survey-benchmark-data
-url: https://dtl-ai.github.io/cure-survey-benchmark-data/
+repository-code: https://github.com/DTL-AI/cures
+url: https://dtl-ai.github.io/cures/
 preferred-citation:
   type: dataset
   title: >-
-    CURE Survey Dataset: community-contributed comparison administrations of the
+    CURES: community-contributed comparison administrations of the
     standard CURE survey instrument
   authors:
     - family-names: Jiang
