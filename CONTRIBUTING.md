@@ -1,4 +1,4 @@
-# Contributing an administration to the CURE Survey Dataset
+# Contributing an administration to OpenCURE
 
 The dataset grows one **administration** at a time: a single course (or course
 sequence), one term, one institution, instrumented with the CURE survey. Your

@@ -1,4 +1,6 @@
-# CURE Survey Dataset
+# OpenCURE
+
+**OpenCURE** — the community-contributed CURE survey comparison dataset.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25313231.svg)](https://doi.org/10.5281/zenodo.25313231)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE)
@@ -187,6 +189,6 @@ them in your own repository/DOI (see CONTRIBUTING.md).
 
 Derived aggregate numbers carry no copyright of their own; this pack is released under
 CC-BY 4.0 (see [LICENSE](LICENSE)); attribution to the sources above is requested.
-Recommended citation: Jiang, Y. (2026). *CURE Survey Dataset* (v1.0.0) [Dataset].
+Recommended citation: Jiang, Y. (2026). *OpenCURE* (v1.0.0) [Dataset].
 Zenodo. <https://doi.org/10.5281/zenodo.25313231>. The Grinnell survey instruments
 remain CC BY-NC-SA 4.0; the ASCE paper is not redistributed.
