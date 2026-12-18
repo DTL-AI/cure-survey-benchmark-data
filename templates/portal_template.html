@@ -9,147 +9,165 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="CURE Survey Dataset — CURESuite">
 <meta property="og:description" content="Open, community-contributed comparison dataset built on the standard CURE survey instrument. One schema, every administration comparable.">
+<meta property="og:image" content="https://dtl-ai.github.io/cures/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e6f5c'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23fff' font-family='monospace'%3EC%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#faf9f7;--ink:#16181d;--mut:#5b6472;--line:#e4e0d8;--card:#ffffff;--acc:#0e6f5c;--acc2:#b45309;--code:#f1efe9;--shadow:0 1px 2px rgba(20,20,20,.05),0 8px 24px rgba(20,20,20,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#e8e6e1;--mut:#9aa3b0;--line:#2a2e36;--card:#1b1e24;--acc:#3ecf9a;--acc2:#e8a33d;--code:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5}
-.bar{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap}
-.logo{font-weight:700;letter-spacing:-.01em}
-.chip{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--mut);background:var(--card)}
-.chip.acc{color:var(--acc);border-color:var(--acc)}
+:root{--bg:#faf9f7;--ink:#16181d;--mut:#5b6472;--line:#e4e0d8;--card:#ffffff;--acc:#0e6f5c;--acc-soft:#0e6f5c14;--acc2:#b45309;--code:#f1efe9;--shadow:0 1px 2px rgba(20,20,20,.05),0 8px 24px rgba(20,20,20,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#e8e6e1;--mut:#9aa3b0;--line:#2a2e36;--card:#1b1e24;--acc:#3ecf9a;--acc-soft:#3ecf9a1c;--acc2:#e8a33d;--code:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:Iowan,Georgia,"Times New Roman",serif;letter-spacing:-.015em}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:9px 16px;font-weight:600}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--acc);padding:8px 14px;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:8px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.mark{width:26px;height:26px;border-radius:6px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 15px/1 Iowan,Georgia,serif}
+.wordmark{font-size:19px;font-weight:700;font-family:Iowan,Georgia,serif;letter-spacing:-.01em}
+.chip{display:inline-block;font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--mut);background:var(--card)}
+.chip.acc{color:var(--acc);border-color:var(--acc)}
+nav.top{margin-left:auto;display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+nav.top a{color:var(--mut);font-size:14px;padding:7px 10px;border-radius:8px}
+nav.top a:hover,nav.top a.on{color:var(--acc);background:var(--acc-soft);text-decoration:none}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:9px 16px;font-weight:600;font-size:15px}
+.btn:hover{filter:brightness(1.07);text-decoration:none}
 .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.hero{padding:56px 0 36px}
-.eyebrow{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--acc2);text-transform:uppercase}
-h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
-.lede{font-size:18px;color:var(--mut);max-width:64ch}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:26px;letter-spacing:-.02em}
-.stat span{font-size:13px;color:var(--mut)}
-h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 6px}
-.sub{color:var(--mut);margin:0 0 14px}
+.btn.sm,.btn.sm.ghost{padding:7px 13px;font-size:14px}
+.hero{padding:52px 0 10px;background:radial-gradient(800px 320px at 50% -120px,var(--acc-soft),transparent 70%)}
+.eyebrow,.kicker{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--acc2);text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,52px);line-height:1.08;margin:12px 0 10px}
+.lede{font-size:18px;color:var(--mut);max-width:68ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:26px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 14px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:25px;font-family:Iowan,Georgia,serif;letter-spacing:-.02em;color:var(--acc)}
+.stat span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block;margin-top:2px}
+h2{font-size:27px;margin:52px 0 4px;scroll-margin-top:74px}
+.kicker+h2{margin-top:6px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:78ch}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
 .scroll{overflow-x:auto}
 th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--code)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--code) 45%,transparent)}
+tbody tr:hover{background:var(--acc-soft)}
 tr:last-child td{border-bottom:none}
 code,.mono{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border-radius:6px}
+td.mono{white-space:normal;min-width:320px;max-width:360px;font-size:12px;line-height:1.35}
 td code{padding:2px 6px}
+.codebox{position:relative}
+.codebox pre{margin:0}
 pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,monospace}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.copy{position:absolute;top:8px;right:8px;font:600 12px/1 ui-monospace,Menlo,monospace;background:var(--card);color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.copy:hover{border-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
+.card:hover{transform:translateY(-2px)}
 .card h3{margin:0 0 6px;font-size:16px}
-.card .tag{font:11px/1 ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.08em}
+.card .tag{font:11px/1 ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.08em}
+.viz{display:grid;gap:16px;margin-top:14px}
+.viz .card h3{font-family:Iowan,Georgia,serif;font-size:17px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--mut);font-size:14px}
 ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
-.navlinks{display:flex;gap:14px;flex-wrap:wrap}
-.navlinks a{font-size:13px;color:var(--mut)}
-.navlinks a:hover{color:var(--acc);text-decoration:none}
-h2,h3{scroll-margin-top:74px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--acc);padding:8px 14px;border-radius:0 0 8px 0;z-index:99}
-.skip:focus{left:8px}
-a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media (max-width:640px){h1{font-size:32px}.bar{gap:6px}}
+svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-monospace,monospace;fill:var(--mut)}svg .h{font:600 11px/1 ui-monospace,monospace;fill:var(--mut)}svg .grid{stroke:var(--line);stroke-width:1}svg text.l{cursor:default}
+@media (max-width:640px){h1{font-size:32px}.bar{gap:8px}nav.top{width:100%}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a class="logo" href="/cures/">CURESuite</a><span class="chip">Survey Dataset</span>
-<nav class="navlinks" aria-label="Page sections">
-<a href="#quickstart">Quick start</a><a href="#inside">What&rsquo;s inside</a><a href="#blockmeans">Block means</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a><a href="#versions">Versions</a>
+<a class="brand" href="../"><span class="mark">C</span><span class="wordmark">CURESuite</span></a>
+<span class="chip">Dataset portal</span>
+<nav class="top" aria-label="Page sections">
+<a href="#sources">Sources</a><a href="#blockmeans">Block means</a><a href="#schema">Schema</a><a href="#inventory">Sections</a><a href="#viz">Charts</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a>
 </nav>
-<span class="chip acc">CC-BY 4.0</span><span class="chip">v1.0.0</span><a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">DOI 10.5281/zenodo.25313231</a>
-<span style="flex:1"></span><a class="btn ghost" href="https://github.com/DTL-AI/cures">View on GitHub</a>
+<a class="btn ghost sm" href="https://github.com/DTL-AI/cures">GitHub</a>
 </div></header>
 <div class="wrap" id="main">
 <section class="hero">
-<div class="eyebrow">Open, community-contributed dataset</div>
-<p class="sub" style="margin-top:6px">Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> (Morgan State University)</p>
+<div class="eyebrow">CURESuite &middot; survey dataset</div>
 <h1>CURE Survey Dataset</h1>
 <p class="lede">Eight administrations and national snapshots of the standard CURE survey instrument &mdash;
 from the 18,062-student national benchmark down to a single civil-engineering CURE at an HBCU.
 Every administration shares one tidy schema, so results stay comparable by filter and join &mdash;
-and the collection expands with each contribution.</p>
-<p><a class="btn" href="https://github.com/DTL-AI/cures/issues">Contribute an administration</a>&nbsp;
-<a class="btn ghost" href="https://github.com/DTL-AI/cures">Browse the data</a></p>
-<!-- AUTO:stats -->
-<div class="stats">
-<div class="stat"><b>674</b><span>rows in the shared schema</span></div>
-<div class="stat"><b>87</b><span>instrument items shared across sources</span></div>
-<div class="stat"><b>6</b><span>shared survey sections</span></div>
-<div class="stat"><b>18,302</b><span>student respondents across administrations</span></div>
+and the collection expands with each contribution. Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a>,
+Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/DTL-AI/cures/archive/refs/heads/main.zip">Download all files (zip)</a>
+<a class="btn ghost" href="https://github.com/DTL-AI/cures/issues">Contribute an administration</a>
 </div>
+<div class="tags">
+<a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">concept DOI 10.5281/zenodo.25313231</a>
+<span class="chip">v1.0.0</span>
+<a class="chip" href="https://github.com/DTL-AI/cures/blob/main/LICENSE.md">CC BY 4.0</a>
+</div>
+<!-- AUTO:stats -->
+<div class="stats"></div>
 <!-- /AUTO:stats -->
-
 </section>
-<h2 id="quickstart">Quick start</h2>
+
+<h2 id="quickstart"><span class="kicker" style="display:block">Quick start</span>Three lines to a comparison</h2>
 <p class="sub">Every file is one tidy CSV &mdash; one row per published number. Comparing administrations is a filter/join on <code>section</code> + <code>item_key</code>.</p>
-<pre>import pandas as pd
+<div class="codebox"><button class="copy" type="button" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(document.getElementById('qs').textContent).then(()=&gt;{this.textContent='copied';})">copy</button>
+<pre id="qs">import pandas as pd
 url = "https://raw.githubusercontent.com/DTL-AI/cures/main/data/"
-bench = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
-morgan  = pd.read_csv(url + "morgan_fall2026_ce.csv")
+bench  = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
+morgan = pd.read_csv(url + "morgan_fall2026_ce.csv")
 
 # course-elements post-course gains: HBCU civil-engineering CURE vs national benchmark
 cmp = (bench[bench.section == "course_elements"].set_index("item_key")["value"].rename("national").to_frame()
        .join(morgan[morgan.section == "course_elements"].set_index("item_key")["value"].rename("this CURE")))
-cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</pre>
-<h2 id="inside">What&rsquo;s inside</h2>
-<p class="sub">Eight administrations and national snapshots of the same instrument, each with a provenance YAML and download links.</p>
+cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</pre></div>
+
+<h2 id="sources"><span class="kicker" style="display:block">The administrations</span>What&rsquo;s inside</h2>
+<p class="sub">Each source ships a tidy CSV plus a provenance YAML (source, instrument, window, IRB basis, scale notes).</p>
 <!-- AUTO:sourcecards -->
-<div class="grid2">
-<div class="card"><span class="tag">SOURCE: BENCHMARK</span><h3>National benchmark 2015&ndash;2018</h3>
-<p class="sub">All disciplines nationally &middot; Grinnell College CURE surveys (Lopatto &amp; Jaworski 2018) &middot;
-N = 18,062 matched pre/post &middot; 380 rows across 13 sections.</p></div>
-<div class="card"><span class="tag">SOURCE: YAN_2026_TSU</span><h3>Civil engineering comparator 2026</h3>
-<p class="sub">Civil &amp; architectural engineering, Tennessee State University &middot; Yan et al. 2026 (ASCE JCED 152(4)) &middot;
-N = 159 pre / 81 post, unmatched independent-samples tests &middot; 294 rows across 7 sections.</p></div>
-</div>
+<div class="grid2"></div>
 <!-- /AUTO:sourcecards -->
 <p class="sub" style="margin-top:18px">Source comparison at a glance:</p>
 <!-- AUTO:sourcetable -->
 <!-- /AUTO:sourcetable -->
 
-<h2 id="blockmeans">Block means at a glance</h2>
+<h2 id="blockmeans"><span class="kicker" style="display:block">One-screen comparison</span>Block means at a glance</h2>
 <p class="sub">Computed live from the published CSVs &mdash; the one-screen numeric comparison across all sources. Blank means that source did not collect that block.</p>
+<div class="scroll">
 <!-- AUTO:blockmeans -->
-<p class="sub">(built by tools/build_portal.py)</p>
 <!-- /AUTO:blockmeans -->
+</div>
 
-<h2 id="schema">Schema</h2>
+<h2 id="schema"><span class="kicker" style="display:block">Shared schema</span>The columns</h2>
 <p class="sub">One row per measurement. Comparison is a filter/join: match on <code>section</code> + <code>item_key</code>, pivot on <code>measure</code>, split on <code>source</code>.</p>
-<table><tr><th>column</th><th>meaning</th></tr>
-<tr><td><code>source</code></td><td>administration: <code>benchmark</code> | <code>yan_2026_tsu</code> | future contributions</td></tr>
+<div class="scroll"><table><tr><th>column</th><th>meaning</th></tr>
+<tr><td><code>source</code></td><td>administration slug (see <a href="https://github.com/DTL-AI/cures/blob/main/dictionary/sources.json">dictionary/sources.json</a>)</td></tr>
 <tr><td><code>section</code></td><td>instrument block (attitudes, course_elements, learning_gains, overall, stem_intent, reasons, &hellip;)</td></tr>
 <tr><td><code>item</code></td><td>the source&rsquo;s own wording for the item</td></tr>
 <tr><td><code>item_key</code></td><td>canonical key aligning the same instrument item across administrations</td></tr>
-<tr><td><code>measure</code></td><td>real measure name (pre_mean, post_gain_mean, cure_mean, t, p, d, pre_percent, &hellip;)</td></tr>
+<tr><td><code>measure</code></td><td>real measure name (pre_mean, post_gain_mean, cure_mean, sure_mean, t, p, d, pre_percent, &hellip;) &mdash; <code>sure_*</code> names the SURE comparison cohort of the benchmark, a distinct published instrument, not a time point</td></tr>
 <tr><td><code>value</code></td><td>the published number</td></tr>
 <tr><td><code>n</code></td><td>per-row N where the source publishes one</td></tr>
-<tr><td><code>note</code></td><td>per-row caveat (scale, construct, test type)</td></tr></table>
-<h2 id="inventory">Section inventory</h2>
+<tr><td><code>note</code></td><td>per-row caveat (scale, construct, test type)</td></tr></table></div>
+
+<h2 id="inventory"><span class="kicker" style="display:block">Coverage</span>Section inventory</h2>
 <p class="sub">Shared sections align 1:1 across sources; source-only sections appear once.</p>
 <!-- AUTO:inventory -->
-<table><tr><th>section</th><th>benchmark items</th><th>yan items</th><th>measures (benchmark &rarr; yan)</th></tr>
-<tr><td><code>stem_intent</code></td><td>5</td><td>5</td><td class='mono'>post_count, post_percent, pre_count, pre_percent &rarr; post_percent, pre_percent</td></tr><tr><td><code>reasons</code></td><td>10</td><td>10</td><td class='mono'>count_moderate, count_not_important, count_very_important &rarr; post_mean, post_sd</td></tr><tr><td><code>course_elements</code></td><td>25</td><td>25</td><td class='mono'>post_gain_mean, post_gain_sd, pre_experience_mean, pre_experience_sd &rarr; post_mean, post_sd</td></tr><tr><td><code>learning_gains</code></td><td>21</td><td>21</td><td class='mono'>cure_mean, cure_sd, sure_mean, sure_sd &rarr; post_mean, post_sd</td></tr><tr><td><code>attitudes</code></td><td>22</td><td>22</td><td class='mono'>post_mean, pre_mean &rarr; d, p, post_mean, post_sd</td></tr><tr><td><code>overall</code></td><td>4</td><td>4</td><td class='mono'>post_mean, post_sd &rarr; post_mean, post_sd</td></tr>
-</table>
-<p class="sub" style="margin-top:14px">Source-only sections:</p>
-<table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>
-<tr><td><code>demographics_gender_pre</code></td><td>benchmark</td><td>2</td><td>4</td></tr><tr><td><code>demographics_ethnicity_pre</code></td><td>benchmark</td><td>12</td><td>24</td></tr><tr><td><code>demographics_class_standing_pre</code></td><td>benchmark</td><td>7</td><td>14</td></tr><tr><td><code>declared_major_pre</code></td><td>benchmark</td><td>2</td><td>6</td></tr><tr><td><code>declared_major_post</code></td><td>benchmark</td><td>2</td><td>6</td></tr><tr><td><code>postgrad_plans_pre</code></td><td>benchmark</td><td>12</td><td>24</td></tr><tr><td><code>postgrad_plans_post</code></td><td>benchmark</td><td>8</td><td>16</td></tr><tr><td><code>degree_aspirations</code></td><td>yan_2026_tsu</td><td>5</td><td>10</td></tr>
-</table>
 <!-- /AUTO:inventory -->
-<h2 id="viz">Visualizations</h2>
-<p class="sub">Computed directly from the published CSVs on every build: hover any bar or label for the full item wording. Cross-source bars share a scale only where the construct does (attitudes, overall); cohort and percent views are labeled as such.</p>
-<style>svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-monospace,monospace;fill:var(--mut)}svg .h{font:600 11px/1 ui-monospace,monospace;fill:var(--mut)}svg .grid{stroke:var(--line);stroke-width:1}svg text.l{cursor:default}</style>
+
+<h2 id="viz"><span class="kicker" style="display:block">Computed on every build</span>Charts</h2>
+<p class="sub">Rendered straight from the published CSVs: hover any bar or label for the exact value and full item wording. Cross-source bars share a scale only where the construct does; cohort and percent views are labeled as such.</p>
+<div class="viz">
 <!-- AUTO:charts -->
 <!-- /AUTO:charts -->
-<h2 id="cite">Cite</h2>
-<pre>% v1.0.0 version DOI: 10.5281/zenodo.25313232 (concept DOI above always resolves to latest)
+</div>
+
+<h2 id="cite"><span class="kicker" style="display:block">Citation</span>Cite this dataset</h2>
+<div class="codebox"><button class="copy" type="button" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(document.getElementById('bib').textContent).then(()=&gt;{this.textContent='copied';})">copy</button>
+<pre id="bib">% v1.0.0 version DOI: 10.5281/zenodo.25313232 (concept DOI above always resolves to latest)
 @dataset{cure_survey_dataset_2026,
   title  = {CURE Survey Dataset: community-contributed comparison administrations},
   author = {Jiang, Yuhan},
@@ -172,27 +190,39 @@ N = 159 pre / 81 post, unmatched independent-samples tests &middot; 294 rows acr
   author  = {Yan, Jing and Yang, Li and Xiong, Kaiqi and Liu, Shihui and Li, Lin},
   journal = {Journal of Civil Engineering Education}, volume = {152}, number = {4},
   pages   = {04026015}, year = {2026}, doi = {10.1061/JCEECD.EIENG-2407}
-}</pre>
-<p class="sub">Recommended citation: Jiang, Y. (2026). <i>CURE Survey Dataset</i> (v1.0.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25313231 <span style="color:var(--mut)">(the Zenodo record keeps the descriptive title; CURESuite is the community brand)</span></p>
-<h2 id="contribute">Contribute</h2>
+}</pre></div>
+<p class="sub">Recommended citation: Jiang, Y. (2026). <i>CURE Survey Dataset</i> (v1.0.0) [Dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25313231">https://doi.org/10.5281/zenodo.25313231</a> <span style="color:var(--mut)">(the Zenodo record keeps the descriptive title; CURESuite is the community brand)</span></p>
+
+<h2 id="contribute"><span class="kicker" style="display:block">Growing the benchmark</span>Contribute</h2>
 <ul>
 <li>Add any CURE-survey administration that uses the standard instrument as a new <code>source</code>.</li>
 <li>Map wording variants onto existing <code>item_key</code>s; propose new keys for new sections via PR.</li>
 <li>Keep <code>measure</code> names consistent with the column dictionary (README) so administrations stay comparable.</li>
 <li>Open a pull request or an issue &mdash; issues are the discussion home for schema questions.</li>
 </ul>
-<h2 id="versions">Versions</h2>
-<table><tr><th>version</th><th>date</th><th>contents</th><th>DOI</th></tr>
-<tr><td><code>v1.0.0</code></td><td>2026-12-16</td><td>initial release: benchmark + yan_2026_tsu, shared schema, README dictionary, CC-BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25313232">10.5281/zenodo.25313232</a> (concept: 10.5281/zenodo.25313231)</td></tr>
-<tr><td><code>main</code> (unreleased)</td><td>2026-12-17</td><td>+6 administrations (Loyola BL322, national 2014&ndash;15, MCC protein CURE, Allegheny &times;2, Morgan State civil engineering CURE Fall 2026); all files unified under <code>data/</code></td><td>next release will mint a new version DOI</td></tr></table>
+
+<h2 id="versions"><span class="kicker" style="display:block">Provenance of the pack</span>Versions</h2>
+<div class="scroll"><table><tr><th>version</th><th>date</th><th>contents</th><th>DOI</th></tr>
+<tr><td><code>v1.0.0</code></td><td>2026-12-16</td><td>initial release: benchmark + yan_2026_tsu, shared schema, README dictionary, CC-BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25313232">10.5281/zenodo.25313232</a> (concept: <a href="https://doi.org/10.5281/zenodo.25313231">10.5281/zenodo.25313231</a>)</td></tr>
+<tr><td><code>main</code> (unreleased)</td><td>2026-12-18</td><td>+6 administrations (Loyola BL322, national 2014&ndash;15, MCC protein CURE, Allegheny &times;2, Morgan State civil engineering CURE Fall 2026); all files unified under <code>data/</code>; portal split into ecosystem home + this dataset portal</td><td>next release will mint a new version DOI</td></tr></table>
 </div>
 <footer><div class="wrap">
 <!-- AUTO:updated -->
 <p></p>
 <!-- /AUTO:updated -->
-<p>License: CC-BY 4.0 for this pack (see LICENSE). Third-party terms: Grinnell survey instruments (ROLE/SURE/CURE/RISC family) are CC BY-NC-SA 4.0
+<p>Part of <a href="../">CURESuite</a> — Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.
+License: CC BY 4.0 for this pack (see LICENSE). Third-party terms: Grinnell survey instruments (ROLE/SURE/CURE/RISC family) are CC BY-NC-SA 4.0
 (<a href="https://sure.sites.grinnell.edu/cure-survey/">linked, not redistributed</a>); the Yan et al. paper is &copy; ASCE and cited via DOI.
 Statistics compiled from the published sources; see the README verification log.</p>
 </div></footer>
+<script>
+// nav highlight: mark the section currently in view
+(function(){if(!("IntersectionObserver" in window))return;
+var links=[].slice.call(document.querySelectorAll("nav.top a"));
+var map={};links.forEach(function(a){var id=a.getAttribute("href").slice(1);var s=document.getElementById(id);if(s)map[id]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var a=map[e.target.id];if(!a)return;
+if(e.isIntersecting){links.forEach(function(l){l.classList.remove("on");});a.classList.add("on");}});},{rootMargin:"-30% 0px -60% 0px"});
+Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});})();
+</script>
 </body>
 </html>

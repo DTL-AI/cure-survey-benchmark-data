@@ -10,14 +10,17 @@ Output:  docs/dataset/index.html
 The portal page is a designed artifact: its look lives in templates/portal_template.html and is
 only changed deliberately. The computed regions (stats cards, source cards, section inventory)
 are refilled from the data on every run, and .github/workflows/portal-update.yml runs this on
-every push that touches data or the registry. Charts inside the template are static by design;
-extend them in the template when a new administration needs a new panel.
+every push that touches data or the registry. Chart panels are computed from the data on every
+run, so a new administration appears in the charts automatically (uncollected measures render
+as an em dash).
 """
 import csv, html, json, os, collections, re, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 COLS = ["source", "section", "item", "item_key", "measure", "value", "n", "note"]
+RAW = "https://github.com/DTL-AI/cures/raw/main/"
+BLOB = "https://github.com/DTL-AI/cures/blob/main/"
 
 
 def load_registry():
@@ -62,7 +65,7 @@ def hbar_svg(rows, series, maxv=5, width=800, label_w=320, top=26, bar_h=5, gap=
     """Flat horizontal grouped-bar chart; rows = [(label, [v per series])].
     Labels carry a <title> tooltip with the full item wording; value columns sit right of the plot."""
     s = len(series)
-    val_area = 44 * s
+    val_area = 52 * s
     plot_x0, plot_x1 = label_w, width - val_area
     scale = (plot_x1 - plot_x0) / float(maxv)
     rh = s * bar_h + (s - 1) * gap + 8
@@ -74,19 +77,22 @@ def hbar_svg(rows, series, maxv=5, width=800, label_w=320, top=26, bar_h=5, gap=
         out.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{height-8}" class="grid"/>')
         out.append(f'<text x="{x:.1f}" y="{height-8}" class="v" text-anchor="middle">{k}</text>')
     for k, (name, _op) in enumerate(series):
-        out.append(f'<text x="{plot_x1 + 16 + k*44}" y="14" class="h">{html.escape(name)}</text>')
+        out.append(f'<text x="{plot_x1 + 16 + k*52}" y="14" class="h">{html.escape(name)}</text>')
     for i, (label, vals) in enumerate(rows):
         y = top + i * rh
         disp = label if len(label) <= 52 else label[:49] + "…"
         out.append(f'<text x="{label_w-8}" y="{y+rh/2+3}" text-anchor="end" class="l">'
                    f'<title>{html.escape(label)}</title>{html.escape(disp)}</text>')
         for k, (_name, op) in enumerate(series):
-            v = vals[k] if k < len(vals) else 0
+            v = vals[k] if k < len(vals) else None
+            if v is None:
+                out.append(f'<text x="{plot_x1+16+k*52}" y="{y+rh/2+3}" class="v">&mdash;</text>')
+                continue
             w = max(0.0, v * scale)
             out.append(f'<rect x="{plot_x0}" y="{y+4+k*(bar_h+gap):.1f}" width="{w:.1f}" '
                        f'height="{bar_h}" fill="var(--acc)" opacity="{op}" rx="2">'
                        f'<title>{html.escape(series[k][0])}: {v}</title></rect>')
-            out.append(f'<text x="{plot_x1+16+k*44}" y="{y+rh/2+3}" class="v">{v:.2f}</text>')
+            out.append(f'<text x="{plot_x1+16+k*52}" y="{y+rh/2+3}" class="v">{v:.2f}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -109,61 +115,75 @@ def mean_of(by_src, src, section, measure):
 
 
 def chart_panels(by_src, reg):
+    """One panel per comparison, computed across EVERY source (not a hardcoded pair).
+    Missing measures render as an em dash, so uncollected blocks stay honest."""
     panels = []
     lab = {e["source"]: html.unescape(e["label"]) for e in reg}
     il = item_labels(by_src)
-    # P1 attitudes pre/post, benchmark vs Yan
-    a_b, a_y = mean_of(by_src, "benchmark", "attitudes", "pre_mean"), mean_of(by_src, "yan_2026_tsu", "attitudes", "pre_mean")
-    a_bp, a_yp = mean_of(by_src, "benchmark", "attitudes", "post_mean"), mean_of(by_src, "yan_2026_tsu", "attitudes", "post_mean")
-    keys = list(a_b) or list(a_bp)
-    rows = [(il.get(("attitudes", k), k), [v if v is not None else 0 for v in
-            (a_b.get(k), a_bp.get(k), a_y.get(k, 0), a_yp.get(k, 0))]) for k in keys]
-    panels.append(("Attitudes: pre &rarr; post mean (0&ndash;5)",
-                   hbar_svg(rows, [("B-pre", .5), ("B-post", .95), ("Y-pre", .5), ("Y-post", .95)])))
-    # P2 stem intent percent pre/post per source
-    srows = []
-    for src in by_src:
-        pre, post = mean_of(by_src, src, "stem_intent", "pre_percent"), mean_of(by_src, src, "stem_intent", "post_percent")
-        if pre or post:
-            srows.append((lab.get(src, src), [sum(pre.values()) / len(pre) if pre else 0,
-                                              sum(post.values()) / len(post) if post else 0]))
-    if srows:
-        panels.append(("STEM intent: pre &rarr; post percent, by source", hbar_svg(srows, [("pre", .5), ("post", .95)], maxv=100)))
-    # P3 learning gains CURE vs SURE cohort means (benchmark)
-    cg, sg = mean_of(by_src, "benchmark", "learning_gains", "cure_mean"), mean_of(by_src, "benchmark", "learning_gains", "sure_mean")
+    order = [e["source"] for e in reg if e["source"] in by_src]
+
+    def avg(d):
+        return sum(d.values()) / len(d) if d else None
+
+    def per_source_pair(section, m1, m2):
+        rows = []
+        for s in order:
+            a = avg(mean_of(by_src, s, section, m1))
+            b = avg(mean_of(by_src, s, section, m2))
+            if a is not None or b is not None:
+                rows.append((lab.get(s, s), [a, b]))
+        return rows
+
+    rows = per_source_pair("attitudes", "pre_mean", "post_mean")
+    if rows:
+        panels.append(("Attitudes: pre &rarr; post mean, by source (0&ndash;5)",
+                       hbar_svg(rows, [("pre", .5), ("post", .95)])))
+    rows = per_source_pair("course_elements", "pre_experience_mean", "post_gain_mean")
+    if rows:
+        panels.append(("Course elements: pre-existing experience &rarr; post-course gain (0&ndash;5)",
+                       hbar_svg(rows, [("pre-exp", .5), ("post-gain", .95)])))
+    rows = per_source_pair("stem_intent", "pre_percent", "post_percent")
+    if rows:
+        panels.append(("STEM intent: pre &rarr; post percent, by source",
+                       hbar_svg(rows, [("pre", .5), ("post", .95)], maxv=100)))
+    cg = mean_of(by_src, "benchmark", "learning_gains", "cure_mean")
+    sg = mean_of(by_src, "benchmark", "learning_gains", "sure_mean")
     gkeys = list(cg) or list(sg)
     if gkeys:
-        rows = [(il.get(("learning_gains", k), k), [cg.get(k, 0), sg.get(k, 0)]) for k in gkeys]
-        panels.append(("Learning gains: CURE vs SURE cohort means (benchmark)", hbar_svg(rows, [("CURE", .95), ("SURE", .5)])))
-    # P4 overall post means, benchmark vs Yan
-    ob, oy = mean_of(by_src, "benchmark", "overall", "post_mean"), mean_of(by_src, "yan_2026_tsu", "overall", "post_mean")
-    okeys = list(ob) or list(oy)
-    if okeys:
-        rows = [(il.get(("overall", k), k), [ob.get(k, 0), oy.get(k, 0)]) for k in okeys]
-        panels.append(("Overall post-course means, benchmark vs Yan", hbar_svg(rows, [("benchmark", .95), ("yan", .5)])))
+        rows = [(il.get(("learning_gains", k), k), [cg.get(k), sg.get(k)]) for k in gkeys]
+        panels.append(("Learning gains: CURE vs SURE cohort means (benchmark only)",
+                       hbar_svg(rows, [("CURE", .95), ("SURE", .5)])))
+    rows = []
+    for s in order:
+        v = avg(mean_of(by_src, s, "overall", "post_mean"))
+        if v is not None:
+            rows.append((lab.get(s, s), [v]))
+    if len(rows) > 1:
+        panels.append(("Overall post-course mean rating, by source (0&ndash;5)",
+                       hbar_svg(rows, [("post", .95)])))
     return panels
 
 
-def source_table(by_src, reg, yamls):
-    rows = ['<table><tr><th>source</th><th>administration</th><th>type / discipline</th><th>term</th>'
+def source_table(by_src, reg, yamls, src_files):
+    rows = ['<div class="scroll"><table><tr><th>source</th><th>administration</th><th>type / discipline</th><th>term</th>'
             '<th>N</th><th>rows</th><th>sections</th></tr>']
     for e in reg:
         s = e["source"]
         if s not in by_src:
             continue
         meta = yamls.get(s, {})
-        rows.append(f"<tr><td><code>{s}</code></td><td>{html.unescape(e['label'])}</td>"
+        rel = src_files.get(s, "")
+        slug = f'<a href="{BLOB}{rel}"><code>{s}</code></a>' if rel else f"<code>{s}</code>"
+        rows.append(f"<tr><td>{slug}</td><td>{html.unescape(e['label'])}</td>"
                     f"<td>{html.escape(meta.get('institution_type', ''))} &middot; {html.escape(meta.get('discipline', ''))}</td>"
                     f"<td>{html.escape(meta.get('term', ''))}</td>"
                     f"<td>{meta.get('n_pre', '')}&nbsp;/&nbsp;{meta.get('n_post', '')}</td>"
                     f"<td>{len(by_src[s])}</td><td>{len({r['section'] for r in by_src[s]})}</td></tr>")
-    rows.append("</table>")
+    rows.append("</table></div>")
     return "".join(rows)
 
 
 def fill(template, by_src, src_order, reg, yamls, src_files):
-    RAW = "https://github.com/DTL-AI/cures/raw/main/"
-    BLOB = "https://github.com/DTL-AI/cures/blob/main/"
     # --- stats ---
     present = collections.defaultdict(set)
     for s in src_order:
@@ -174,7 +194,8 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
     total_rows = sum(len(v) for v in by_src.values())
     total_n = sum(int(e.get("n_respondents", 0)) for e in reg if e["source"] in by_src)
     stats = ['<div class="stats">']
-    for big, lab in [(f"{total_rows:,}", "rows in the shared schema"),
+    for big, lab in [(str(len(src_order)), "administrations &amp; national snapshots"),
+                     (f"{total_rows:,}", "rows in the shared schema"),
                      (str(shared_items), "instrument items shared across sources"),
                      (str(shared_sections), "shared survey sections"),
                      (f"{total_n:,}", "student respondents across administrations")]:
@@ -241,7 +262,7 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
     template = swap(template, "blockmeans", "\n".join(bm))
     # --- inventory ---
     inv = ['<div class="scroll"><table><tr><th>section</th>' + "".join(f"<th>{s} items</th>" for s in src_order)
-           + f"<th>measures ({' &rarr; '.join(src_order)})</th></tr>"]
+           + "<th>measures</th></tr>"]
     for sec in sorted({r["section"] for r in sum(by_src.values(), [])}):
         cells = []
         msets = []
@@ -250,8 +271,12 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
             cells.append(f"<td>{len({r['item_key'] for r in rs})}</td>" if rs else "<td>&mdash;</td>")
             ms = sorted({r["measure"] for r in rs})
             msets.append(", ".join(ms) if ms else "")
+        # measures: union across sources (per-source nuance lives in the README dictionary;
+        # per-source item coverage is visible in the count columns)
+        allm = sorted({m.strip() for mset in msets for m in mset.split(",") if m.strip()})
+        mstr = ", ".join(allm) if allm else "&mdash;"
         inv.append(f"<tr><td><code>{sec}</code></td>" + "".join(cells)
-                   + f"<td class='mono'>{' &rarr; '.join(m for m in msets if m)}</td></tr>")
+                   + f"<td class='mono'>{mstr}</td></tr>")
     inv.append("</table></div>")
     inv.append('<p class="sub" style="margin-top:14px">Source-only sections:</p>')
     inv.append('<div class="scroll"><table><tr><th>section</th><th>source</th><th>items</th><th>rows</th></tr>')
@@ -264,7 +289,7 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
     inv.append("</table></div>")
     template = swap(template, "inventory", "\n".join(inv))
     # --- source comparison table ---
-    template = swap(template, "sourcetable", source_table(by_src, reg, yamls))
+    template = swap(template, "sourcetable", source_table(by_src, reg, yamls, src_files))
     # --- chart panels (computed, so new administrations appear automatically) ---
     cards = []
     for title, svg in chart_panels(by_src, reg):
