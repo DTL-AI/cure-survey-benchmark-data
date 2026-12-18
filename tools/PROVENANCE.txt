@@ -1,0 +1,1 @@
+sloplint.mjs is vendored from nutlope/hallmark (MIT); see https://github.com/nutlope/hallmark

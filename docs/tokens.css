@@ -1,0 +1,17 @@
+/* CURESuite design tokens — single source of truth for both portals.
+   Color roles (WCAG-verified 2026-12-18, see docs/brand/BRAND-DECISIONS.md):
+   orange #ff6a1f = identity FILL on light grounds only (2.72:1 as text on paper; never text-on-light)
+   teal  #0e6f5c = functional text accent on paper (5.79:1)   mint #3ecf9a = accent text on ink (7.66:1)
+   Mark: Node-Arc C (seven dots, six rings + one orange spine node), hue-independent via currentColor. */
+:root{--bg:#faf9f7;--ink:#16181d;--mut:#5b6472;--line:#e4e0d8;--card:#fffefb;--acc:#0e6f5c;--acc-soft:#0e6f5c14;--acc2:#b45309;--code:#f1efe9;--brand:#ff6a1f;--display:Iowan,Georgia,"Times New Roman",serif;--shadow:0 1px 2px rgba(20,20,20,.05),0 8px 24px rgba(20,20,20,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#e8e6e1;--mut:#9aa3b0;--line:#2a2e36;--card:#1b1e24;--acc:#3ecf9a;--acc-soft:#3ecf9a1c;--acc2:#e8a33d;--code:#22262e;--brand:#ff6a1f;--display:Iowan,Georgia,"Times New Roman",serif;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+/* a11y floor: focus ring, reduced motion, horizontal overflow */
+a:focus-visible,button:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html,body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* print stylesheet: researchers archive the tables */
+@media print{header,.bar nav,nav.top,.cta,.btn,.copy,.skip{display:none !important}body{background:#fff;color:#000}a{color:#000;text-decoration:underline}.card,.stat,table{box-shadow:none;border:1px solid #999}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--acc);padding:8px 16px;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:8px}
