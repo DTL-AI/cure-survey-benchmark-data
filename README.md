@@ -1,6 +1,6 @@
 # CURESuite
 
-**CURESuite** — the open-source ecosystem for Course-based Undergraduate Research Experiences: community-contributed benchmark data today, CURE designs and instructional materials tomorrow.
+**CURESuite** — the open ecosystem for Course-based Undergraduate Research Experiences: community-contributed benchmark survey data, CURE course designs, and instructional materials — openly licensed, citable by DOI, built in the open.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25313231.svg)](https://doi.org/10.5281/zenodo.25313231)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE.md)
@@ -27,11 +27,9 @@ schema**, so any two administrations are comparable by a filter and a join.
 CURESuite connects four layers, each citable and openly licensed:
 
 1. **Survey instrument** — the standard CURE survey questionnaire (Grinnell College CURE surveys, © 2005–18 Grinnell College, CC BY-NC-SA 4.0): <https://sure.sites.grinnell.edu/cure-survey/> (linked, not redistributed).
-2. **Survey dataset** (this repository) — eight administrations on one tidy schema: <https://doi.org/10.5281/zenodo.25313231>.
+2. **Survey dataset** (this repository) — the *CURE Survey Dataset* documented below.
 3. **Course design & instructional materials** — e.g., an introduction-to-civil-engineering CURE at an HBCU: <https://doi.org/10.5281/zenodo.25314714>.
-4. **Contributions** — any administration using the standard instrument joins the benchmark by pull request; CI validates every file and regenerates the portal on each data push.
-
-Front door: <https://dtl-ai.github.io/cures/> · Dataset portal: <https://dtl-ai.github.io/cures/dataset/>
+4. **Contributions** — further administrations join by pull request; further course designs as new DOI-bearing records.
 
 ## Quick start
 
@@ -48,8 +46,7 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE
 ```
 
 Every file is one CSV with columns `source, section, item, item_key, measure, value, n, note`
-— one row per published number. The shared canonical items are joinable across files on
-`section` + `item_key`.
+— one row per published number.
 
 ## Contents
 
@@ -108,9 +105,16 @@ collection window, IRB basis, scale notes, access conditions).
    quasi-identifier at this class size, and consent promised aggregate reporting).
    Contact the curator for access.
 
-Survey instruments (pre-course, post-course, annotated, instructor form) are public
-under CC BY-NC-SA 4.0 (© 2005–18 Grinnell College) at
-<https://sure.sites.grinnell.edu/cure-survey/> and are not bundled here.
+The survey instrument — pre-course, post-course, annotated, instructor forms; linked
+above, not bundled here — belongs to a family developed by Lopatto and colleagues at
+Grinnell College: the **Research on Learning and Education (ROLE) Survey** (general
+science courses), the **Survey of Undergraduate Research Experiences (SURE)**
+(undergraduate research students), the **Classroom Undergraduate Research Experience
+(CURE) survey** (CURE courses), and the **Research on the Integrated Science Curriculum
+(RISC)** longitudinal survey. This dataset is built on the CURE survey; `sure_*`
+measures and "CURE-vs-SURE" labels in the benchmark files name the SURE cohort as
+published in the source — they are distinct instruments, not naming drift, and are kept
+verbatim.
 
 ## Column dictionary (shared schema)
 
@@ -131,7 +135,8 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
 - `measure`: the real name of the number in `value`. Common ones:
   `pre_mean`/`post_mean` (attitudes); `pre_experience_mean`/`post_gain_mean` (course
   elements — pre is experience, post is gain); `cure_mean`/`sure_mean` (benchmark
-  learning gains — CURE-vs-SURE cohorts, **not** two time points);
+  learning gains — CURE cohort vs the Survey of Undergraduate Research Experiences
+  (SURE) comparison cohort, **not** two time points);
   `post_mean`/`post_sd` (overall, Yan tables); `pre_percent`/`post_percent`,
   `pre_count`/`post_count` (stem intent); `count_*` (reasons, 1–3 scale);
   `t`/`p`/`d` (Yan unmatched-cohort tests). Each file's YAML lists its full measure set.
@@ -162,8 +167,7 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
   civil-engineering course differs — use Yan et al. (2026) and Morgan (2026) as the
   closest civil-engineering comparators and the benchmark as general-STEM context.
 - Yan's and Morgan's pre/post tests are unmatched-cohort comparisons (Morgan also
-  reports a 15-pair matched analysis); benchmark `learning_gains` measures are
-  `cure_*` vs `sure_*` cohorts, not two time points.
+  reports a 15-pair matched analysis).
 - Where a source publishes only post-course means, report within-course comparisons
   descriptively or with matched tests.
 
@@ -184,8 +188,8 @@ request.
    [`dictionary/sources.json`](dictionary/sources.json) so the portal renders its card.
 4. Validate locally: `python tools/validate_administration.py data/<source>.csv`.
 5. Open a pull request. Merged administrations enter the next tagged release; the
-   Zenodo GitHub integration mints a new version; the portal page is regenerated by CI
-   on every data push.
+   Zenodo GitHub integration mints a new version; the dataset portal is regenerated by
+   CI on every data push.
 
 Institution-specific instrument blocks are out of scope for the shared schema — keep
 them in your own repository/DOI (see CONTRIBUTING.md).
@@ -195,13 +199,20 @@ them in your own repository/DOI (see CONTRIBUTING.md).
 | Version | Date | Contents | DOI |
 |---|---|---|---|
 | v1.0.0 | 2026-12-16 | Initial release: national benchmark + Yan comparator, shared schema | [10.5281/zenodo.25313232](https://doi.org/10.5281/zenodo.25313232) |
-| main (unreleased) | 2026-12-17 | +6 administrations (Loyola, national 2014–15, MCC, Allegheny ×2, Morgan CE CURE); all files unified under `data/` | next release |
+| main (unreleased) | 2026-12-18 | +6 administrations (Loyola, national 2014–15, MCC, Allegheny ×2, Morgan CE CURE); all files unified under `data/`; portal split into ecosystem home + dataset portal | next release (v1.1.0) |
 
-## Reuse
+This repository was created as `cure-survey-benchmark-data`; GitHub redirects the old
+name to [`DTL-AI/cures`](https://github.com/DTL-AI/cures).
 
-Derived aggregate numbers carry no copyright of their own; this pack is released under
-CC-BY 4.0 (see [LICENSE](LICENSE.md)); attribution to the sources above is requested.
+## Reuse & citation
+
+Derived aggregate numbers carry no copyright of their own; the dataset is released
+under CC-BY 4.0 (see [LICENSE](LICENSE.md)), with attribution to the sources above
+requested. Third-party terms: Grinnell instruments CC BY-NC-SA 4.0; Yan et al. © ASCE,
+cite by DOI. Course designs and instructional materials: CC BY-NC-SA 4.0.
+
 Recommended citation: Jiang, Y. (2026). *CURE Survey Dataset* (v1.0.0) [Dataset].
 Zenodo. <https://doi.org/10.5281/zenodo.25313231>. (The Zenodo record keeps the
-descriptive title; CURESuite is the community brand.) The Grinnell survey instruments
-remain CC BY-NC-SA 4.0; the ASCE paper is not redistributed.
+descriptive title; CURESuite is the community brand.)
+
+Part of [CURESuite](https://dtl-ai.github.io/cures/).
