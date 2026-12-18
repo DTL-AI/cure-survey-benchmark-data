@@ -10,6 +10,6 @@ n_post: 17168                              # post-survey respondents; 18,062 mat
 license: CC-BY-4.0
 contact: "https://dtl-ai.github.io/cures/"
 note: >-
-  National CURE Benchmark statistics, Grinnell College SURE surveys
+  National CURE Benchmark statistics, Grinnell College CURE surveys
   (Lopatto & Jaworski 2018). Per-item n varies by question and is blank in the
   CSV where the source tables report it only at cohort level.
