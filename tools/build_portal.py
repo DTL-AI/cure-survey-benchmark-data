@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Regenerate docs/index.html (the public portal) from every administration CSV in the repo.
+"""Regenerate docs/dataset/index.html (the public dataset portal) from every administration CSV in the repo.
 
 Run:  python tools/build_portal.py
 Inputs:  *.csv at repo root, data/*.csv submissions, dictionary/sources.json (registry of
          source labels/descriptions/respondent counts), templates/portal_template.html (the
          visual design, with AUTO markers around the computed regions).
-Output:  docs/index.html
+Output:  docs/dataset/index.html
 
 The portal page is a designed artifact: its look lives in templates/portal_template.html and is
 only changed deliberately. The computed regions (stats cards, source cards, section inventory)
@@ -299,7 +299,8 @@ def main():
     with open(os.path.join(ROOT, "templates", "portal_template.html"), encoding="utf-8") as fh:
         template = fh.read()
     out = fill(template, by_src, src_order, reg, yamls, src_files)
-    dst = os.path.join(ROOT, "docs", "index.html")
+    dst = os.path.join(ROOT, "docs", "dataset", "index.html")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(out)
     print(f"wrote {dst}: {len(out)} bytes, sources={src_order}")
