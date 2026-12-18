@@ -84,7 +84,8 @@ def hbar_svg(rows, series, maxv=5, width=800, label_w=320, top=26, bar_h=5, gap=
     height = top + rh * len(rows) + 8
     out = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="'
            + html.escape(" vs ".join(n for n, _ in series)) + '">']
-    for k in range(int(maxv) + 1):
+    step = 1 if maxv <= 10 else (20 if maxv <= 100 else 50)
+    for k in range(0, int(maxv) + 1, step):
         x = plot_x0 + k * scale
         out.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{height-8}" class="grid"/>')
         out.append(f'<text x="{x:.1f}" y="{height-8}" class="v" text-anchor="middle">{k}</text>')
