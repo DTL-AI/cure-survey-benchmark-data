@@ -163,8 +163,9 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
 ## Caveats for use
 
 - Benchmark populations are biology/chemistry-dominated intro courses; a required
-  civil-engineering course differs — use Yan et al. (2026) and Morgan (2026) as the
-  closest civil-engineering comparators and the benchmark as general-STEM context.
+  civil-engineering course differs — use the Yan et al. (2026) TSU administration and
+  the Morgan State Fall-2026 administration (this dataset) as the closest
+  civil-engineering comparators and the benchmark as general-STEM context.
 - Yan's and Morgan's pre/post tests are unmatched-cohort comparisons (Morgan also
   reports a 15-pair matched analysis).
 - Where a source publishes only post-course means, report within-course comparisons
