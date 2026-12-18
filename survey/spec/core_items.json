@@ -1,0 +1,429 @@
+{
+ "spec_version": 1,
+ "instrument": "CURE survey (Lopatto/Jaworski, Grinnell College), CC BY-NC-SA 4.0; the instrument is not owned by this repository",
+ "scales": {
+  "sd_sa": {
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": {
+    "1": "Strongly disagree",
+    "2": "Disagree",
+    "3": "Neutral",
+    "4": "Agree",
+    "5": "Strongly agree"
+   }
+  },
+  "ce_pre": {
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": {
+    "1": "No experience",
+    "2": "Little experience",
+    "3": "Some experience",
+    "4": "Much experience",
+    "5": "Mastered"
+   },
+   "note": "Official CURE pre-course anchors (1 = no experience to 5 = mastered)."
+  },
+  "ce_post": {
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": {
+    "1": "None",
+    "2": "Little",
+    "3": "Some",
+    "4": "Much",
+    "5": "Extensive"
+   },
+   "note": "Post-course experience framing (none to extensive); maps ordinally None=1..Extensive=5 (see morgan_fall2026_ce.yaml scale_note)."
+  },
+  "gains": {
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": {
+    "1": "No gain",
+    "2": "Very small gain",
+    "3": "Moderate gain",
+    "4": "Large gain",
+    "5": "Very large gain"
+   },
+   "note": "Gain anchors per the instrument family: 1 = no/very small gain to 5 = very large gain. Intermediate labels are editable per administration via an extension spec."
+  }
+ },
+ "linking": {
+  "pre": {
+   "question": "Create a unique sentence that only you will know (for example, about your favorite food and a pet's name). You will enter this same sentence on the post-course survey so we can match your two responses. Screenshot or save it; without it your responses can only be reported as anonymous aggregates.",
+   "type": "text"
+  },
+  "post": {
+   "question": "Enter the unique sentence you created on the pre-course survey (exactly as you wrote it). If you did not complete the pre-course survey, enter the word NONE.",
+   "type": "text"
+  }
+ },
+ "stem_intent": {
+  "question": "Considering Science Major (excludes those already science majors): what are the chances you will major in a science field?",
+  "options": [
+   "Definitely yes",
+   "It is likely",
+   "I'm not sure",
+   "It is unlikely",
+   "Definitely no"
+  ],
+  "option_keys": [
+   "definitely_yes",
+   "likely",
+   "not_sure",
+   "unlikely",
+   "definitely_no"
+  ],
+  "note": "Benchmark wording. Courses commonly re-word this toward STEM; override `question` in the course extension spec so the text is identical on the pre and post forms."
+ },
+ "sections": {
+  "attitudes": {
+   "title": "Attitudes",
+   "items": [
+    {
+     "item_key": "accumulation_facts",
+     "text": "Science is essentially an accumulation of facts, rules, and formulas"
+    },
+    {
+     "item_key": "all_theories_equal",
+     "text": "Since nothing in science is known for certain, all theories are equally valid"
+    },
+    {
+     "item_key": "can_do_well",
+     "text": "I can do well in science courses"
+    },
+    {
+     "item_key": "creativity_not_role",
+     "text": "Creativity does not play a role in science"
+    },
+    {
+     "item_key": "experts_disagree_facts",
+     "text": "When experts disagree on a science question, it's because they don't know all the facts yet"
+    },
+    {
+     "item_key": "explaining_helps",
+     "text": "Explaining science ideas to others has helped me understand the ideas better"
+    },
+    {
+     "item_key": "failed_experiment_failure",
+     "text": "If an experiment shows that something doesn't work, the experiment was a failure"
+    },
+    {
+     "item_key": "follow_personal_experience",
+     "text": "When scientific results conflict with my personal experience, I follow my experience in making choices"
+    },
+    {
+     "item_key": "forget_facts_thinking_skills",
+     "text": "Even if I forget the facts, I'll still be able to use thinking skills learned in science"
+    },
+    {
+     "item_key": "instructor_structures",
+     "text": "Main job of the instructor is to structure the work so that we can learn it ourselves"
+    },
+    {
+     "item_key": "instructors_tell_us",
+     "text": "I wish science instructors would just tell us what we need to know so we can learn it"
+    },
+    {
+     "item_key": "know_results_before",
+     "text": "Scientists know what the results of their experiments will be before they start"
+    },
+    {
+     "item_key": "lab_confirm",
+     "text": "Lab experiments are used to confirm information studied in science class"
+    },
+    {
+     "item_key": "non_major_should_not_take",
+     "text": "Students who do not major/concentrate in science should not have to take science courses"
+    },
+    {
+     "item_key": "only_experts_qualified",
+     "text": "Only scientific experts are qualified to make judgments on scientific issues"
+    },
+    {
+     "item_key": "personal_satisfaction",
+     "text": "I get personal satisfaction when I solve a scientific problem by figuring it out myself"
+    },
+    {
+     "item_key": "play_with_statistics",
+     "text": "Scientists play with statistics to support their own ideas"
+    },
+    {
+     "item_key": "rely_on_results",
+     "text": "You can rely on scientific results to be true and correct"
+    },
+    {
+     "item_key": "science_not_connected",
+     "text": "Science is not connected to non-science fields such as history, literature, economics, or art"
+    },
+    {
+     "item_key": "straight_line_method",
+     "text": "Real scientists don't follow the scientific method in a straight line"
+    },
+    {
+     "item_key": "too_much_emphasis",
+     "text": "There is too much emphasis in science classes on figuring things out for yourself"
+    },
+    {
+     "item_key": "writing_helpful",
+     "text": "The process of writing in science is helpful for understanding scientific ideas"
+    }
+   ],
+   "scale": "sd_sa",
+   "pre": true,
+   "post": true,
+   "intro": "For each statement, indicate how much you agree or disagree with it. There are no right or wrong answers."
+  },
+  "course_elements": {
+   "title": "Course Elements",
+   "items": [
+    {
+     "item_key": "analyze_data",
+     "text": "Analyze data"
+    },
+    {
+     "item_key": "collect_data",
+     "text": "Collect data"
+    },
+    {
+     "item_key": "computer_modeling",
+     "text": "Computer modeling"
+    },
+    {
+     "item_key": "critique_peers",
+     "text": "Critique work of other students"
+    },
+    {
+     "item_key": "discuss_readings",
+     "text": "Discuss reading materials in class"
+    },
+    {
+     "item_key": "instructor_structured_project",
+     "text": "A least one project assigned and structured by instructor"
+    },
+    {
+     "item_key": "lab_no_one_knows",
+     "text": "Lab or project where no one knows the outcome"
+    },
+    {
+     "item_key": "lab_notebook",
+     "text": "Maintain lab notebook"
+    },
+    {
+     "item_key": "lab_only_instructor_knows",
+     "text": "Lab or project where only instructor knows outcome"
+    },
+    {
+     "item_key": "listen_lectures",
+     "text": "Listen to lectures"
+    },
+    {
+     "item_key": "present_oral",
+     "text": "Present results orally"
+    },
+    {
+     "item_key": "present_posters",
+     "text": "Present posters"
+    },
+    {
+     "item_key": "present_written",
+     "text": "Present results in written papers or reports"
+    },
+    {
+     "item_key": "problem_sets",
+     "text": "Work on problem sets"
+    },
+    {
+     "item_key": "read_primary_lit",
+     "text": "Read primary scientific literature"
+    },
+    {
+     "item_key": "read_textbook",
+     "text": "Read a textbook"
+    },
+    {
+     "item_key": "responsible_for_part",
+     "text": "Become responsible for a part of the project"
+    },
+    {
+     "item_key": "scripted_lab_known_outcome",
+     "text": "Scripted lab or project where students know outcome"
+    },
+    {
+     "item_key": "student_design_project",
+     "text": "A project entirely of student design"
+    },
+    {
+     "item_key": "student_input_project",
+     "text": "A project where students have input into process or topic"
+    },
+    {
+     "item_key": "tests_in_class",
+     "text": "Take tests in class"
+    },
+    {
+     "item_key": "work_individually",
+     "text": "Work individually"
+    },
+    {
+     "item_key": "work_small_groups",
+     "text": "Work in small groups"
+    },
+    {
+     "item_key": "work_whole_class",
+     "text": "Work as a whole class"
+    },
+    {
+     "item_key": "write_proposal",
+     "text": "Write a research proposal"
+    }
+   ],
+   "scale_pre": "ce_pre",
+   "scale_post": "ce_post",
+   "pre": true,
+   "post": true,
+   "intro_pre": "Indicate your experience with each type of activity BEFORE this course, from 1 (no experience) to 5 (mastered).",
+   "intro_post": "Indicate how much of each type of activity was in this course, from none to extensive."
+  },
+  "learning_gains": {
+   "title": "Learning Gains",
+   "items": [
+    {
+     "item_key": "analyze_data_info",
+     "text": "Ability to analyze data and other information"
+    },
+    {
+     "item_key": "assertions_require_evidence",
+     "text": "Understanding that scientific assertions require supporting evidence"
+    },
+    {
+     "item_key": "career_path_clarification",
+     "text": "Clarification of a career path"
+    },
+    {
+     "item_key": "ethical_conduct",
+     "text": "Learning ethical conduct"
+    },
+    {
+     "item_key": "integrate_theory_practice",
+     "text": "Ability to integrate theory and practice"
+    },
+    {
+     "item_key": "interpret_results",
+     "text": "Skill in interpretation of results"
+    },
+    {
+     "item_key": "knowledge_constructed",
+     "text": "Understanding how knowledge is constructed"
+    },
+    {
+     "item_key": "lab_techniques",
+     "text": "Learning laboratory techniques"
+    },
+    {
+     "item_key": "learning_community",
+     "text": "Becoming part of a learning community"
+    },
+    {
+     "item_key": "oral_presentation_skill",
+     "text": "Skill in how to give an effective oral presentation"
+    },
+    {
+     "item_key": "read_understand_primary_lit",
+     "text": "Ability to read and understand primary literature"
+    },
+    {
+     "item_key": "readiness_demanding",
+     "text": "Readiness for more demanding research"
+    },
+    {
+     "item_key": "science_writing_skill",
+     "text": "Skill in science writing"
+    },
+    {
+     "item_key": "scientists_real_problems",
+     "text": "Understanding how scientists work on real problems"
+    },
+    {
+     "item_key": "scientists_think",
+     "text": "Understanding how scientists think"
+    },
+    {
+     "item_key": "self_confidence",
+     "text": "Self-confidence"
+    },
+    {
+     "item_key": "teacher_potential_confidence",
+     "text": "Confidence in my potential as a teacher"
+    },
+    {
+     "item_key": "tolerance_obstacles",
+     "text": "Tolerance for obstacles faced in the research process"
+    },
+    {
+     "item_key": "understand_research_process",
+     "text": "Understanding the research process"
+    },
+    {
+     "item_key": "understanding_science",
+     "text": "Understanding science"
+    },
+    {
+     "item_key": "work_independently",
+     "text": "Learning to work independently"
+    }
+   ],
+   "scale": "gains",
+   "pre": false,
+   "post": true,
+   "intro": "Indicate the GAIN you experienced in this course for each outcome, from 1 (no gain) to 5 (very large gain)."
+  },
+  "overall": {
+   "title": "Overall",
+   "items": [
+    {
+     "item_key": "ask_questions_helpful",
+     "text": "I was able to ask questions in this class and get helpful responses"
+    },
+    {
+     "item_key": "good_way_research_process",
+     "text": "This course was a good way of learning about the process of scientific research"
+    },
+    {
+     "item_key": "good_way_subject",
+     "text": "This course was a good way of learning about the subject"
+    },
+    {
+     "item_key": "positive_interest",
+     "text": "This course had a positive effect on my interest in science"
+    }
+   ],
+   "scale": "sd_sa",
+   "pre": false,
+   "post": true,
+   "intro": "Please rate this course overall."
+  }
+ }
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CURE course survey</title>
+<style>
+  :root {
+    --bg: #faf9f7; --card: #fffdf9; --ink: #1a1a18; --muted: #6b6a66;
+    --line: #e4e1da; --acc: #0e6f5c; --acc-soft: #e3efec; --brand: #ff6a1f;
+    --err: #b42318;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17171a; --card:#1f1f22; --ink:#ece9e2; --muted:#a3a19b;
+            --line:#33333a; --acc:#4cc2a8; --acc-soft:#20332e; --err:#ff8b7a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.55 Georgia, 'Times New Roman', serif; }
+  main { max-width: 720px; margin:0 auto; padding:24px 16px 96px; }
+  h1 { font-size:26px; margin:16px 0 4px; }
+  h2 { font-size:19px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line);
+          border-radius:12px; padding:20px; margin:0 0 16px; }
+  .intro { font-size:14px; color:var(--muted); margin:0 0 16px; }
+  fieldset { border:0; padding:0; margin:0 0 20px; }
+  .q { margin:0 0 18px; }
+  .q-text { font-weight:600; font-size:15px; margin:0 0 6px; }
+  .opts { display:flex; flex-wrap:wrap; gap:6px; }
+  .opts label { display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+    font:13px/1.3 ui-monospace, Menlo, monospace; border:1px solid var(--line);
+    border-radius:6px; padding:8px 10px; background:var(--bg); }
+  .opts input { accent-color: var(--acc); margin:0; }
+  .opts label:hover { border-color: var(--acc); }
+  .opts label:active { transform: translateY(1px); }
+  .opts input:checked + span { color: var(--acc); font-weight:700; }
+  label.checked { border-color: var(--acc); background: var(--acc-soft); }
+  .anchors { display:flex; justify-content:space-between; font-size:12px;
+             color:var(--muted); margin:0 0 4px; }
+  textarea, input[type=text] { width:100%; font:inherit; font-size:15px;
+    padding:10px; border:1px solid var(--line); border-radius:8px;
+    background:var(--bg); color:var(--ink); }
+  button { font:600 15px/1 system-ui, sans-serif; border:0; border-radius:8px;
+    padding:12px 18px; background:var(--acc); color:#fffdf9; cursor:pointer; }
+  button:hover { filter:brightness(1.08); }
+  button:active { transform: translateY(1px); }
+  button.ghost { background:transparent; color:var(--acc);
+    border:1px solid var(--line); }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  .err { color:var(--err); font-size:14px; margin:10px 0 0; }
+  .done { text-align:center; padding:32px 20px; }
+  .done h2 { font-size:22px; }
+  code.file { font:12px/1.5 ui-monospace, Menlo, monospace; word-break:break-all; }
+  .consent { font-size:14px; }
+  .consent label { display:flex; gap:10px; align-items:flex-start; margin-top:14px;
+    font-size:14px; cursor:pointer; }
+  .progress { position:sticky; top:0; z-index:5; background:var(--bg);
+    padding:10px 0; font:12px/1.4 ui-monospace, Menlo, monospace; color:var(--muted);
+    border-bottom:1px solid var(--line); margin-bottom:16px; display:none; }
+  footer { color:var(--muted); font-size:12px; margin-top:28px; text-align:center; }
+  table { border-collapse:collapse; width:100%; font-size:13px;
+          font-family:ui-monospace, Menlo, monospace; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+</style>
+</head>
+<body>
+<main>
+  <div class="progress" id="progress"></div>
+  <div id="app"><p>Loading the survey…</p></div>
+  <footer>Instrument: CURE survey (Lopatto/Jaworski, Grinnell College), CC BY-NC-SA 4.0.
+  Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
+  Morgan State University.</footer>
+</main>
+<script>
+"use strict";
+(function () {
+// ---------- config from URL ----------
+const P = new URLSearchParams(location.search);
+const FORM = P.get("form") === "post" ? "post" : "pre";          // pre | post
+const COURSE = (P.get("course") || "demo").replace(/[^\w-]/g, "");
+const TERM = (P.get("term") || "term").replace(/[^\w -]/g, "").trim();
+const EXT = P.get("ext") ? P.get("ext").replace(/[^\w.-]/g, "") : null;
+const KIOSK = P.get("kiosk") === "1";
+const ADMIN = P.get("admin") === "1";
+const STORE = `curesuite_${COURSE}_${TERM.replace(/\s+/g, "_")}`;
+
+const $ = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const store = {
+  all() { try { return JSON.parse(localStorage.getItem(STORE) || "[]"); } catch { return []; } },
+  add(r) { const a = store.all(); a.push(r); localStorage.setItem(STORE, JSON.stringify(a)); return a.length; },
+  clear() { localStorage.removeItem(STORE); }
+};
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+// ---------- admin view ----------
+if (ADMIN) {
+  const all = store.all();
+  const n = { pre: 0, post: 0 };
+  all.forEach((r) => { n[r.form] = (n[r.form] || 0) + 1; });
+  const app = document.getElementById("app");
+  app.innerHTML = `<h1>Collection admin</h1>
+    <p class="sub">${esc(COURSE)} · ${esc(TERM)} · browser ${KIOSK ? "kiosk" : "device"} storage · ${all.length} response(s) stored (pre ${n.pre || 0}, post ${n.post || 0})</p>`;
+  if (!all.length) { app.appendChild($(`<div class="card"><p>No responses stored in this browser yet. Students fill this form on this device when opened with <code class="file">?kiosk=1</code>, or export their own response files.</p></div>`)); }
+  else {
+    const box = $(`<div class="card"><table><tr><th>#</th><th>form</th><th>submitted</th><th>link key</th></tr></table></div>`);
+    const tb = box.querySelector("table");
+    all.forEach((r, i) => { tb.appendChild($(`<tr><td>${i + 1}</td><td>${esc(r.form)}</td><td>${esc((r.submitted || "").slice(0, 19).replace("T", " "))}</td><td>${esc((r.link_sentence || "").slice(0, 40))}</td></tr>`)); });
+    app.appendChild(box);
+  }
+  const btns = $(`<div class="btns">
+    <button id="dl">Download merged responses (JSON)</button>
+    <button id="wipe" class="ghost">Wipe this browser</button></div>`);
+  app.appendChild(btns);
+  btns.querySelector("#dl").onclick = () => download(`survey_responses_${COURSE}_${TERM.replace(/\s+/g, "_")}.json`,
+      JSON.stringify(store.all(), null, 1), "application/json");
+  btns.querySelector("#wipe").onclick = () => { if (confirm("Delete all responses stored in this browser?")) { store.clear(); location.reload(); } };
+  return;
+}
+
+// ---------- load specs ----------
+const qs = new URLSearchParams(location.search);
+Promise.all([
+  fetch("../spec/core_items.json").then((r) => r.json()),
+  EXT ? fetch(`../spec/${EXT}`).then((r) => r.json()).catch(() => ({})) : {}
+]).then(([core, ext]) => render(core, ext || {})).catch((e) => {
+  document.getElementById("app").innerHTML =
+    `<h1>Could not load the survey spec</h1><p class="sub">${esc(e.message)}.
+     Serve this folder over HTTP (for example <code class="file">python3 -m http.server</code>
+     in the repository's <code class="file">survey/</code> directory, or host it on GitHub Pages);
+     opening index.html directly via file:// blocks the spec fetch.</p>`;
+});
+
+function mergedSections(core, ext) {
+  // extension spec may: override intro/question text, add custom sections
+  const secs = JSON.parse(JSON.stringify(core.sections));
+  if (ext.sections) for (const [k, v] of Object.entries(ext.sections)) {
+    secs[k] = Object.assign({}, secs[k] || {}, v);
+  }
+  return secs;
+}
+
+// ---------- survey ----------
+function render(core, ext) {
+  const app = document.getElementById("app");
+  const courseName = ext.course_name || COURSE.replace(/[-_]/g, " ");
+  const consent = ext.consent ||
+    "This short survey asks about your experience in a course-based undergraduate " +
+    "research course. Your answers are used for educational assessment and are " +
+    "reported only in aggregate (no individual results are shared). Taking part is " +
+    "voluntary and does not affect your grade.";
+  const linking = Object.assign({}, core.linking, ext.linking || {});
+  const stem = Object.assign({}, core.stem_intent, ext.stem_intent || {});
+
+  app.innerHTML = "";
+  app.appendChild($(`<h1>${FORM === "post" ? "Post-course" : "Pre-course"} CURE survey</h1>
+    <p class="sub">${esc(courseName)} · ${esc(TERM)}</p>`));
+
+  if (!(ext.consent_opt_out === true)) {
+    const c = $(`<div class="card consent"><p>${esc(consent)}</p>
+      <label><input type="checkbox" id="consent" style="margin-top:3px">
+      <span>I have read this and agree to take the survey.</span></label></div>`);
+    app.appendChild(c);
+    const go = $(`<div class="btns"><button id="go">Start the survey</button></div>`);
+    app.appendChild(go);
+    go.querySelector("#go").onclick = () => {
+      if (!c.querySelector("#consent").checked) {
+        c.appendChild($(`<p class="err">Please check the box to continue.</p>`)); return;
+      }
+      build();
+    };
+    return;
+  }
+  build();
+
+  function build() {
+    const secs = mergedSections(core, ext);
+    const scales = Object.assign({}, core.scales, ext.scales || {});
+    app.innerHTML = "";
+    const started = new Date().toISOString();
+    const form = document.createElement("form");
+    app.appendChild(form);
+
+    let nFields = 0, nDone = 0;
+    const prog = document.getElementById("progress");
+    prog.style.display = "block";
+    const upd = () => { prog.textContent = `${nDone} / ${nFields} answered`; };
+
+    const fieldsets = [];
+    const addScale = (secKey, sec, items) => {
+      const fs = document.createElement("fieldset");
+      fs.appendChild($(`<h2>${esc(sec.title)}</h2>`));
+      const introKey = FORM === "pre" ? "intro_pre" : "intro_post";
+      const intro = sec[introKey] || sec.intro;
+      if (intro) fs.appendChild($(`<p class="intro">${esc(intro)}</p>`));
+      const scale = scales[sec[`scale_${FORM}`] || sec.scale];
+      if (!scale) return;
+      const anchors = $(`<div class="anchors"><span>${esc(scale.labels[scale.values[0]])}</span>
+        <span>${esc(scale.labels[scale.values[scale.values.length - 1]])}</span></div>`);
+      for (const it of items) {
+        const q = $(`<div class="q"><p class="q-text">${esc(it.text)}</p></div>`);
+        q.appendChild(anchors.cloneNode(true));
+        const opts = $(`<div class="opts"></div>`);
+        scale.values.forEach((v) => {
+          const id = `${secKey}_${it.item_key}_${v}`;
+          const lab = $(`<label for="${id}"><input type="radio" required name="${secKey}::${it.item_key}" id="${id}" value="${v}" data-sec="${secKey}"><span>${v}</span></label>`);
+          lab.title = scale.labels[v];
+          lab.querySelector("input").addEventListener("change", () => {
+            opts.querySelectorAll("label").forEach((l) => l.classList.remove("checked"));
+            lab.classList.add("checked"); nDone = doneCount(); upd();
+          });
+          opts.appendChild(lab);
+        });
+        q.appendChild(opts); fs.appendChild(q);
+      }
+      form.appendChild(fs); fieldsets.push(fs);
+    };
+
+    for (const [key, sec] of Object.entries(secs)) {
+      if (sec.custom) continue;  // rendered from the extension loop below
+      if (FORM === "pre" && sec.pre === false) continue;
+      if (FORM === "post" && sec.post === false) continue;
+      if (!sec.items || !sec.items.length) continue;
+      addScale(key, sec, sec.items);
+    }
+
+    // STEM intent (single choice), post-only in the benchmark; ext may enable per form
+    if (ext.stem_intent_also_pre || FORM === "post") {
+      const fs = $(`<fieldset><h2>STEM intent</h2><p class="intro">${esc(stem.question)}</p></fieldset>`);
+      const opts = $(`<div class="opts"></div>`);
+      stem.options.forEach((o, i) => {
+        const id = `stem_${i}`;
+        const lab = $(`<label for="${id}" style="font-family:Georgia,serif;font-size:14px"><input type="radio" required name="stem_intent::choice" id="${id}" value="${esc(o)}" data-sec="stem_intent"><span>${esc(o)}</span></label>`);
+        lab.querySelector("input").addEventListener("change", () => { nDone = doneCount(); upd(); });
+        opts.appendChild(lab);
+      });
+      fs.appendChild(opts); form.appendChild(fs); fieldsets.push(fs);
+    }
+
+    // custom sections from the extension spec (free-text or scale)
+    for (const [key, sec] of Object.entries(ext.sections || {})) {
+      if (!sec.custom || !sec.items) continue;
+      if (FORM === "pre" && sec.pre === false) continue;
+      if (FORM === "post" && sec.post === false) continue;
+      if (sec.type === "text") {
+          const fs = document.createElement("fieldset");
+          fs.appendChild($(`<h2>${esc(sec.title)}</h2>`));
+          for (const it of sec.items) {
+            fs.appendChild($(`<div class="q"><p class="q-text">${esc(it.text)}</p>
+              <textarea name="custom_${key}::${it.item_key || it.id}" ${it.required ? "required" : ""} rows="3"></textarea></div>`));
+          }
+          form.appendChild(fs); fieldsets.push(fs);
+        } else { addScale(key, sec, sec.items); }
+    }
+
+    // linking sentence
+    const lkRaw = linking[FORM];
+    const lk = typeof lkRaw === "string" ? { question: lkRaw } : lkRaw;
+    if (lk) {
+      const fs = $(`<fieldset><h2>${FORM === "pre" ? "Linking sentence" : "Match your responses"}</h2>
+        <p class="intro">${esc(lk.question)}</p>
+        <input type="text" name="link_sentence" required autocomplete="off" spellcheck="false"></fieldset>`);
+      form.appendChild(fs); fieldsets.push(fs);
+    }
+
+    const out = document.createElement("p"); out.className = "err";
+    form.appendChild($(`<div class="btns"><button type="submit">${KIOSK ? "Submit response" : "Finish"}</button></div>`));
+    form.appendChild(out);
+
+    function stemKey(o) { return "opt_" + o.toLowerCase().replace(/[^a-z]+/g, "_").slice(0, 20); }
+    function doneCount() {
+      const done = new Set([...form.querySelectorAll(".opts input:checked")].map((i) => i.name.split("::")[0] + "|" + i.name.split("::")[1]));
+      return done.size + (form.querySelector('[name="link_sentence"]')?.value.trim() ? 1 : 0);
+    }
+    nFields = form.querySelectorAll(".q").length + (lk ? 1 : 0) +
+              (form.querySelector('[data-sec="stem_intent"]') ? 1 : 0);
+    upd();
+    form.querySelectorAll('[name="link_sentence"]').forEach((i) => i.addEventListener("input", () => { nDone = doneCount(); upd(); }));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const answers = {};
+      new FormData(form).forEach((v, k) => {
+        if (k === "link_sentence") return;
+        answers[k] = v;
+      });
+      const resp = {
+        schema: 1, form: FORM, course: COURSE, term: TERM,
+        started, submitted: new Date().toISOString(),
+        link_sentence: (form.querySelector('[name="link_sentence"]')?.value || "").trim(),
+        answers
+      };
+      const count = store.add(resp);
+      if (KIOSK) {
+        app.innerHTML = `<div class="card done"><h2>Thank you!</h2>
+          <p class="sub">Your response is recorded on this device (${count} total).</p></div>`;
+        prog.style.display = "none";
+        if (!qs.get("noclose")) setTimeout(() => location.reload(), 2500);
+      } else {
+        const blob = JSON.stringify(resp, null, 1);
+        const name = `survey_${FORM}_${COURSE}_${TERM.replace(/\s+/g, "_")}_${resp.submitted.slice(0, 10)}.json`;
+        app.innerHTML = "";
+        app.appendChild($(`<div class="card done"><h2>Done, one last step</h2>
+          <p class="sub">This survey stores nothing on a server. Please send your response
+          file to the instructor (or keep it; it is also saved in this browser).</p>
+          <div class="btns"><button id="dl">Download my response</button>
+          <button class="ghost" id="copy">Copy response</button></div>
+          <p class="sub" style="margin-top:14px">File: <code class="file">${esc(name)}</code></p></div>`));
+        prog.style.display = "none";
+        app.querySelector("#dl").onclick = () => download(name, blob, "application/json");
+        app.querySelector("#copy").onclick = (ev) => { navigator.clipboard.writeText(blob); ev.target.textContent = "Copied"; };
+      }
+    });
+  }
+}
+})();
+</script>
+</body>
+</html>
