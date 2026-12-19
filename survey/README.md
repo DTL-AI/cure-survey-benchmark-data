@@ -46,6 +46,12 @@ project — no third party is involved:
 
    ![Google OAuth consent scopes screen](../docs/survey/guides/google-oauth-consent-scopes.png)
 
+3. **Apps Script editor while running.** The mode lives on the last line of the
+   file (`buildForm.mode = "pre";` — flip to `"post"` and run again); the
+   Execution log pane shows started/completed plus the logger's Edit/View URLs:
+
+   ![Apps Script mode switch and execution log](../docs/survey/guides/apps-script-mode-switch-execution-log.png)
+
 After you allow, the script runs and the Apps Script logger prints an Edit and a
 Share URL per form mode. Full setup and the privacy notes:
 `docs/survey/GOOGLE-SHEET-SETUP.md`.

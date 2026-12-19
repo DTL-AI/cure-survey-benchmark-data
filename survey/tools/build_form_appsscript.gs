@@ -25,6 +25,10 @@
  *  5. The first respondent page opens directly on the first section; section
  *     breaks appear BETWEEN sections only (an earlier builder version left an
  *     empty leading page - fixed; re-paste this file if your copy predates it).
+ *  6. The mode is the last line of this file (buildForm.mode = "pre"); flip
+ *     it to "post" and run again for the second form. The Execution log pane
+ *     (menu: View > Execution log) shows started/completed plus the logger's
+ *     Edit/View URLs after each run.
  *
  * The question wording, order, choice order and required flags all come from
  * https://dtl-ai.github.io/cures/survey/spec/core_items.json , so a duplicated
