@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Regeneration commits made by .github/workflows/portal-update.yml are authored as DTL-Bot.
 """Regenerate docs/dataset/index.html (the public dataset portal) from every administration CSV in the repo.
 
 Run:  python tools/build_portal.py
