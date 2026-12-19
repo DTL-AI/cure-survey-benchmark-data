@@ -28,6 +28,26 @@ account); only aggregates enter this repository, by PR, gated by
 `tools/validate_administration.py`. See `GOOGLE-SHEET-SETUP.md` for the Sheet
 collector alternative and `FORM-TEMPLATE-ROUTE.md` for the pipeline.
 
+## Quickstart: running your own administration (teacher)
+
+1. **Owner, once:** share each form file with general access "Anyone with the
+   link" as Viewer (Drive -> file -> Share). Without this the /copy links show
+   a request-access prompt.
+2. **Teacher:** open the /copy link for the form you need (pre and/or post)
+   while signed into the account that should own the course data; click "Make a
+   copy". The copy lands in your Drive, unconnected to the owner's.
+3. **Teacher:** publish the copy (Published options -> Accepting responses ->
+   Save) and copy ITS responder link — that URL is what your students see.
+4. **Teacher:** distribute the responder link (LMS announcement/assignment,
+   syllabus, slide QR). Do not edit wording inside the copy; the description's
+   "Spec version" line is the vintage check.
+5. **Term end:** export your copy's response sheet to CSV and map it with
+   `survey/tools/forms_csv_to_responses.py` (commands in
+   `FORM-TEMPLATE-ROUTE.md`), or send the CSV to the lab and they will run the
+   chain and return the validated aggregate plus a PR-ready file.
+6. **Aggregate only enters the repository by PR**, gated by
+   `tools/validate_administration.py`; raw responses never enter git.
+
 ## Duplicating the forms for your own use (the teacher-user adopts the instrument)
 
 "User" throughout the duplication steps = the adopting teacher, not a student:
