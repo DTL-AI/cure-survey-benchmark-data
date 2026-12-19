@@ -10,6 +10,16 @@ the respondent downloads, and only aggregates ever enter the repo.
 The instrument itself belongs to Lopatto/Jaworski (Grinnell College), CC
 BY-NC-SA 4.0. This app renders it; it does not relicense it.
 
+**Instructor quickstart (collect into your own Google Sheet, ~5 minutes):**
+create a private Sheet, paste `survey/tools/collector_appsscript.gs` into
+Extensions → Apps Script, Deploy → New deployment → Web app (execute as ME,
+access ANYONE), then add the resulting `/exec` URL to your course link as
+`&collect=<URL>` — every submission then appends one row to your Sheet, which
+is your raw store and exports to Excel natively (File → Download → .xlsx);
+end of term, download the Sheet as CSV and run
+`responses_to_administration.py --gsheet` so only aggregates enter this repo.
+Full steps and the privacy notes live in `docs/survey/GOOGLE-SHEET-SETUP.md`.
+
 ## How it fits the pipeline
 
     spec (generated)  ->  survey app (pre / post)  ->  merged JSON  ->  administration CSV + YAML
