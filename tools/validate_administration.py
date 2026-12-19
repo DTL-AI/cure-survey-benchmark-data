@@ -47,7 +47,7 @@ ALLOWED_MEASURES = {
     "learning_gains": {"pre_mean", "post_mean", "post_sd", "cure_mean", "cure_sd", "sure_mean", "sure_sd"},
     "overall": {"pre_mean", "post_mean", "post_sd"},
     "stem_intent": {"pre_count", "pre_percent", "post_count", "post_percent"},
-    "degree_aspirations": {"pre_percent", "post_percent"},
+    "degree_aspirations": {"pre_count", "pre_percent", "post_count", "post_percent"},
     "declared_major_pre": {"count", "percent"},
     "declared_major_post": {"count", "percent"},
     "postgrad_plans_pre": {"count", "percent"},

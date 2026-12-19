@@ -100,8 +100,10 @@
         "other"
       ],
       "measures": [
-        "post_percent",
-        "pre_percent"
+        "pre_count",
+        "pre_percent",
+        "post_count",
+        "post_percent"
       ]
     },
     "demographics_class_standing_pre": {
