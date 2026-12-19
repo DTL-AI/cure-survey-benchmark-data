@@ -141,6 +141,7 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
   const COPY_PRE = "https://docs.google.com/forms/d/1X-poEnvTFYNQOXPkDMXQtq4e2LjwxR_tQS7VoFgueZY/copy";
   const COPY_POST = "https://docs.google.com/forms/d/1nR4k_opGgQU8gyyRISXy6Rz_E2sP_3HRyWdvyiNw5zM/copy";
   const VIEW_PRE = "https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform";
+  const VIEW_POST = "https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform";
   document.getElementById("app").innerHTML = `
     <h1>${esc(COURSE.replace(/[-_]/g, " "))} course survey</h1>
     <p class="sub">${esc(TERM)}${EXT ? " · " + esc(EXT.replace(/.json$/i, "")) : ""}</p>
@@ -149,11 +150,12 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
     <div class="btns">
       <button type="button" onclick="window.open('${COPY_PRE}','_blank','noopener')">Copy the Pre Survey</button>
       <button type="button" onclick="window.open('${COPY_POST}','_blank','noopener')">Copy the Post Survey</button>
-      <button type="button" onclick="window.open('${VIEW_PRE}','_blank','noopener')">Try Google Form</button>
+      <button type="button" onclick="window.open('${VIEW_PRE}','_blank','noopener')">Try Google Form (pre)</button>
+      <button type="button" onclick="window.open('${VIEW_POST}','_blank','noopener')">Try Google Form (post)</button>
     </div>
     <p class="sub">If you already answered one of these, take the other one and reuse the same linking sentence.
     The Copy buttons open Google's make-a-copy prompt (signed-in account; form file shared to anyone-viewer);
-    "Try Google Form" opens the pre form's respondent view.</p>`;
+    the Try buttons open the respondent view a student would see.</p>`;
   return;
 }
 
