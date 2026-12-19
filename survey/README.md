@@ -64,7 +64,9 @@ concern **your own** unverified personal project — no third party is involved:
 
 After you allow, the script runs and the Apps Script logger prints an Edit and a
 Share URL per form mode. Full setup and the privacy notes:
-`docs/survey/GOOGLE-SHEET-SETUP.md`.
+`docs/survey/GOOGLE-SHEET-SETUP.md`. The live responder links for the current
+administration, their QR codes, and the adopter duplication instructions:
+`docs/survey/LINKS.md`.
 
 ## How it fits the pipeline
 

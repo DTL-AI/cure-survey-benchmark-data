@@ -1,0 +1,45 @@
+# Live responder links — Spring 2027
+
+The two Google Forms responder links for the current administration. These are
+the student-facing URLs; post them where the students are (LMS announcement or
+assignment, syllabus, slides via the QR codes below). The links stay valid for
+as long as the forms exist; recreating a form mints new ids, and this page must
+be updated in the same commit.
+
+| Form | Responder link | QR |
+|---|---|---|
+| Pre  | https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform | ![pre QR](qr/qr-pre.png) |
+| Post | https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform | ![post QR](qr/qr-post.png) |
+
+Individual responses land in the form owner's response sheet (the owner's Google
+account); only aggregates enter this repository, by PR, gated by
+`tools/validate_administration.py`. See `GOOGLE-SHEET-SETUP.md` for the Sheet
+collector alternative and `FORM-TEMPLATE-ROUTE.md` for the pipeline.
+
+## Duplicating the forms for your own use (adopters)
+
+Google Forms:
+
+1. Get the template link: open the form's EDIT url
+   (https://docs.google.com/forms/d/<id>/edit) and replace `/edit` with
+   `/copy` (instant "Make a copy" prompt) or `/template/preview` (shows a
+   "Use template" button). Workspace admins can also submit to the
+   organization's template gallery.
+2. Open the link in the Google account that should own your copy; you get a
+   fresh form in your Drive with zero responses, unconnected to the owner's.
+3. Publish it (Published options -> Accepting responses -> Save) and copy the
+   responder link from that dialog; that is your student-facing URL.
+4. Do not edit the wording inside your copy — it must match the published spec
+   (check the form description's "Spec version" line). If the canonical
+   instrument changes, re-duplicate rather than hand-editing.
+5. Term end: export your response sheet to CSV and map it with
+   `survey/tools/forms_csv_to_responses.py` (see `FORM-TEMPLATE-ROUTE.md`).
+
+Microsoft Forms: no public creation API; build the question list by hand from
+`docs/survey/spec/core_items.json` (one-liner in `FORM-TEMPLATE-ROUTE.md`), or
+use Duplicate/Collaborate where your tenant exposes them. Export -> converter
+handles the headers either way.
+
+The static web app at `https://dtl-ai.github.io/cures/survey/` collects the
+same instrument without Google Forms (see `GOOGLE-SHEET-SETUP.md`); adopters
+may use either route and still contribute to the dataset.
