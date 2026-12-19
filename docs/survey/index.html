@@ -91,7 +91,7 @@ const EXT = P.get("ext") ? P.get("ext").replace(/[^\w.-]/g, "") : null;
 const KIOSK = P.get("kiosk") === "1";
 const ADMIN = P.get("admin") === "1";
 const COLLECT = P.get("collect") || null;   // URL override for testing; specs use collect_url
-const DEMO = P.get("demo") === "1";         // preview: nothing stored, nothing to send
+const DEMO = P.get("demo") === "1";         // preview flag: stores locally as usual; sends only if a collect URL is present
 const FORMSET = P.get("form");              // absent -> pick-your-mode landing
 const STORE = `curesuite_${COURSE}_${TERM.replace(/\s+/g, "_")}`;
 
@@ -180,7 +180,7 @@ function render(core, ext) {
   if (COLLECT_URL) {
     consent += " Your completed survey is sent over the internet (via Google services) " +
       "to your instructor's private spreadsheet; only group averages are ever published.";
-  } else if (DEMO) {
+  } else if (DEMO && !COLLECT_URL) {
     consent += " This is a preview: nothing you enter leaves this page.";
   }
   const linking = Object.assign({}, core.linking, ext.linking || {});
@@ -325,7 +325,6 @@ function render(core, ext) {
         link_sentence: (form.querySelector('[name="link_sentence"]')?.value || "").trim(),
         answers
       };
-      if (DEMO && !COLLECT_URL) { demoDone(); return; }
       store.add(resp);
       prog.style.display = "none";
 
@@ -359,17 +358,6 @@ function render(core, ext) {
           app.querySelector("#copy").onclick = (ev) => { navigator.clipboard.writeText(blob); ev.target.textContent = "Copied"; };
         }
       };
-      function demoDone() {
-        prog.style.display = "none";
-        app.innerHTML = "";
-        const back = new URLSearchParams(P); back.delete("form");
-        app.appendChild($(`<div class="card done"><h2>That's the whole survey</h2>
-          <p class="sub">This is a live preview of the instrument — nothing was stored
-          or sent. In a real course administration your instructor chooses how
-          responses are collected (shared device, or a direct send you consent to).</p>
-          <div class="btns"><button id="again">Back to the start</button></div></div>`));
-        app.querySelector("#again").onclick = () => { location.href = `?${back}`; };
-      }
       function send() {
         if (!COLLECT_URL) { successCard(); return; }
         const btn = form.querySelector("button[type=submit]");

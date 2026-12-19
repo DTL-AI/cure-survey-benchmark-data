@@ -1,5 +1,25 @@
 # Online survey instruments (pre / post CURE)
 
+## The easy way to copy a form: the /copy link
+
+Separate from generating a form with the builder (see below), an instructor
+who is given the form can simply duplicate it: the file-id-namespace `/copy`
+link produces Google's copy prompt in any signed-in session once the form file
+is shared to anyone-viewer. The duplicate lands in the clicking account's
+Drive, unconnected to the owner's and with zero responses — the two prompts
+are identical apart from the form name:
+
+- Pre `/copy`: https://docs.google.com/forms/d/1X-poEnvTFYNQOXPkDMXQtq4e2LjwxR_tQS7VoFgueZY/copy
+- Post `/copy`: https://docs.google.com/forms/d/1nR4k_opGgQU8gyyRISXy6Rz_E2sP_3HRyWdvyiNw5zM/copy
+
+![Copy prompt, pre form](../docs/survey/guides/copy-prompt-pre.png)
+![Copy prompt, post form](../docs/survey/guides/copy-prompt-post.png)
+
+If the prompt never appears for a visitor (sharing closed, or tenant policy),
+that instructor uses the builder instead — the guaranteed route. The `/copy`
+link is a convenience whose behaviour varies with sharing state and tenant
+policy; the builder never fails silently.
+
 Static web app that collects the pre- and post-course CURE survey in a browser
 and converts the responses into a publishable aggregate administration for this
 repository. No server, no accounts, no third-party survey vendor: the form is
@@ -64,26 +84,6 @@ concern **your own** unverified personal project — no third party is involved:
    log pane shows started/completed plus the logger's Edit/View URLs:
 
    ![Apps Script mode switch and execution log](../docs/survey/guides/apps-script-mode-switch-execution-log.png)
-
-## The easy way to copy a form: the /copy link
-
-Separate from generating a form with the builder above, an instructor who is
-given the form can simply duplicate it: the file-id-namespace `/copy` link
-produces Google's copy prompt in any signed-in session once the form file is
-shared to anyone-viewer. The duplicate lands in the clicking account's Drive,
-unconnected to the owner's and with zero responses — the two prompts are
-identical apart from the form name:
-
-- Pre `/copy`: https://docs.google.com/forms/d/1X-poEnvTFYNQOXPkDMXQtq4e2LjwxR_tQS7VoFgueZY/copy
-- Post `/copy`: https://docs.google.com/forms/d/1nR4k_opGgQU8gyyRISXy6Rz_E2sP_3HRyWdvyiNw5zM/copy
-
-![Copy prompt, pre form](../docs/survey/guides/copy-prompt-pre.png)
-![Copy prompt, post form](../docs/survey/guides/copy-prompt-post.png)
-
-If the prompt never appears for a visitor (sharing closed, or tenant policy),
-that instructor uses the builder instead — the guaranteed route. The `/copy`
-link is a convenience whose behaviour varies with sharing state and tenant
-policy; the builder never fails silently.
 
 After you allow, the script runs and the Apps Script logger prints an Edit and a
 Share URL per form mode. Full setup and the privacy notes:
