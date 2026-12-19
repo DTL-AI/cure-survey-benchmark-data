@@ -11,10 +11,17 @@ or assignment, syllabus, slides via the QR codes below). The links stay valid
 for as long as the forms exist; recreating a form mints new ids, and this page
 must be updated in the same commit.
 
-| Form | Responder link | QR |
-|---|---|---|
-| Pre  | https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform | ![pre QR](qr/qr-pre.png) |
-| Post | https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform | ![post QR](qr/qr-post.png) |
+| Form | Responder link | Duplicate link (teachers) | QR |
+|---|---|---|---|
+| Pre  | https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform | https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/copy | ![pre QR](qr/qr-pre.png) |
+| Post | https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform | https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/copy | ![post QR](qr/qr-post.png) |
+
+**One-time owner step for the duplicate links to work:** share each form file
+with Drive general access "Anyone with the link" as **Viewer** (Drive -> the
+form file -> Share -> general access). Viewer access is enough for a visitor to
+make a copy; the duplicate lands in the visitor's own Drive, unconnected to
+your form and with zero responses. Without that sharing setting the /copy link
+prompts for access instead.
 
 Individual responses land in the form owner's response sheet (the owner's Google
 account); only aggregates enter this repository, by PR, gated by
