@@ -1,24 +1,24 @@
 source,section,item,item_key,measure,value,n,note
-yan_2026_tsu,reasons,To fill a requirement for my major,major_req,post_mean,2.79,,
-yan_2026_tsu,reasons,To fill a requirement for my major,major_req,post_sd,0.2,,
-yan_2026_tsu,reasons,I need it for my desired employment after college,employment,post_mean,2.68,,
-yan_2026_tsu,reasons,I need it for my desired employment after college,employment,post_sd,0.3,,
-yan_2026_tsu,reasons,To get hands-on research experience,hands_on_research,post_mean,2.68,,
-yan_2026_tsu,reasons,To get hands-on research experience,hands_on_research,post_sd,0.3,,
-yan_2026_tsu,reasons,I need it for graduate or professional school,grad_prof_school,post_mean,2.66,,
-yan_2026_tsu,reasons,I need it for graduate or professional school,grad_prof_school,post_sd,0.37,,
-yan_2026_tsu,reasons,Interest in the subject matter,interest_subject,post_mean,2.58,,
-yan_2026_tsu,reasons,Interest in the subject matter,interest_subject,post_sd,0.32,,
-yan_2026_tsu,reasons,To learn about science and the research process,science_research_process,post_mean,2.57,,
-yan_2026_tsu,reasons,To learn about science and the research process,science_research_process,post_sd,0.38,,
-yan_2026_tsu,reasons,The course and/or the instructor has a good reputation,reputation,post_mean,2.57,,
-yan_2026_tsu,reasons,The course and/or the instructor has a good reputation,reputation,post_sd,0.4,,
-yan_2026_tsu,reasons,To learn lab techniques,lab_techniques_reason,post_mean,2.54,,
-yan_2026_tsu,reasons,To learn lab techniques,lab_techniques_reason,post_sd,0.42,,
-yan_2026_tsu,reasons,It fits in my schedule,schedule_fit,post_mean,2.53,,
-yan_2026_tsu,reasons,It fits in my schedule,schedule_fit,post_sd,0.42,,
-yan_2026_tsu,reasons,To fill a distribution requirement,distribution_req,post_mean,2.45,,
-yan_2026_tsu,reasons,To fill a distribution requirement,distribution_req,post_sd,0.42,,
+yan_2026_tsu,reasons,To fill a requirement for my major,major_req,pre_mean,2.79,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To fill a requirement for my major,major_req,pre_sd,0.2,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,I need it for my desired employment after college,employment,pre_mean,2.68,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,I need it for my desired employment after college,employment,pre_sd,0.3,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To get hands-on research experience,hands_on_research,pre_mean,2.68,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To get hands-on research experience,hands_on_research,pre_sd,0.3,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,I need it for graduate or professional school,grad_prof_school,pre_mean,2.66,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,I need it for graduate or professional school,grad_prof_school,pre_sd,0.37,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,Interest in the subject matter,interest_subject,pre_mean,2.58,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,Interest in the subject matter,interest_subject,pre_sd,0.32,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To learn about science and the research process,science_research_process,pre_mean,2.57,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To learn about science and the research process,science_research_process,pre_sd,0.38,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,The course and/or the instructor has a good reputation,reputation,pre_mean,2.57,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,The course and/or the instructor has a good reputation,reputation,pre_sd,0.4,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To learn lab techniques,lab_techniques_reason,pre_mean,2.54,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To learn lab techniques,lab_techniques_reason,pre_sd,0.42,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,It fits in my schedule,schedule_fit,pre_mean,2.53,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,It fits in my schedule,schedule_fit,pre_sd,0.42,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To fill a distribution requirement,distribution_req,pre_mean,2.45,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
+yan_2026_tsu,reasons,To fill a distribution requirement,distribution_req,pre_sd,0.42,,"Precourse administration (first week); Yan et al. 2026 Table 1 - paper lists only course elements, learning gains and overall as postcourse-only blocks"
 yan_2026_tsu,course_elements,At least one project that is assigned and structured by the instructor,instructor_structured_project,post_mean,3.94,,
 yan_2026_tsu,course_elements,At least one project that is assigned and structured by the instructor,instructor_structured_project,post_sd,0.91,,
 yan_2026_tsu,course_elements,Work individually,work_individually,post_mean,3.86,,

@@ -42,7 +42,7 @@ HANDLE_RE = re.compile(r"@(?:twitter|x|linkedin|github)\.[a-z]+|@[A-Za-z0-9_]{4,
 
 ALLOWED_MEASURES = {
     "attitudes": {"pre_mean", "pre_sd", "post_mean", "post_sd", "t", "d", "p"},
-    "reasons": {"pre_mean", "post_mean", "post_sd", "count_very_important", "count_moderate", "count_not_important"},
+    "reasons": {"pre_mean", "pre_sd", "post_mean", "post_sd", "count_very_important", "count_moderate", "count_not_important"},
     "course_elements": {"pre_experience_mean", "pre_experience_sd", "post_gain_mean", "post_gain_sd", "post_mean", "post_sd"},
     "learning_gains": {"pre_mean", "post_mean", "post_sd", "cure_mean", "cure_sd", "sure_mean", "sure_sd"},
     "overall": {"pre_mean", "post_mean", "post_sd"},
