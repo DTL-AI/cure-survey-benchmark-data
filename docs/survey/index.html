@@ -136,12 +136,24 @@ if (ADMIN) {
 // ---------- landing: one link, pick pre or post ----------
 if (FORMSET !== "pre" && FORMSET !== "post") {
   const link = (f) => { const q = new URLSearchParams(P); q.set("form", f); return `?${q}`; };
+  // Google Forms duplication (file-id namespace) and respondent view for the
+  // current administration; see docs/survey/LINKS.md.
+  const COPY_PRE = "https://docs.google.com/forms/d/1X-poEnvTFYNQOXPkDMXQtq4e2LjwxR_tQS7VoFgueZY/copy";
+  const COPY_POST = "https://docs.google.com/forms/d/1nR4k_opGgQU8gyyRISXy6Rz_E2sP_3HRyWdvyiNw5zM/copy";
+  const VIEW_PRE = "https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform";
   document.getElementById("app").innerHTML = `
     <h1>${esc(COURSE.replace(/[-_]/g, " "))} course survey</h1>
     <p class="sub">${esc(TERM)}${EXT ? " · " + esc(EXT.replace(/.json$/i, "")) : ""}</p>
     <a class="pick" href="${link("pre")}"><strong>Pre-survey</strong><span>At the start of the course — before the first module.</span></a>
     <a class="pick" href="${link("post")}"><strong>Post-survey</strong><span>At the end of the course — after the last module.</span></a>
-    <p class="sub">If you already answered one of these, take the other one and reuse the same linking sentence.</p>`;
+    <div class="btns">
+      <button type="button" onclick="window.open('${COPY_PRE}','_blank','noopener')">Copy the Pre Survey</button>
+      <button type="button" onclick="window.open('${COPY_POST}','_blank','noopener')">Copy the Post Survey</button>
+      <button type="button" onclick="window.open('${VIEW_PRE}','_blank','noopener')">Try Google Form</button>
+    </div>
+    <p class="sub">If you already answered one of these, take the other one and reuse the same linking sentence.
+    The Copy buttons open Google's make-a-copy prompt (signed-in account; form file shared to anyone-viewer);
+    "Try Google Form" opens the pre form's respondent view.</p>`;
   return;
 }
 
