@@ -39,7 +39,7 @@ url = "https://raw.githubusercontent.com/DTL-AI/cures/main/data/"
 bench = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
 morgan  = pd.read_csv(url + "morgan_fall2026_ce.csv")
 
-# course-elements post-course gains: HBCU civil-engineering CURE vs national benchmark
+# course-elements post-course ratings: HBCU civil-engineering CURE vs national benchmark
 cmp = (bench[bench.section == "course_elements"].set_index("item_key")["value"].rename("national").to_frame()
        .join(morgan[morgan.section == "course_elements"].set_index("item_key")["value"].rename("this CURE")))
 cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE
@@ -133,8 +133,10 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
   administrations map here; canonical vocabulary in
   [`dictionary/items.json`](dictionary/items.json)); empty for source-only blocks.
 - `measure`: the real name of the number in `value`. Common ones:
-  `pre_mean`/`post_mean` (attitudes); `pre_experience_mean`/`post_gain_mean` (course
-  elements — pre is experience, post is gain); `cure_mean`/`sure_mean` (benchmark
+  `pre_mean`/`post_mean` (attitudes); `pre_experience_mean`/`post_mean` (course
+  elements — pre is prior experience, post is the post-course rating; the legacy
+  `post_gain_mean` name meant the same post-course rating and now maps to
+  `post_mean`); `cure_mean`/`sure_mean` (benchmark
   learning gains — CURE cohort vs the Survey of Undergraduate Research Experiences
   (SURE) comparison cohort, **not** two time points);
   `post_mean`/`post_sd` (overall, Yan tables); `pre_percent`/`post_percent`,

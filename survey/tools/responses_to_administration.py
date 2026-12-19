@@ -142,17 +142,18 @@ def main():
             col = vals.get(key, [])
             add("attitudes", key, measure, mean(col), len(col), note)
 
-    # course elements: post_gain_mean is the POST block mean (none..extensive),
-    # the benchmark/Yan/Morgan convention (a gain SCORE, never a pre-post
-    # difference). pre_experience_mean is emitted additionally when the pre form
-    # collected the course-elements experience block.
+    # course elements: asked once, after the course; published as post_mean
+    # (none..extensive) — the historical post_gain_mean name implied a gain
+    # that the instrument never collected. pre_experience_mean is emitted
+    # additionally when the pre form collected the course-elements experience
+    # block.
     ce_pre, ce_post = items_of("pre", "course_elements"), items_of("post", "course_elements")
     has_pre_ce = any(ce_pre.values())
     for key in texts["course_elements"]:
         p, q = ce_pre.get(key, []), ce_post.get(key, [])
         if has_pre_ce and p:
             add("course_elements", key, "pre_experience_mean", mean(p), len(p), note)
-        add("course_elements", key, "post_gain_mean", mean(q), len(q), note)
+        add("course_elements", key, "post_mean", mean(q), len(q), note)
 
     for form, measure in (("pre", "pre_mean"), ("post", "post_mean")):
         vals = items_of(form, "learning_gains")

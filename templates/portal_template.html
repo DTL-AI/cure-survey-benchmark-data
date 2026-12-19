@@ -206,7 +206,7 @@ url = "https://raw.githubusercontent.com/DTL-AI/cures/main/data/"
 bench  = pd.read_csv(url + "benchmark_2015_2018_all_students.csv")
 morgan = pd.read_csv(url + "morgan_fall2026_ce.csv")
 
-# course-elements post-course gains: HBCU civil-engineering CURE vs national benchmark
+# course-elements post-course ratings: HBCU civil-engineering CURE vs national benchmark
 cmp = (bench[bench.section == "course_elements"].set_index("item_key")["value"].rename("national").to_frame()
        .join(morgan[morgan.section == "course_elements"].set_index("item_key")["value"].rename("this CURE")))
 cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</pre></div>
@@ -233,7 +233,7 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</p
 <tr><td><code>section</code></td><td>instrument block (attitudes, course_elements, learning_gains, overall, stem_intent, reasons, &hellip;)</td></tr>
 <tr><td><code>item</code></td><td>the source&rsquo;s own wording for the item</td></tr>
 <tr><td><code>item_key</code></td><td>canonical key aligning the same instrument item across administrations</td></tr>
-<tr><td><code>measure</code></td><td>real measure name (pre_mean, post_gain_mean, cure_mean, sure_mean, t, p, d, pre_percent, &hellip;), <code>sure_*</code> names the SURE comparison cohort of the benchmark, a distinct published instrument, not a time point</td></tr>
+<tr><td><code>measure</code></td><td>real measure name (pre_mean, post_mean, cure_mean, sure_mean, t, p, d, pre_percent, &hellip;), <code>sure_*</code> names the SURE comparison cohort of the benchmark, a distinct published instrument, not a time point</td></tr>
 <tr><td><code>value</code></td><td>the published number</td></tr>
 <tr><td><code>n</code></td><td>per-row N where the source publishes one</td></tr>
 <tr><td><code>note</code></td><td>per-row caveat (scale, construct, test type)</td></tr></table></div>

@@ -152,10 +152,10 @@ def chart_panels(by_src, reg):
     if rows:
         panels.append(("Attitudes: pre &rarr; post mean, by source (0-5)",
                        hbar_svg(rows, [("pre", .5), ("post", .95)])))
-    rows = per_source_pair("course_elements", "pre_experience_mean", "post_gain_mean")
+    rows = per_source_pair("course_elements", "pre_experience_mean", "post_mean")
     if rows:
-        panels.append(("Course elements: pre-existing experience &rarr; post-course gain (0-5)",
-                       hbar_svg(rows, [("pre-exp", .5), ("post-gain", .95)])))
+        panels.append(("Course elements: pre-existing experience &rarr; post-course rating (0-5)",
+                       hbar_svg(rows, [("pre-exp", .5), ("post", .95)])))
     rows = per_source_pair("stem_intent", "pre_percent", "post_percent")
     if rows:
         panels.append(("STEM intent: pre &rarr; post percent, by source",
@@ -204,7 +204,8 @@ SECNAMES = {"attitudes": "Attitudes toward science",
             "reasons": "Reasons for enrolling",
             "overall": "Course overall",
             "degree_aspirations": "Degree aspirations"}
-MEAS_NAME = {"post_mean": "post", "pre_mean": "pre", "post_gain_mean": "gain"}
+MEAS_NAME = {"post_mean": "post", "pre_mean": "pre",
+             "post_gain_mean": "post"}  # legacy name = post-course rating (course elements)
 
 
 def compare_island(reg, by_src, src_order):
@@ -341,7 +342,7 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
     bcols = [("attitudes", "attitudes pre", ["pre_mean"]),
              ("attitudes", "attitudes post", ["post_mean"]),
              ("course_elements", "elements pre-exp", ["pre_experience_mean"]),
-             ("course_elements", "elements post-gain", ["post_gain_mean"]),
+             ("course_elements", "elements post", ["post_mean"]),
              ("learning_gains", "learning gains", ["cure_mean", "post_mean"]),
              ("overall", "overall post", ["post_mean"])]
     bm = ['<table><tr><th>source</th>' + "".join(f"<th>{lab}</th>" for _, lab, _ in bcols) + "</tr>"]
