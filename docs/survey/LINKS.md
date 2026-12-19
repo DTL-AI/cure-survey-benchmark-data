@@ -1,6 +1,6 @@
 # Live responder links
 
-Terminology: in this documentation the **user** is the *teacher* — the
+Terminology: in this documentation the **user** is the *instructor* — the
 instructor adopting the instrument (they duplicate the form into their own
 account, own the raw responses, and export at term end). Students are
 *respondents*: they only ever see a responder link (or QR) and answer.
@@ -11,7 +11,7 @@ or assignment, syllabus, slides via the QR codes below). The links stay valid
 for as long as the forms exist; recreating a form mints new ids, and this page
 must be updated in the same commit.
 
-| Form | Responder link | Duplicate link (teachers) | QR |
+| Form | Responder link | Duplicate link (instructors) | QR |
 |---|---|---|---|
 | Pre  | https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform | https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/copy | ![pre QR](qr/qr-pre.png) |
 | Post | https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform | https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/copy | ![post QR](qr/qr-post.png) |
@@ -38,17 +38,17 @@ account); only aggregates enter this repository, by PR, gated by
 `tools/validate_administration.py`. See `GOOGLE-SHEET-SETUP.md` for the Sheet
 collector alternative and `FORM-TEMPLATE-ROUTE.md` for the pipeline.
 
-## Quickstart: running your own administration (teacher)
+## Quickstart: running your own administration (instructor)
 
 1. **Owner, once:** share each form file with general access "Anyone with the
    link" as Viewer (Drive -> file -> Share). Without this the /copy links show
    a request-access prompt.
-2. **Teacher:** open the /copy link for the form you need (pre and/or post)
+2. **Instructor:** open the /copy link for the form you need (pre and/or post)
    while signed into the account that should own the course data; click "Make a
    copy". The copy lands in your Drive, unconnected to the owner's.
-3. **Teacher:** publish the copy (Published options -> Accepting responses ->
+3. **Instructor:** publish the copy (Published options -> Accepting responses ->
    Save) and copy ITS responder link — that URL is what your students see.
-4. **Teacher:** distribute the responder link (LMS announcement/assignment,
+4. **Instructor:** distribute the responder link (LMS announcement/assignment,
    syllabus, slide QR). Do not edit wording inside the copy; the description's
    "Spec version" line is the vintage check.
 5. **Term end:** export your copy's response sheet to CSV and map it with
@@ -58,10 +58,10 @@ collector alternative and `FORM-TEMPLATE-ROUTE.md` for the pipeline.
 6. **Aggregate only enters the repository by PR**, gated by
    `tools/validate_administration.py`; raw responses never enter git.
 
-## Duplicating the forms for your own use (the teacher-user adopts the instrument)
+## Duplicating the forms for your own use (the instructor-user adopts the instrument)
 
-"User" throughout the duplication steps = the adopting teacher, not a student:
-a teacher duplicates the template into their own account, owns the raw
+"User" throughout the duplication steps = the adopting instructor, not a student:
+an instructor duplicates the template into their own account, owns the raw
 responses, and contributes aggregates back.
 
 Google Forms:
