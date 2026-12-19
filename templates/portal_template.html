@@ -111,6 +111,7 @@ svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-mo
 .mbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
 .mbtn:disabled{opacity:.4;cursor:not-allowed}
 .cmp-meta{font-size:12.5px;color:var(--mut);margin:0 0 12px}
+.cmp-notes{font-size:12px;color:var(--mut);margin:12px 0 0;line-height:1.55}
 .la,.lb{display:inline-flex;align-items:center;gap:8px;font-size:13px;margin:0 16px 8px 0}
 .la::before,.lb::before{content:"";width:10px;height:10px;border-radius:2px}
 .la::before{background:var(--acc)}
@@ -193,6 +194,7 @@ Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.</p>
 </div>
 <div id="cmpLegend" style="margin-top:12px"></div>
 <div id="cmpOut" aria-live="polite"></div>
+<p class="cmp-notes">Footnotes: <b>†</b> the bar's source does not publish per-item respondent counts for this measure (block-mean tables report the mean alone), so the bar shows the published mean without an n. <b>‡</b> n/c = not collected: this source never fielded this item; it is not a zero, never enters a delta, and is excluded from comparable counts. <b>§</b> n/a = delta undefined: one side of the pair lacks a value for this measure, and delta requires both.</p>
 </div>
 <!-- AUTO:compare -->
 <!-- /AUTO:compare -->
@@ -315,8 +317,8 @@ function avail(m){return IS.items.some(function(it){return get(it,selA.value,m)&
 if(!avail(M))M=["post","pre","gain"].filter(avail)[0]||"post";
 function bar(v,n,scale,cls){
 var t=document.createElement("div");t.className="track "+cls+(v/scale>0.36?" in":"");t.style.width=Math.max(1.2,v/scale*100).toFixed(1)+"%";
-var s=document.createElement("span");s.className="v";s.textContent=v.toFixed(2)+(n?" (n="+n+")":"");t.appendChild(s);return t}
-function miss(){var t=document.createElement("div");t.className="track miss";var s=document.createElement("span");s.className="v";s.textContent="n/c";t.appendChild(s);return t}
+var s=document.createElement("span");s.className="v";s.textContent=v.toFixed(2)+(n?" (n="+n+")":"");if(!n){var f=document.createElement("sup");f.className="fn";f.textContent="†";s.appendChild(f);}t.appendChild(s);return t}
+function miss(){var t=document.createElement("div");t.className="track miss";var s=document.createElement("span");s.className="v";s.textContent="n/c";var f=document.createElement("sup");f.className="fn";f.textContent="‡";s.appendChild(f);t.appendChild(s);return t}
 function render(){
 Array.prototype.forEach.call(document.querySelectorAll(".cmp-meas .mbtn"),function(b){b.setAttribute("aria-pressed",b.dataset.m===M);b.disabled=!avail(b.dataset.m)});
 var la="",lb="";IS.sources.forEach(function(s){if(s.slug===selA.value)la=s.label;if(s.slug===selB.value)lb=s.label});
@@ -344,7 +346,7 @@ bars.appendChild(av?bar(av[0],av[1],scale,"a"):miss());
 bars.appendChild(bv?bar(bv[0],bv[1],scale,"b"):miss());
 var d=document.createElement("div");d.className="cmp-d";
 if(av&&bv){var dv=bv[0]-av[0];d.textContent=(dv>0?"+":"")+dv.toFixed(2);if(dv>0.05)d.className="cmp-d pos";else if(dv<-0.05)d.className="cmp-d neg"}
-else d.textContent="n/a";
+else{d.textContent="n/a";var f=document.createElement("sup");f.className="fn";f.textContent="§";d.appendChild(f);}
 row.appendChild(lbl);row.appendChild(bars);row.appendChild(d);out.appendChild(row)})});
 if(!tot)out.innerHTML='<p class="cmp-meta">No shared items for this pair on this measure. Try another measure or pair.</p>';
 else{var p=document.createElement("p");p.className="cmp-meta";p.textContent=tot+" items comparable between the two selections on "+M+" means.";out.insertBefore(p,out.firstChild)}
