@@ -29,20 +29,23 @@ ever sees individual rows, and the repo still receives only aggregates.
    script.google.com, run `buildForm` with `buildForm.mode = "pre"`, then
    `"post"`. It creates both forms from the published spec URL and logs the
    edit URLs.
-2. Share as template: open each form's EDIT url and replace the trailing
-   `/edit` with `/copy` (instant "Make a copy" prompt) or
-   `/template/preview` (shows a "Use template" button). Workspace admins can
-   additionally submit to the organization's template gallery.
-3. Adopters open the link, get their own copy in their own Drive, publish it,
-   and collect. Their copy starts with zero responses and is not connected to
+2. Share duplication: Google exposes no stable public copy surface — `/copy`
+   and `/edit` paths derived from the form URLs return Drive's "file does not
+   exist" (verified 2026-12-18 against both id spaces), and the community
+   `/copy` trick is account- and tenant-dependent. Adoption therefore happens
+   by the adopter running step 1 in their OWN Apps Script project: same spec
+   URL, same questions, same order, their own copy. Workspace admins can
+   additionally submit to the organization's template gallery if desired.
+3. Adopters run the builder in their own account, publish it, and collect.
+   Their form starts with zero responses and is not connected to
    yours — that is the point.
 4. End of term the adopter downloads the response CSV and runs the converter
    (above), or sends you the CSV and you run it.
 
-Caveats: the `/copy` trick works on the edit-view link, never on the responder
-link; a duplicated copy is a snapshot — if the canonical instrument changes,
-adopters re-duplicate (the spec's `spec_version` and the form description make
-the vintage visible).
+Caveats: a duplicated form is a snapshot — if the canonical instrument changes,
+adopters re-run the builder (the spec's `spec_version` and the form description
+make the vintage visible). Do not distribute `/copy` links as the adoption
+mechanism; they are not a supported surface.
 
 ## Microsoft Forms
 

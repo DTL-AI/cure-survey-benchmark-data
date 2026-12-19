@@ -83,8 +83,8 @@ function buildForm() {
   var fid = form.getId();
   Logger.log("Edit:  https://docs.google.com/forms/d/" + fid + "/edit");
   Logger.log("View:  https://docs.google.com/forms/d/" + fid + "/viewform");
-  Logger.log("Template link: open the EDIT url, replace /edit with /copy " +
-               "(or /template/preview) and share that link.");
+  Logger.log("Duplication: adopters run this builder in their own project; " +
+               "no stable public /copy link exists.");
   return form.getId();
 }
 
