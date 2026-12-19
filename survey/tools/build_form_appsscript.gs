@@ -34,9 +34,11 @@ function buildForm() {
   var order = ["attitudes", "course_elements"];
   if (mode === "post") order = order.concat(["learning_gains", "overall"]);
 
-  order.forEach(function (name) {
+  order.forEach(function (name, idx) {
     var block = sections[name] || {};
-    if (block.title) form.addPageBreakItem().setTitle(block.title);
+    // A page break before the FIRST section would create an empty leading
+    // page; only separate sections from each other.
+    if (idx > 0 && block.title) form.addPageBreakItem().setTitle(block.title);
     (block.items || []).forEach(function (it) {
       form.addScaleItem().setTitle(it.text).setRequired(true);
     });
