@@ -58,6 +58,17 @@ with an expiration date and ask adopters to click "Make a copy".
 Export -> converter handles the headers ("Start of response"/"End of response"
 plus question titles).
 
+## After you run the builder (checklist)
+
+1. Each run creates a NEW form ("CURE course survey (pre|post)"); delete
+   superseded forms from Drive so old responder links stop working.
+2. A new form is a DRAFT: open its Edit URL and publish it (Published options
+   -> Accepting responses -> Save). Unpublished, the viewform link 404s for
+   anonymous respondents.
+3. "Copy responder link" from that dialog is the student-facing link.
+4. Never edit wording inside a form; duplicate the template instead. The form
+   description carries the spec version so vintage is visible.
+
 ## Privacy posture (unchanged)
 
 - Individual rows live only in the adopter's own tenant storage.

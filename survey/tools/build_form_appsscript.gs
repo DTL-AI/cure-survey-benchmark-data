@@ -10,6 +10,22 @@
  * -> paste this file -> run buildForm with MODE set to "pre", then "post".
  * Authorize when prompted (FormApp + UrlFetchApp scopes).
  *
+ * Operational checklist after each run:
+ *  1. Each run creates a NEW form titled "CURE course survey (pre|post)";
+ *     old runs are NOT updated in place, so delete superseded forms from
+ *     Drive so their responder links stop working.
+ *  2. A freshly created form is a DRAFT: open its Edit URL and publish it
+ *     (Published options -> Accepting responses -> Save). Until published,
+ *     the viewform link returns "Page Not Found" to anonymous respondents.
+ *  3. Copy the responder link from the Published options dialog ("Copy
+ *     responder link"); that is the link students open - no login needed.
+ *  4. Never edit wording inside a form; duplicate the template instead, so
+ *     every copy matches the published spec (check the description's
+ *     "Spec version" line when in doubt).
+ *  5. The first respondent page opens directly on the first section; section
+ *     breaks appear BETWEEN sections only (an earlier builder version left an
+ *     empty leading page - fixed; re-paste this file if your copy predates it).
+ *
  * The question wording, order, choice order and required flags all come from
  * https://dtl-ai.github.io/cures/survey/spec/core_items.json , so a duplicated
  * template always matches the canonical instrument.
