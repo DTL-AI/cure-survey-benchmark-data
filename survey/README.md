@@ -28,6 +28,28 @@ adopters duplicate into their own tenant, export the response CSV, and map it
 with `survey/tools/forms_csv_to_responses.py` — see
 `docs/survey/FORM-TEMPLATE-ROUTE.md`.
 
+## What you will see on the Google side (image guide)
+
+Two screens surprise people the first time you run the collector or the form
+builder. Both are expected, and both concern **your own** unverified personal
+project — no third party is involved:
+
+1. **Unverified-app warning.** The developer shown is your own address. If you
+   initiated the flow, continue via the "Go to Untitled project (unsafe)" link —
+   that project is yours:
+
+   ![Google unverified-app warning screen](../docs/survey/guides/google-oauth-unverified-warning.png)
+
+2. **OAuth consent with scopes.** Select all: the forms scope lets the builder
+   create your pre/post forms, and the external-service scope covers the
+   script's fetch of the published spec JSON:
+
+   ![Google OAuth consent scopes screen](../docs/survey/guides/google-oauth-consent-scopes.png)
+
+After you allow, the script runs and the Apps Script logger prints an Edit and a
+Share URL per form mode. Full setup and the privacy notes:
+`docs/survey/GOOGLE-SHEET-SETUP.md`.
+
 ## How it fits the pipeline
 
     spec (generated)  ->  survey app (pre / post)  ->  merged JSON  ->  administration CSV + YAML
