@@ -1,0 +1,66 @@
+# Form-template route (Google Forms / Microsoft Forms)
+
+The lowest-friction distribution path: build the instrument once as a form
+template, share the template, and every adopting instructor duplicates it into
+their own tenant. Raw responses then live in the adopter's own platform storage
+(Google Forms response sheet, or an MS Forms/OneDrive workbook) — nobody else
+ever sees individual rows, and the repo still receives only aggregates.
+
+## Why this route works with the pipeline
+
+- The form's wording, order, choice order and required flags should come from
+  the generated spec (`docs/survey/spec/core_items.json`), not from hand
+  typing, so a duplicated template matches the canonical instrument and the
+  `survey-spec-drift.yml` gate.
+- Exports come back as CSV (Google: Forms -> responses -> spreadsheet;
+  MS: Forms -> "Open in Excel" -> download as CSV). One row per response,
+  question texts as column headers.
+- `survey/tools/forms_csv_to_responses.py` maps those headers onto canonical
+  `item_key`s by similarity (both Google-style and MS-style headers), writes
+  one schema-1 response JSON per row, and reports unmatched columns instead of
+  dropping them silently.
+- From there the existing chain is unchanged:
+  `responses_to_administration.py --in <folder>` -> `validate_administration.py`
+  -> PR into `data/`.
+
+## Google Forms
+
+1. Build the template: paste `survey/tools/build_form_appsscript.gs` into
+   script.google.com, run `buildForm` with `buildForm.mode = "pre"`, then
+   `"post"`. It creates both forms from the published spec URL and logs the
+   edit URLs.
+2. Share as template: open each form's EDIT url and replace the trailing
+   `/edit` with `/copy` (instant "Make a copy" prompt) or
+   `/template/preview` (shows a "Use template" button). Workspace admins can
+   additionally submit to the organization's template gallery.
+3. Adopters open the link, get their own copy in their own Drive, publish it,
+   and collect. Their copy starts with zero responses and is not connected to
+   yours — that is the point.
+4. End of term the adopter downloads the response CSV and runs the converter
+   (above), or sends you the CSV and you run it.
+
+Caveats: the `/copy` trick works on the edit-view link, never on the responder
+link; a duplicated copy is a snapshot — if the canonical instrument changes,
+adopters re-duplicate (the spec's `spec_version` and the form description make
+the vintage visible).
+
+## Microsoft Forms
+
+No public creation API, so the template is built by hand once per tenant:
+use the same question list (pull it from the spec with
+`python -c "import json;s=json.load(open('docs/survey/spec/core_items.json'));
+[print(i['text']) for b in s['sections'].values() for i in b['items']]"`),
+scale questions as 5-point rating, stem intent as a choice in benchmark order,
+linking sentence as a required text question, anonymous responses. Tenant UIs
+differ: some expose "Duplicate"/"Collaborate" on a shared form, some do not —
+check yours; where duplication is unavailable, share a master copy as an editor
+with an expiration date and ask adopters to click "Make a copy".
+Export -> converter handles the headers ("Start of response"/"End of response"
+plus question titles).
+
+## Privacy posture (unchanged)
+
+- Individual rows live only in the adopter's own tenant storage.
+- The linking sentence is a quasi-identifier: keep response storage private,
+  retain per your IRB conditions.
+- Only aggregates enter this repo, by PR, gated by `validate_administration.py`.

@@ -20,6 +20,14 @@ end of term, download the Sheet as CSV and run
 `responses_to_administration.py --gsheet` so only aggregates enter this repo.
 Full steps and the privacy notes live in `docs/survey/GOOGLE-SHEET-SETUP.md`.
 
+**Form-template route (for sharing the instrument with other instructors):**
+build the pre/post forms once as Google Forms templates (`survey/tools/
+build_form_appsscript.gs` generates both from the published spec) and share
+`/copy` template links, or rebuild the same question list by hand in MS Forms;
+adopters duplicate into their own tenant, export the response CSV, and map it
+with `survey/tools/forms_csv_to_responses.py` — see
+`docs/survey/FORM-TEMPLATE-ROUTE.md`.
+
 ## How it fits the pipeline
 
     spec (generated)  ->  survey app (pre / post)  ->  merged JSON  ->  administration CSV + YAML

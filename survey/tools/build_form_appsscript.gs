@@ -1,0 +1,66 @@
+/**
+ * Builds the CURE pre/post survey as a Google Form from the published spec.
+ *
+ * Run this once per form mode (pre / post) in the Google account that should
+ * own the template, then share the template (see
+ * docs/survey/FORM-TEMPLATE-ROUTE.md): recipients duplicate it into their own
+ * tenant and never touch yours.
+ *
+ * Setup: Google Sheet or Drive -> Extensions / script.google.com -> new project
+ * -> paste this file -> run buildForm with MODE set to "pre", then "post".
+ * Authorize when prompted (FormApp + UrlFetchApp scopes).
+ *
+ * The question wording, order, choice order and required flags all come from
+ * https://dtl-ai.github.io/cures/survey/spec/core_items.json , so a duplicated
+ * template always matches the canonical instrument.
+ */
+
+var SPEC_URL = "https://dtl-ai.github.io/cures/survey/spec/core_items.json";
+
+function buildForm() {
+  var res = UrlFetchApp.fetch(SPEC_URL, { muteException: false });
+  var spec = JSON.parse(res.getContentText());
+  var mode = buildForm.mode || "pre";
+
+  var form = FormApp.create("CURE course survey (" + mode + ")");
+  form.setDescription(
+    "CURE pre/post instrument (Lopatto/Jaworski, Grinnell College, CC BY-NC-SA 4.0). " +
+    "Mode: " + mode + ". Spec version " + spec.spec_version + ". " +
+    "Duplicate this form for your own course; do not edit the wording.");
+  form.setCollectEmail(false);
+  form.setLimitOneResponsePerUser(false);
+
+  var sections = spec.sections;
+  var order = ["attitudes", "course_elements"];
+  if (mode === "post") order = order.concat(["learning_gains", "overall"]);
+
+  order.forEach(function (name) {
+    var block = sections[name] || {};
+    if (block.title) form.addPageBreakItem().setTitle(block.title);
+    (block.items || []).forEach(function (it) {
+      form.addScaleItem().setTitle(it.text).setRequired(true);
+    });
+  });
+
+  if (spec.stem_intent && spec.stem_intent.question) {
+    form.addPageBreakItem().setTitle("STEM intent");
+    form.addMultipleChoiceItem()
+        .setTitle(spec.stem_intent.question)
+        .setChoiceValues(spec.stem_intent.options)
+        .setRequired(true);
+  }
+
+  var link = spec.linking && spec.linking[mode];
+  if (link && link.question) {
+    form.addPageBreakItem().setTitle("Linking sentence");
+    form.addTextItem().setTitle(link.question).setRequired(true);
+  }
+
+  Logger.log("Edit:  " + form.getEditResponseUrl());
+  Logger.log("Share: " + form.getPublishedUrl());
+  Logger.log("Template link: open the EDIT url, replace /edit with /copy " +
+               "(or /template/preview) and share that link.");
+  return form.getId();
+}
+
+buildForm.mode = "pre";  // flip to "post" and run again for the second form
