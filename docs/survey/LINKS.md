@@ -23,6 +23,17 @@ make a copy; the duplicate lands in the visitor's own Drive, unconnected to
 your form and with zero responses. Without that sharing setting the /copy link
 prompts for access instead.
 
+**Caveat on the /copy links:** `/copy` is a community-known trick, not a
+documented stable Google surface. Depending on the visitor's account, tenant
+policy and the sharing state above, it can show a sign-in loop, an access
+request, or a not-found page. It is kept here as a convenience, not a
+guarantee. **The guaranteed adoption path is the builder:** an instructor runs
+`survey/tools/build_form_appsscript.gs` in their own Apps Script project and
+Google rebuilds the form from the published spec in their account (proven in
+the owner account on 2026-12-18: both pre and post forms were created this
+way). The MS Forms manual build in `FORM-TEMPLATE-ROUTE.md` is the third
+route. If `/copy` fails for a visitor, they use the builder, not a retry.
+
 **Deriving these links:** the responder URL (`…/d/e/<FORM_ID>/viewform`) yields
 the `/copy` duplicate link by swapping the last segment to `/copy` (route
 verified: anonymous visitors get the Google sign-in gate, then the copy
@@ -45,7 +56,11 @@ collector alternative and `FORM-TEMPLATE-ROUTE.md` for the pipeline.
    a request-access prompt.
 2. **Instructor:** open the /copy link for the form you need (pre and/or post)
    while signed into the account that should own the course data; click "Make a
-   copy". The copy lands in your Drive, unconnected to the owner's.
+   copy". The copy lands in your Drive, unconnected to the owner's. **If no copy
+   prompt appears** (the trick can be blocked by account or tenant), skip the
+   link: run the builder in your own Apps Script project instead — same
+   questions, same order, guaranteed (see the caveat above and
+   `survey/tools/build_form_appsscript.gs`).
 3. **Instructor:** publish the copy (Published options -> Accepting responses ->
    Save) and copy ITS responder link — that URL is what your students see.
 4. **Instructor:** distribute the responder link (LMS announcement/assignment,
