@@ -1,10 +1,15 @@
 # Live responder links — Spring 2027
 
+Terminology: in this documentation the **user** is the *teacher* — the
+instructor adopting the instrument (they duplicate the form into their own
+account, own the raw responses, and export at term end). Students are
+*respondents*: they only ever see a responder link (or QR) and answer.
+
 The two Google Forms responder links for the current administration. These are
-the student-facing URLs; post them where the students are (LMS announcement or
-assignment, syllabus, slides via the QR codes below). The links stay valid for
-as long as the forms exist; recreating a form mints new ids, and this page must
-be updated in the same commit.
+the respondent-facing URLs; post them where the students are (LMS announcement
+or assignment, syllabus, slides via the QR codes below). The links stay valid
+for as long as the forms exist; recreating a form mints new ids, and this page
+must be updated in the same commit.
 
 | Form | Responder link | QR |
 |---|---|---|
@@ -16,7 +21,11 @@ account); only aggregates enter this repository, by PR, gated by
 `tools/validate_administration.py`. See `GOOGLE-SHEET-SETUP.md` for the Sheet
 collector alternative and `FORM-TEMPLATE-ROUTE.md` for the pipeline.
 
-## Duplicating the forms for your own use (adopters)
+## Duplicating the forms for your own use (the teacher-user adopts the instrument)
+
+"User" throughout the duplication steps = the adopting teacher, not a student:
+a teacher duplicates the template into their own account, owns the raw
+responses, and contributes aggregates back.
 
 Google Forms:
 
