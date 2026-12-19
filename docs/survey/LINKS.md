@@ -23,10 +23,15 @@ make a copy; the duplicate lands in the visitor's own Drive, unconnected to
 your form and with zero responses. Without that sharing setting the /copy link
 prompts for access instead.
 
-**Deriving these links:** all three share one form id taken from the responder
-URL (`…/d/e/<FORM_ID>/viewform`). Replace the last path segment: `/edit` for
-the owner's editor (owner-only), `/copy` for the teacher duplication prompt
-(any signed-in visitor once sharing is open), `/viewform` for respondents.
+**Deriving these links:** the responder URL (`…/d/e/<FORM_ID>/viewform`) yields
+the `/copy` duplicate link by swapping the last segment to `/copy` (route
+verified: anonymous visitors get the Google sign-in gate, then the copy
+prompt). The **editor** URL is NOT derivable from the responder link:
+`…/edit` paths return Drive's "file does not exist" for anonymous visitors in
+both namespaces, and the editor entry point owners should use is Drive
+(drive.google.com -> the form file -> open) or the Edit URL the Apps Script
+logger prints after each run (its `<fid>` comes from `form.getId()`, a
+different id space than the published `/e/` id).
 
 Individual responses land in the form owner's response sheet (the owner's Google
 account); only aggregates enter this repository, by PR, gated by
