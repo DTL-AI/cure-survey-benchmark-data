@@ -30,29 +30,11 @@ with `survey/tools/forms_csv_to_responses.py` — see
 
 ## What you will see on the Google side (image guide)
 
-Two screens surprise people the first time you run the collector or the form
-builder. Both are expected, and both concern **your own** unverified personal
-project — no third party is involved:
+In the order you will meet them: the editor first, then the two warnings that
+clicking Run triggers, one after the other. Both warnings are expected, and both
+concern **your own** unverified personal project — no third party is involved:
 
-1. **Unverified-app warning.** The developer shown is your own address. If you
-   initiated the flow, continue via the "Go to Untitled project (unsafe)" link —
-   that project is yours:
-
-   ![Google unverified-app warning screen](../docs/survey/guides/google-oauth-unverified-warning.png)
-
-2. **OAuth consent with scopes.** Select all: the forms scope lets the builder
-   create your pre/post forms, and the external-service scope covers the
-   script's fetch of the published spec JSON:
-
-   ![Google OAuth consent scopes screen](../docs/survey/guides/google-oauth-consent-scopes.png)
-
-3. **Apps Script editor while running.** The mode lives on the last line of the
-   file (`buildForm.mode = "pre";` — flip to `"post"` and run again); the
-   Execution log pane shows started/completed plus the logger's Edit/View URLs:
-
-   ![Apps Script mode switch and execution log](../docs/survey/guides/apps-script-mode-switch-execution-log.png)
-
-4. **The Apps Script editor itself.** Paste the repo file's contents into
+1. **The Apps Script editor itself.** Paste the repo file's contents into
    `Code.gs` here (Files sidebar left; Run/Debug and the function picker in the
    toolbar; Execution log button top right). The editor copy does NOT update
    from GitHub by itself — after any repo change, select all in the editor,
@@ -61,6 +43,24 @@ project — no third party is involved:
    save:
 
    ![Apps Script editor layout](../docs/survey/guides/apps-script-editor-layout.png)
+
+2. **Unverified-app warning — first warning, appears when you click Run.** The
+   developer shown is your own address. If you initiated the flow, continue via
+   the "Go to Untitled project (unsafe)" link — that project is yours:
+
+   ![Google unverified-app warning screen](../docs/survey/guides/google-oauth-unverified-warning.png)
+
+3. **OAuth consent with scopes — second warning.** Select all: the forms scope
+   lets the builder create your pre/post forms, and the external-service scope
+   covers the script's fetch of the published spec JSON:
+
+   ![Google OAuth consent scopes screen](../docs/survey/guides/google-oauth-consent-scopes.png)
+
+4. **The editor while running.** The mode lives on the last line of the file
+   (`buildForm.mode = "pre";` — flip to `"post"` and run again); the Execution
+   log pane shows started/completed plus the logger's Edit/View URLs:
+
+   ![Apps Script mode switch and execution log](../docs/survey/guides/apps-script-mode-switch-execution-log.png)
 
 After you allow, the script runs and the Apps Script logger prints an Edit and a
 Share URL per form mode. Full setup and the privacy notes:
