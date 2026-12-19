@@ -1,4 +1,4 @@
-# Live responder links — Spring 2027
+# Live responder links
 
 Terminology: in this documentation the **user** is the *teacher* — the
 instructor adopting the instrument (they duplicate the form into their own
