@@ -138,7 +138,9 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
   `post_gain_mean` name meant the same post-course rating and now maps to
   `post_mean`); `cure_mean`/`sure_mean` (benchmark
   learning gains — CURE cohort vs the Survey of Undergraduate Research Experiences
-  (SURE) comparison cohort, **not** two time points);
+  (SURE) comparison cohort, **not** two time points; the Compare tool plots
+  `cure_mean` as the benchmark's post-course learning-gains values and omits
+  `sure_mean`, which is the comparison cohort, not a time point);
   `post_mean`/`post_sd` (overall, Yan tables); `pre_percent`/`post_percent`,
   `pre_count`/`post_count` (stem intent); `count_*` (reasons, 1–3 scale);
   `t`/`p`/`d` (Yan unmatched-cohort tests). Each file's YAML lists its full measure set.

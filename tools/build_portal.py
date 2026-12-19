@@ -205,7 +205,10 @@ SECNAMES = {"attitudes": "Attitudes toward science",
             "overall": "Course overall",
             "degree_aspirations": "Degree aspirations"}
 MEAS_NAME = {"post_mean": "post", "pre_mean": "pre",
-             "post_gain_mean": "post"}  # legacy name = post-course rating (course elements)
+             "post_gain_mean": "post",  # legacy name = post-course rating (course elements)
+             "cure_mean": "post"}       # benchmark learning-gains CURE-cohort mean: the same
+                                        # post-course gain rating under its cohort name;
+                                        # sure_mean is the comparison cohort, never a time point
 
 
 def compare_island(reg, by_src, src_order):
