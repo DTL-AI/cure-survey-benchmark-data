@@ -379,7 +379,7 @@ cmp.dropna().mean()   # 3.59 national  vs  3.55 Morgan civil engineering CURE</p
 </div>
 <footer><div class="wrap">
 <!-- AUTO:updated -->
-<p>Portal regenerated 2026-12-19 from 1,310 rows across 8 sources by tools/build_portal.py (static SVG charts, no external libraries).</p>
+<p>Portal regenerated 2026-12-18 from 1,310 rows across 8 sources by tools/build_portal.py (static SVG charts, no external libraries).</p>
 <!-- /AUTO:updated -->
 <p>Part of <a href="../">CURESuite</a>, Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.
 License: CC BY 4.0 for this pack (see LICENSE). Third-party terms: Grinnell survey instruments (ROLE/SURE/CURE/RISC family) are CC BY-NC-SA 4.0
@@ -419,6 +419,7 @@ var scale=(sec.name==="stem_intent"||sec.name==="degree_aspirations")?100:5;
 var both=rows.filter(function(it){return get(it,selA.value,M)&&get(it,selB.value,M)}).length;tot+=both;
 var h=document.createElement("h3");h.className="cmp-sec";h.textContent=sec.title+" ";
 var cnt=document.createElement("span");cnt.className="cmp-cnt";cnt.textContent="("+both+" of "+rows.length+" comparable)";h.appendChild(cnt);out.appendChild(h);
+if(both===0){var z=document.createElement("p");z.className="cmp-meta";z.textContent="No values on both sides for this measure: one or both selections lack this section's mean measures (counts-only or absent from that source). Coverage is listed in the Sections table above; absence is not zero.";out.appendChild(z);}
 var axisw=document.createElement("div");axisw.className="cmp-scale";
 var axis=document.createElement("div");axis.className="cmp-axis";
 (scale===100?[25,50,75,100]:[1,2,3,4,5]).forEach(function(t){var i=document.createElement("i");i.style.left=(t/scale*100)+"%";i.textContent=t;axis.appendChild(i)});
