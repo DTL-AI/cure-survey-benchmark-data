@@ -34,7 +34,8 @@ with `survey/tools/forms_csv_to_responses.py` — see
 ## What you will see on the Google side (image guide)
 
 In the order you will meet them: the editor first, then the two warnings that
-clicking Run triggers, one after the other. Both warnings are expected, and both
+clicking Run triggers, one after the other, and later the copy prompt when an
+instructor duplicates a form. Both warnings are expected, and both
 concern **your own** unverified personal project — no third party is involved:
 
 1. **The Apps Script editor itself.** Paste the repo file's contents into
@@ -64,6 +65,19 @@ concern **your own** unverified personal project — no third party is involved:
    log pane shows started/completed plus the logger's Edit/View URLs:
 
    ![Apps Script mode switch and execution log](../docs/survey/guides/apps-script-mode-switch-execution-log.png)
+
+5. **The copy prompt.** When an instructor (signed in, with the form file
+   shared to anyone-viewer) opens a file-id-namespace `/copy` link, Google
+   asks to make a copy; the duplicate lands in the clicking account's Drive,
+   unconnected to yours and with zero responses. Verified on both forms
+   2026-12-18 — the pre and post prompts are identical apart from the name:
+
+   ![Copy prompt, pre form](../docs/survey/guides/copy-prompt-pre.png)
+   ![Copy prompt, post form](../docs/survey/guides/copy-prompt-post.png)
+
+   If the prompt never appears for a visitor (sharing closed, or tenant
+   policy), that instructor runs the builder in their own project instead —
+   the guaranteed route.
 
 After you allow, the script runs and the Apps Script logger prints an Edit and a
 Share URL per form mode. Full setup and the privacy notes:
