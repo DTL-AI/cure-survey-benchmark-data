@@ -147,15 +147,17 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
     <p class="sub">${esc(TERM)}${EXT ? " · " + esc(EXT.replace(/.json$/i, "")) : ""}</p>
     <a class="pick" href="${link("pre")}"><strong>Pre-survey</strong><span>At the start of the course — before the first module.</span></a>
     <a class="pick" href="${link("post")}"><strong>Post-survey</strong><span>At the end of the course — after the last module.</span></a>
-    <div class="btns">
-      <button type="button" onclick="window.open('${COPY_PRE}','_blank','noopener')">Copy the Pre Survey</button>
-      <button type="button" onclick="window.open('${COPY_POST}','_blank','noopener')">Copy the Post Survey</button>
-      <button type="button" onclick="window.open('${VIEW_PRE}','_blank','noopener')">Try Google Form (pre)</button>
-      <button type="button" onclick="window.open('${VIEW_POST}','_blank','noopener')">Try Google Form (post)</button>
-    </div>
-    <p class="sub">If you already answered one of these, take the other one and reuse the same linking sentence.
-    The Copy buttons open Google's make-a-copy prompt (signed-in account; form file shared to anyone-viewer);
-    the Try buttons open the respondent view a student would see.</p>`;
+    <div class="card">
+      <div class="btns">
+        <button type="button" onclick="window.open('${COPY_PRE}','_blank','noopener')">Copy the Pre Survey</button>
+        <button type="button" onclick="window.open('${COPY_POST}','_blank','noopener')">Copy the Post Survey</button>
+        <button type="button" onclick="window.open('${VIEW_PRE}','_blank','noopener')">Try Google Form (pre)</button>
+        <button type="button" onclick="window.open('${VIEW_POST}','_blank','noopener')">Try Google Form (post)</button>
+      </div>
+      <p class="sub">If you already answered one of these, take the other one and reuse the same linking sentence.
+      The Copy buttons open Google's make-a-copy prompt (signed-in account; form file shared to anyone-viewer);
+      the Try buttons open the respondent view a student would see.</p>
+    </div>`;
   return;
 }
 
