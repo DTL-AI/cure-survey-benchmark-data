@@ -3,8 +3,9 @@
 Static web app that collects the pre- and post-course CURE survey in a browser
 and converts the responses into a publishable aggregate administration for this
 repository. No server, no accounts, no third-party survey vendor: the form is
-plain HTML, responses live only in the browser's local storage or in files the
-respondent downloads, and only aggregates ever enter the repo.
+plain HTML, responses live in the browser's local storage, optionally in a
+private Google Sheet the instructor owns (Apps Script collector), or in files
+the respondent downloads, and only aggregates ever enter the repo.
 
 The instrument itself belongs to Lopatto/Jaworski (Grinnell College), CC
 BY-NC-SA 4.0. This app renders it; it does not relicense it.
@@ -29,7 +30,14 @@ python3 survey/tools/build_spec.py > docs/survey/spec/core_items.json
 ```
 
 Hosted (default): `https://dtl-ai.github.io/cures/survey/` (GitHub Pages, pushed
-with main). Share the course links:
+with main). **One link per course** — students pick Pre or Post on the landing
+page, so one QR code on the slide covers the whole semester:
+
+```
+https://dtl-ai.github.io/cures/survey/?course=example_course&term=Spring-2027&ext=example_course.json
+```
+
+The explicit mode links still work (useful for separate pre/post QR codes):
 
 ```
 https://dtl-ai.github.io/cures/survey/?form=pre&course=example_course&term=Spring-2027&ext=example_course.json
@@ -45,16 +53,39 @@ python3 -m http.server 8000 --directory docs/survey   # http://localhost:8000/?f
 Classroom administration (recommended, mirrors Yan et al.'s in-person advice
 and avoids attrition): open the link once per device with `&kiosk=1` appended,
 students pass the device through, each submission is recorded locally and the
-screen returns to a blank thank-you. When the session ends, open
+screen returns to a blank thank-you. When the session ends, open the same
+course link with `&admin=1` to see the collected count and download the merged
+responses JSON. Keep that file off GitHub; it contains the linking sentences.
 
-    https://dtl-ai.github.io/cures/survey/?course=....../app/?course=...&term=...&admin=1term=....../app/?course=...&term=...&admin=1admin=1
+## Bring-your-own-device collection (phones and laptops)
 
-to see the collected count and download the merged responses JSON. Keep that
-file off GitHub; it contains the linking sentences.
+Students answering on their own devices need their responses to reach you.
+Set up the zero-backend collector once per course term (~5 minutes, lives in
+your own Google account — no third-party survey vendor):
 
-Without kiosk mode (bring-your-own-device), respondents download their own
-response file and send it to the instructor, who merges the JSON arrays by hand
-or points the converter at the folder.
+1. Create a private Google Sheet; Extensions > Apps Script; paste
+   `survey/tools/collector_appsscript.gs`; save.
+2. Deploy > New deployment > Web app; Execute as **ME**; access **ANYONE**
+   (the URL is the secret — never post it publicly).
+3. Put the `/exec` URL into the course spec as `"collect_url": "..."` and push.
+
+With a collect_url active the form POSTs each submission straight to your
+sheet after submit — students just close the tab — and the consent screen
+gains a sentence disclosing the Google transit (keep that promise in your
+exemption memo). Collect at term end: download the sheet as CSV and run the
+converter on it:
+
+```bash
+python3 survey/tools/responses_to_administration.py \
+    --gsheet responses.csv --source morgan_spring2027_ce \
+    --term "Spring 2027" --institution "Morgan State University" \
+    --discipline "civil engineering CURE" --course-level "sophomore" \
+    --contact you@morgan.edu --outdir data
+```
+
+Without a collect_url, the no-network fallback stays: respondents download
+their own response file and send it to the instructor, who points `--in` at
+the folder of files.
 
 ## From responses to a publishable administration
 
@@ -100,8 +131,9 @@ to. Custom scale labels live in the extension's own `scales` object.
 - Custom course items are collected for course-level reporting only: the
   converter emits the standard CURE blocks, never the custom ones, into the
   publishable CSV (extend it explicitly if a custom block should be published).
-- The app adds nothing to the network: zero analytics, zero external requests
-  beyond the two spec files.
+- The app makes zero external requests beyond the two spec files **unless** a
+  course sets `collect_url`, in which case submissions also POST once to that
+  collector (disclosed on the consent screen). No analytics either way.
 
 ## Files
 
@@ -112,4 +144,5 @@ to. Custom scale labels live in the extension's own `scales` object.
 | `docs/survey/spec/example_course.json` | extension template |
 | `survey/tools/build_spec.py` | benchmark CSV to spec generator |
 | `survey/tools/responses_to_administration.py` | responses to aggregate CSV + YAML |
+| `survey/tools/collector_appsscript.gs` | BYOD collector: paste into your Google Sheet |
 | `survey/tools/forms_to_spec.py` | Google Forms header to extension spec |

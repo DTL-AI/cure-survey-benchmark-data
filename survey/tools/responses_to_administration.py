@@ -57,8 +57,12 @@ def mean(xs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="src", required=True,
+    ap.add_argument("--in", dest="src", default=None,
                     help="merged JSON array, or a directory of response JSON files")
+    ap.add_argument("--gsheet", dest="gsheet", default=None,
+                    help="CSV export of the Apps Script collector sheet (the sheet's "
+                         "'File > Download > CSV' or exported URL); rows with a "
+                         "response_json column are parsed")
     ap.add_argument("--source", required=True, help="administration stem (snake_case)")
     ap.add_argument("--term", required=True)
     ap.add_argument("--institution", required=True)
@@ -78,14 +82,31 @@ def main():
                                       spec["stem_intent"]["option_keys"])}
     opt_keys = set(spec["stem_intent"]["option_keys"])
 
-    raw = a.src
-    if os.path.isdir(raw):
-        responses = [json.load(open(os.path.join(raw, f)))
-                     for f in sorted(os.listdir(raw)) if f.endswith(".json")]
+    if bool(a.src) == bool(a.gsheet):
+        sys.exit("give exactly one of --in or --gsheet")
+    if a.gsheet:
+        import csv as _csv
+        responses = []
+        with open(a.gsheet, newline="", encoding="utf-8-sig") as fh:
+            rd = _csv.DictReader(fh)
+            jcol = next((c for c in rd.fieldnames or []
+                         if c.strip().lower() == "response_json"), None)
+            if not jcol:
+                sys.exit("gsheet CSV has no 'response_json' column")
+            for row in rd:
+                try:
+                    responses.append(json.loads(row[jcol]))
+                except (json.JSONDecodeError, TypeError):
+                    pass  # header rows pasted by hand, test junk
     else:
-        responses = json.load(open(raw))
-        if isinstance(responses, dict):
-            responses = [responses]
+        raw = a.src
+        if os.path.isdir(raw):
+            responses = [json.load(open(os.path.join(raw, f)))
+                         for f in sorted(os.listdir(raw)) if f.endswith(".json")]
+        else:
+            responses = json.load(open(raw))
+            if isinstance(responses, dict):
+                responses = [responses]
 
     parsed = [(r["form"], answers_by_item(r), (r.get("link_sentence") or "").strip())
               for r in responses if r.get("schema") == 1]

@@ -61,6 +61,11 @@
     padding:10px 0; font:12px/1.4 ui-monospace, Menlo, monospace; color:var(--muted);
     border-bottom:1px solid var(--line); margin-bottom:16px; display:none; }
   footer { color:var(--muted); font-size:12px; margin-top:28px; text-align:center; }
+  .pick { display:block; text-decoration:none; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); border-radius:12px; padding:20px; margin:0 0 14px; }
+  .pick:hover { border-color: var(--acc); }
+  .pick strong { display:block; font-size:19px; color:var(--acc); }
+  .pick span { color:var(--muted); font-size:14px; }
   table { border-collapse:collapse; width:100%; font-size:13px;
           font-family:ui-monospace, Menlo, monospace; }
   th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
@@ -85,6 +90,8 @@ const TERM = (P.get("term") || "term").replace(/[^\w -]/g, "").trim();
 const EXT = P.get("ext") ? P.get("ext").replace(/[^\w.-]/g, "") : null;
 const KIOSK = P.get("kiosk") === "1";
 const ADMIN = P.get("admin") === "1";
+const COLLECT = P.get("collect") || null;   // URL override for testing; specs use collect_url
+const FORMSET = P.get("form");              // absent -> pick-your-mode landing
 const STORE = `curesuite_${COURSE}_${TERM.replace(/\s+/g, "_")}`;
 
 const $ = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; };
@@ -125,6 +132,18 @@ if (ADMIN) {
   return;
 }
 
+// ---------- landing: one link, pick pre or post ----------
+if (FORMSET !== "pre" && FORMSET !== "post") {
+  const link = (f) => { const q = new URLSearchParams(P); q.set("form", f); return `?${q}`; };
+  document.getElementById("app").innerHTML = `
+    <h1>${esc(COURSE.replace(/[-_]/g, " "))} course survey</h1>
+    <p class="sub">${esc(TERM)}${EXT ? " · " + esc(EXT.replace(/.json$/i, "")) : ""}</p>
+    <a class="pick" href="${link("pre")}"><strong>Pre-survey</strong><span>At the start of the course — before the first module.</span></a>
+    <a class="pick" href="${link("post")}"><strong>Post-survey</strong><span>At the end of the course — after the last module.</span></a>
+    <p class="sub">If you already answered one of these, take the other one and reuse the same linking sentence.</p>`;
+  return;
+}
+
 // ---------- load specs ----------
 const qs = new URLSearchParams(location.search);
 Promise.all([
@@ -151,11 +170,16 @@ function mergedSections(core, ext) {
 function render(core, ext) {
   const app = document.getElementById("app");
   const courseName = ext.course_name || COURSE.replace(/[-_]/g, " ");
-  const consent = ext.consent ||
+  const COLLECT_URL = COLLECT || ext.collect_url || null;
+  let consent = ext.consent ||
     "This short survey asks about your experience in a course-based undergraduate " +
     "research course. Your answers are used for educational assessment and are " +
     "reported only in aggregate (no individual results are shared). Taking part is " +
     "voluntary and does not affect your grade.";
+  if (COLLECT_URL) {
+    consent += " Your completed survey is sent over the internet (via Google services) " +
+      "to your instructor's private spreadsheet; only group averages are ever published.";
+  }
   const linking = Object.assign({}, core.linking, ext.linking || {});
   const stem = Object.assign({}, core.stem_intent, ext.stem_intent || {});
 
@@ -297,26 +321,52 @@ function render(core, ext) {
         link_sentence: (form.querySelector('[name="link_sentence"]')?.value || "").trim(),
         answers
       };
-      const count = store.add(resp);
-      if (KIOSK) {
-        app.innerHTML = `<div class="card done"><h2>Thank you!</h2>
-          <p class="sub">Your response is recorded on this device (${count} total).</p></div>`;
-        prog.style.display = "none";
-        if (!qs.get("noclose")) setTimeout(() => location.reload(), 2500);
-      } else {
-        const blob = JSON.stringify(resp, null, 1);
-        const name = `survey_${FORM}_${COURSE}_${TERM.replace(/\s+/g, "_")}_${resp.submitted.slice(0, 10)}.json`;
-        app.innerHTML = "";
-        app.appendChild($(`<div class="card done"><h2>Done, one last step</h2>
-          <p class="sub">This survey stores nothing on a server. Please send your response
-          file to the instructor (or keep it; it is also saved in this browser).</p>
-          <div class="btns"><button id="dl">Download my response</button>
-          <button class="ghost" id="copy">Copy response</button></div>
-          <p class="sub" style="margin-top:14px">File: <code class="file">${esc(name)}</code></p></div>`));
-        prog.style.display = "none";
-        app.querySelector("#dl").onclick = () => download(name, blob, "application/json");
-        app.querySelector("#copy").onclick = (ev) => { navigator.clipboard.writeText(blob); ev.target.textContent = "Copied"; };
+      store.add(resp);
+      prog.style.display = "none";
+
+      const doneCard = (html) => { app.innerHTML = ""; app.appendChild($(html)); };
+      const retryCard = () => {
+        doneCard(`<div class="card done"><h2>Could not send</h2>
+          <p class="sub">Your answers are saved on this device, but the send to the
+          instructor failed (network?). Press Retry, or finish later from the same link.</p>
+          <div class="btns"><button id="retry">Retry send</button></div></div>`);
+        app.querySelector("#retry").onclick = send;
+      };
+      const successCard = () => {
+        if (KIOSK) {
+          doneCard(`<div class="card done"><h2>Thank you!</h2>
+            <p class="sub">${COLLECT_URL ? "Your response was sent to the instructor."
+              : "Your response is recorded on this device."}</p></div>`);
+          if (!qs.get("noclose")) setTimeout(() => location.reload(), 2500);
+        } else if (COLLECT_URL) {
+          doneCard(`<div class="card done"><h2>Thank you!</h2>
+            <p class="sub">Your response was submitted. You can close this tab.</p></div>`);
+        } else {
+          const blob = JSON.stringify(resp, null, 1);
+          const name = `survey_${FORM}_${COURSE}_${TERM.replace(/\s+/g, "_")}_${resp.submitted.slice(0, 10)}.json`;
+          doneCard(`<div class="card done"><h2>Done, one last step</h2>
+            <p class="sub">This survey stores nothing on a server. Please send your response
+            file to the instructor (or keep it; it is also saved in this browser).</p>
+            <div class="btns"><button id="dl">Download my response</button>
+            <button class="ghost" id="copy">Copy response</button></div>
+            <p class="sub" style="margin-top:14px">File: <code class="file">${esc(name)}</code></p></div>`);
+          app.querySelector("#dl").onclick = () => download(name, blob, "application/json");
+          app.querySelector("#copy").onclick = (ev) => { navigator.clipboard.writeText(blob); ev.target.textContent = "Copied"; };
+        }
+      };
+      function send() {
+        if (!COLLECT_URL) { successCard(); return; }
+        const btn = form.querySelector("button[type=submit]");
+        if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+        // text/plain + no-cors: simple POST, no preflight; Apps Script reads e.postData
+        fetch(COLLECT_URL, { method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(resp) })
+          .then(() => successCard())
+          .catch(() => retryCard())
+          .finally(() => { if (btn) { btn.disabled = false; btn.textContent = KIOSK ? "Submit response" : "Finish"; } });
       }
+      send();
     });
   }
 }
