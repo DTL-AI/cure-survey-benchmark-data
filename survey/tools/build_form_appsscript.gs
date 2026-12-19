@@ -56,8 +56,11 @@ function buildForm() {
     form.addTextItem().setTitle(link.question).setRequired(true);
   }
 
-  Logger.log("Edit:  " + form.getEditResponseUrl());
-  Logger.log("Share: " + form.getPublishedUrl());
+  // FormApp Form objects in current Apps Script do not expose
+  // getEditResponseUrl(); build the URLs from the form id instead.
+  var fid = form.getId();
+  Logger.log("Edit:  https://docs.google.com/forms/d/" + fid + "/edit");
+  Logger.log("View:  https://docs.google.com/forms/d/" + fid + "/viewform");
   Logger.log("Template link: open the EDIT url, replace /edit with /copy " +
                "(or /template/preview) and share that link.");
   return form.getId();
