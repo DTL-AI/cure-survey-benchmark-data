@@ -206,9 +206,11 @@ SECNAMES = {"attitudes": "Attitudes toward science",
             "degree_aspirations": "Degree aspirations"}
 MEAS_NAME = {"post_mean": "post", "pre_mean": "pre",
              "post_gain_mean": "post",  # legacy name = post-course rating (course elements)
-             "cure_mean": "post"}       # benchmark learning-gains CURE-cohort mean: the same
+             "cure_mean": "post",       # benchmark learning-gains CURE-cohort mean: the same
                                         # post-course gain rating under its cohort name;
                                         # sure_mean is the comparison cohort, never a time point
+             "pre_percent": "pre",      # percent-scale sections (STEM intent, degree
+             "post_percent": "post"}    # aspirations): same two time points, 0-100 axis
 
 
 def compare_island(reg, by_src, src_order):
@@ -221,8 +223,8 @@ def compare_island(reg, by_src, src_order):
         for r in by_src.get(s, []):
             m = MEAS_NAME.get(r["measure"])
             v = fnum(r["value"])
-            if not m or v is None:
-                continue
+            if not m or v is None or not r["item_key"]:
+                continue  # rows without item_key cannot cross-source join
             sec = r["section"]
             it = items.setdefault((sec, r["item_key"]), {"label": hyph(r["item"]),
                                                          "sec": sec, "v": {}})

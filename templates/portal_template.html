@@ -322,12 +322,12 @@ Array.prototype.forEach.call(document.querySelectorAll(".cmp-meas .mbtn"),functi
 var la="",lb="";IS.sources.forEach(function(s){if(s.slug===selA.value)la=s.label;if(s.slug===selB.value)lb=s.label});
 legend.innerHTML="";
 [[la,"la"],[lb,"lb"]].forEach(function(x){var e=document.createElement("span");e.className=x[1];e.textContent=x[0];legend.appendChild(e)});
-var meta=document.createElement("span");meta.className="cmp-meta";meta.textContent=" Delta = B minus A. Axis: published scale (0-5; STEM intent 0-100).";legend.appendChild(meta);
+var meta=document.createElement("span");meta.className="cmp-meta";meta.textContent=" Delta = B minus A. Axis: published scale (0-5; percent sections 0-100).";legend.appendChild(meta);
 out.innerHTML="";var tot=0;
 IS.sections.forEach(function(sec){
 var rows=IS.items.filter(function(it){return it.sec===sec.name&&(it.v[selA.value]||it.v[selB.value])});
 if(!rows.length)return;
-var scale=sec.name==="stem_intent"?100:5;
+var scale=(sec.name==="stem_intent"||sec.name==="degree_aspirations")?100:5;
 var both=rows.filter(function(it){return get(it,selA.value,M)&&get(it,selB.value,M)}).length;tot+=both;
 var h=document.createElement("h3");h.className="cmp-sec";h.textContent=sec.title+" ";
 var cnt=document.createElement("span");cnt.className="cmp-cnt";cnt.textContent="("+both+" of "+rows.length+" comparable)";h.appendChild(cnt);out.appendChild(h);
