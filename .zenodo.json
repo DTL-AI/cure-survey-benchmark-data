@@ -1,0 +1,22 @@
+{
+  "title": "CURE Survey Dataset",
+  "upload_type": "dataset",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "CURE",
+    "CURE survey",
+    "course-based undergraduate research experience",
+    "survey dataset",
+    "benchmarking",
+    "STEM education",
+    "open data",
+    "higher education"
+  ],
+  "creators": [
+    {
+      "name": "Jiang, Yuhan",
+      "affiliation": "Morgan State University",
+      "orcid": "0000-0001-9661-1022"
+    }
+  ]
+}
