@@ -68,6 +68,8 @@ plus question titles).
 3. "Copy responder link" from that dialog is the student-facing link.
 4. Never edit wording inside a form; duplicate the template instead. The form
    description carries the spec version so vintage is visible.
+5. The Next button only advances once the current page's required questions are
+   answered — expected Forms behaviour; the asterisks mark required items.
 
 ## Privacy posture (unchanged)
 
