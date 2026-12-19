@@ -79,12 +79,12 @@ ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
 svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-monospace,monospace;fill:var(--mut)}svg .h{font:600 11px/1 ui-monospace,monospace;fill:var(--mut)}svg .grid{stroke:var(--line);stroke-width:1}svg text.l{cursor:default}
 @media (max-width:640px){h1{font-size:32px}.bar{gap:8px}nav.top{width:100%}}
 /* timeline of administrations */
-.tl-wrap{position:relative}
-.tl-years{position:relative;height:20px;border-bottom:1px solid var(--line)}
+.tl-wrap{position:relative;padding-top:20px}
+.tl-years{position:absolute;top:0;left:calc(236px + 12px);right:calc(64px + 12px);height:20px;border-bottom:1px solid var(--line)}
 .tl-years i{position:absolute;top:0;transform:translateX(-50%);font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal;color:var(--mut)}
-.tl-grid{position:absolute;left:0;right:0;top:20px;bottom:0;pointer-events:none}
+.tl-grid{position:absolute;left:calc(236px + 12px);right:calc(64px + 12px);top:20px;bottom:0;pointer-events:none}
 .tl-grid i{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.55}
-.tl-row{display:grid;grid-template-columns:minmax(150px,236px) 1fr 64px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tl-row{display:grid;grid-template-columns:236px 1fr 64px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .tl-lbl{font-size:12.5px;line-height:1.3}
 .tl-lbl small{display:block;color:var(--mut);font-size:11px}
 .tl-track{position:relative;height:12px}
@@ -99,7 +99,8 @@ svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-mo
 .tl-legend{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 0}
 .tl-q{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 .tl-q::before{content:"";width:28px;height:12px;border:1.5px dashed var(--mut);border-radius:4px}
-@media (max-width:700px){.tl-row{grid-template-columns:1fr 64px}.tl-lbl{grid-column:1/-1}.tl-track{grid-column:1}.tl-n{grid-column:2;align-self:end}.tl-years i.odd{display:none}}
+@media (max-width:900px){.tl-years i.odd{display:none}}
+@media (max-width:700px){.tl-row{grid-template-columns:1fr 64px}.tl-lbl{grid-column:1/-1}.tl-track{grid-column:1}.tl-n{grid-column:2;align-self:end}.tl-years,.tl-grid{left:0;right:76px}.tl-years i.odd{display:none}}
 /* compare any two administrations */
 .cmp-ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:16px 0 4px}
 .cmp-ctl>div{min-width:190px}
