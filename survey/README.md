@@ -52,6 +52,16 @@ project — no third party is involved:
 
    ![Apps Script mode switch and execution log](../docs/survey/guides/apps-script-mode-switch-execution-log.png)
 
+4. **The Apps Script editor itself.** Paste the repo file's contents into
+   `Code.gs` here (Files sidebar left; Run/Debug and the function picker in the
+   toolbar; Execution log button top right). The editor copy does NOT update
+   from GitHub by itself — after any repo change, select all in the editor,
+   paste the raw file
+   (raw.githubusercontent.com/DTL-AI/cures/main/survey/tools/build_form_appsscript.gs),
+   save:
+
+   ![Apps Script editor layout](../docs/survey/guides/apps-script-editor-layout.png)
+
 After you allow, the script runs and the Apps Script logger prints an Edit and a
 Share URL per form mode. Full setup and the privacy notes:
 `docs/survey/GOOGLE-SHEET-SETUP.md`.
