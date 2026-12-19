@@ -23,6 +23,11 @@ make a copy; the duplicate lands in the visitor's own Drive, unconnected to
 your form and with zero responses. Without that sharing setting the /copy link
 prompts for access instead.
 
+**Deriving these links:** all three share one form id taken from the responder
+URL (`…/d/e/<FORM_ID>/viewform`). Replace the last path segment: `/edit` for
+the owner's editor (owner-only), `/copy` for the teacher duplication prompt
+(any signed-in visitor once sharing is open), `/viewform` for respondents.
+
 Individual responses land in the form owner's response sheet (the owner's Google
 account); only aggregates enter this repository, by PR, gated by
 `tools/validate_administration.py`. See `GOOGLE-SHEET-SETUP.md` for the Sheet
