@@ -79,7 +79,9 @@ STEM_INTENT = {
     "options": ["Definitely yes", "It is likely", "I'm not sure",
                 "It is unlikely", "Definitely no"],
     "option_keys": ["definitely_yes", "likely", "not_sure", "unlikely", "definitely_no"],
-    "note": "Benchmark wording. Courses commonly re-word this toward STEM; "
+    "stem_intent_also_pre": True,
+    "note": "Benchmark wording, collected pre and post (benchmark CSV carries both counts). "
+            "Courses commonly re-word this toward STEM; "
             "override `question` in the course extension spec so the text is "
             "identical on the pre and post forms.",
 }

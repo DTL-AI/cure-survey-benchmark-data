@@ -165,23 +165,25 @@ def main():
         col = vals.get(key, [])
         add("overall", key, "post_mean", mean(col), len(col), note)
 
-    # stem intent: counts + percents (benchmark shape). Denominator = respondents
-    # who answered (the course's own form wording defines who answers).
-    stem_counts = Counter()
+    # stem intent: counts + percents (benchmark shape), per form. Denominator =
+    # respondents who answered that form (the course's own wording defines who).
+    stem_counts = {"pre": Counter(), "post": Counter()}
     for f, ans, _ in parsed:
-        if f != "post":
+        if f not in stem_counts:
             continue
         for _, v in ans.get("stem_intent", {}).items():
             key = stem_opts.get(v)
             if key:
-                stem_counts[key] += 1
-    stem_n = sum(stem_counts.values())
-    if stem_n:
+                stem_counts[f][key] += 1
+    for form in ("pre", "post"):
+        stem_n = sum(stem_counts[form].values())
+        if not stem_n:
+            continue
         for key in spec["stem_intent"]["option_keys"]:
-            c = stem_counts.get(key, 0)
-            rows.append([a.source, "stem_intent", key, key, "post_count",
+            c = stem_counts[form].get(key, 0)
+            rows.append([a.source, "stem_intent", key, key, f"{form}_count",
                          str(c), str(stem_n), note])
-            rows.append([a.source, "stem_intent", key, key, "post_percent",
+            rows.append([a.source, "stem_intent", key, key, f"{form}_percent",
                          f"{round(100.0 * c / stem_n, 1)}", str(stem_n), note])
 
     if not rows:

@@ -96,7 +96,8 @@
    "unlikely",
    "definitely_no"
   ],
-  "note": "Benchmark wording. Courses commonly re-word this toward STEM; override `question` in the course extension spec so the text is identical on the pre and post forms."
+  "stem_intent_also_pre": true,
+  "note": "Benchmark wording, collected pre and post (benchmark CSV carries both counts). Courses commonly re-word this toward STEM; override `question` in the course extension spec so the text is identical on the pre and post forms."
  },
  "sections": {
   "attitudes": {

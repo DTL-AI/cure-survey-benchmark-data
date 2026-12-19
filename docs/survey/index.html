@@ -258,8 +258,9 @@ function render(core, ext) {
       addScale(key, sec, sec.items);
     }
 
-    // STEM intent (single choice), post-only in the benchmark; ext may enable per form
-    if (ext.stem_intent_also_pre || FORM === "post") {
+    // STEM intent (single choice); benchmark carries pre+post counts, so the core
+    // spec enables it on both forms; an ext spec may override stem_intent_also_pre
+    if (stem.stem_intent_also_pre || ext.stem_intent_also_pre || FORM === "post") {
       const fs = $(`<fieldset><h2>STEM intent</h2><p class="intro">${esc(stem.question)}</p></fieldset>`);
       const opts = $(`<div class="opts"></div>`);
       stem.options.forEach((o, i) => {
