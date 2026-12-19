@@ -11,22 +11,25 @@ or assignment, syllabus, slides via the QR codes below). The links stay valid
 for as long as the forms exist; recreating a form mints new ids, and this page
 must be updated in the same commit.
 
-| Form | Responder link | QR |
-|---|---|---|
-| Pre  | https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform | ![pre QR](qr/qr-pre.png) |
-| Post | https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform | ![post QR](qr/qr-post.png) |
+| Form | Responder link | Duplicate link (`/copy`, file-id namespace) | QR |
+|---|---|---|---|
+| Pre  | https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform | https://docs.google.com/forms/d/1X-poEnvTFYNQOXPkDMXQtq4e2LjwxR_tQS7VoFgueZY/copy | ![pre QR](qr/qr-pre.png) |
+| Post | https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform | https://docs.google.com/forms/d/1nR4k_opGgQU8gyyRISXy6Rz_E2sP_3HRyWdvyiNw5zM/copy | ![post QR](qr/qr-post.png) |
 
-**How instructors duplicate the forms:** NOT by link. Google exposes no stable
-public copy surface: `/copy` and `/edit` paths derived from the responder URL
-return Drive's "file does not exist" (verified 2026-12-18 against both id
-spaces), and the community `/copy` trick is account- and tenant-dependent.
-The guaranteed duplication path is the **builder**: an instructor runs
-`survey/tools/build_form_appsscript.gs` in their own Apps Script project and
-Google rebuilds the form from the published spec in their account (proven in
-the owner account on 2026-12-18: both pre and post forms were created this
-way, five minutes each). `FORM-TEMPLATE-ROUTE.md` documents the MS Forms manual
-build as the third route. Responder view needs no sharing step at all: a
-published form accepts anonymous responses through `/viewform` by design.
+**How instructors duplicate the forms:** the `/copy` links above (file-id
+namespace, NOT the published `/e/` namespace — those return Drive's "file does
+not exist") produced the "Make a copy" prompt on 2026-12-18 in a signed-in
+session. The mechanism still depends on the file's sharing state (general
+access "Anyone with the link" as Viewer) and on account/tenant policy, so it
+is a convenience, not a guarantee. **The guaranteed duplication path is the
+builder:** an instructor runs `survey/tools/build_form_appsscript.gs` in their
+own Apps Script project and Google rebuilds the form from the published spec
+in their account (proven in the owner account on 2026-12-18: both pre and post
+forms were created this way, five minutes each). `FORM-TEMPLATE-ROUTE.md`
+documents the MS Forms manual build as the third route. If a `/copy` link fails
+for a visitor, they use the builder, not a retry. Responder view needs no
+sharing step at all: a published form accepts anonymous responses through
+`/viewform` by design.
 
 Individual responses land in the form owner's response sheet (the owner's Google
 account); only aggregates enter this repository, by PR, gated by

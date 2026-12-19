@@ -23,9 +23,10 @@ Full steps and the privacy notes live in `docs/survey/GOOGLE-SHEET-SETUP.md`.
 **Form-template route (for sharing the instrument with other instructors):**
 build the pre/post forms once as Google Forms templates (`survey/tools/
 build_form_appsscript.gs` generates both from the published spec); adopting
-instructors run the same builder in their own Apps Script project (Google has
-no stable public copy surface — `/copy` links are not a supported mechanism),
-or rebuild the same question list by hand in MS Forms;
+instructors either use the file-id-namespace `/copy` links (work when the
+file's sharing is open; account- and tenant-dependent) or run the same builder
+in their own Apps Script project (guaranteed), or rebuild the same question
+list by hand in MS Forms;
 adopters duplicate into their own tenant, export the response CSV, and map it
 with `survey/tools/forms_csv_to_responses.py` — see
 `docs/survey/FORM-TEMPLATE-ROUTE.md`.

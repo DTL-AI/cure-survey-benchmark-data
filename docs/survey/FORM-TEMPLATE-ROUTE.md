@@ -29,13 +29,14 @@ ever sees individual rows, and the repo still receives only aggregates.
    script.google.com, run `buildForm` with `buildForm.mode = "pre"`, then
    `"post"`. It creates both forms from the published spec URL and logs the
    edit URLs.
-2. Share duplication: Google exposes no stable public copy surface — `/copy`
-   and `/edit` paths derived from the form URLs return Drive's "file does not
-   exist" (verified 2026-12-18 against both id spaces), and the community
-   `/copy` trick is account- and tenant-dependent. Adoption therefore happens
-   by the adopter running step 1 in their OWN Apps Script project: same spec
-   URL, same questions, same order, their own copy. Workspace admins can
-   additionally submit to the organization's template gallery if desired.
+2. Share duplication: the file-id-namespace `/copy` links (see `LINKS.md`)
+   produced the "Make a copy" prompt on 2026-12-18 in a signed-in session, but
+   the mechanism depends on the file's sharing state and on account/tenant
+   policy, and the `/e/`-namespace variants return Drive's "file does not
+   exist". Adoption therefore has a guaranteed route: the adopter runs step 1
+   in their OWN Apps Script project — same spec URL, same questions, same
+   order, their own copy. Workspace admins can additionally submit to the
+   organization's template gallery if desired.
 3. Adopters run the builder in their own account, publish it, and collect.
    Their form starts with zero responses and is not connected to
    yours — that is the point.
@@ -44,8 +45,8 @@ ever sees individual rows, and the repo still receives only aggregates.
 
 Caveats: a duplicated form is a snapshot — if the canonical instrument changes,
 adopters re-run the builder (the spec's `spec_version` and the form description
-make the vintage visible). Do not distribute `/copy` links as the adoption
-mechanism; they are not a supported surface.
+make the vintage visible). `/copy` links are a convenience whose behaviour
+varies with sharing state and tenant policy; the builder never fails silently.
 
 ## Microsoft Forms
 

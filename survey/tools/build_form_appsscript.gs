@@ -83,8 +83,8 @@ function buildForm() {
   var fid = form.getId();
   Logger.log("Edit:  https://docs.google.com/forms/d/" + fid + "/edit");
   Logger.log("View:  https://docs.google.com/forms/d/" + fid + "/viewform");
-  Logger.log("Duplication: adopters run this builder in their own project; " +
-               "no stable public /copy link exists.");
+  Logger.log("Duplication: adopters may use the file-id-namespace /copy link, " +
+               "or run this builder in their own project (guaranteed).");
   return form.getId();
 }
 
